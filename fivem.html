@@ -326,13 +326,15 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 @keyframes legalDropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.legal-menu{margin-left:6px}.legal-menu summary{padding:8px 7px;font-size:11px}.legal-menu-panel{left:0;right:auto;min-width:195px}}
 @media(prefers-reduced-motion:reduce){.legal-menu-panel{animation:none}}
+.nav-brand-group{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex:0 0 auto;margin-right:auto;min-width:max-content}
+.nav-brand-group .legal-menu{margin-left:0}
 </style>
 </head>
 
 <body>
 
 <nav>
-    <a href="index.html" class="logo">NEX<span>ORA</span></a>
+    <div class="nav-brand-group"><a href="index.html" class="logo">NEX<span>ORA</span></a>
     <details class="legal-menu">
   <summary>Terms of Use <span aria-hidden="true">⌄</span></summary>
   <div class="legal-menu-panel">
@@ -341,7 +343,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
     <a href="privacy.html">Datenschutz</a>
     <a href="refunds.html">Rückerstattungen</a>
   </div>
-</details>
+</details></div>
     <div class="nav-links">
         <a href="index.html#home">Home</a>
         <a href="index.html#about">Über uns</a>
