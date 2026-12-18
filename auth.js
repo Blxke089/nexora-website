@@ -162,32 +162,12 @@ if (nav) {
   });
   if (!accountButton.isConnected) nav.appendChild(accountButton);
   const updateAccountButton = session => {
-    if (!session) {
-      accountButton.href = "#";
-      accountButton.setAttribute("aria-label", "Anmelden");
-      accountButton.title = "Anmelden";
-      accountButton.innerHTML = '<span class="nx-account-fallback" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.2-7.5 5v2h15v-2c0-2.8-3.3-5-7.5-5Z"/></svg></span>';
-      return;
-    }
-    const user = session.user || {};
-    const discord = (user.identities || []).find(identity => identity.provider === "discord");
-    const identityData = discord?.identity_data || {};
-    const avatar = identityData.avatar_url || identityData.picture || user.user_metadata?.avatar_url || user.user_metadata?.picture || "";
-    accountButton.href = "profile.html";
-    accountButton.setAttribute("aria-label", "Mein Profil");
-    accountButton.title = "Mein Profil";
-    if (avatar) {
-      const image = document.createElement("img");
-      image.src = avatar;
-      image.alt = "";
-      image.referrerPolicy = "no-referrer";
-      image.onerror = () => {
-        accountButton.innerHTML = '<span class="nx-account-fallback" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.2-7.5 5v2h15v-2c0-2.8-3.3-5-7.5-5Z"/></svg></span>';
-      };
-      accountButton.replaceChildren(image);
-    } else {
-      accountButton.innerHTML = '<span class="nx-account-fallback" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.2-7.5 5v2h15v-2c0-2.8-3.3-5-7.5-5Z"/></svg></span>';
-    }
+    const loggedIn = !!session;
+    accountButton.href = loggedIn ? "profile.html" : "#";
+    accountButton.setAttribute("aria-label", loggedIn ? "Mein Profil" : "Anmelden");
+    accountButton.title = loggedIn ? "Mein Profil" : "Anmelden";
+    // Keep the same neutral profile symbol on every page; never show the Discord avatar here.
+    accountButton.innerHTML = '<span class="nx-account-fallback" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.2-7.5 5v2h15v-2c0-2.8-3.3-5-7.5-5Z"/></svg></span>';
   };
   const { data: { session } } = await supabase.auth.getSession();
   updateAccountButton(session);
