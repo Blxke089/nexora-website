@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a17">
+<title>NEXORA | Custom FiveM Scripts</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#080a17;
+    --blue:#579bff;
+    --purple:#a36aff;
+    --cyan:#6ce1ff;
+    --muted:#aab6d1;
+}
+* {margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body {font-family:Inter,sans-serif;background:var(--bg);color:#f5f7ff;overflow-x:hidden}
+body::before {
+    content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:radial-gradient(ellipse at 15% 15%,#315cba30,transparent 40%),radial-gradient(ellipse at 85% 50%,#863cbd20,transparent 40%);
+}
+a {text-decoration:none;color:inherit}
+
+nav {
+    position:fixed;top:0;left:0;z-index:100;width:100%;padding:19px 7%;
+    display:flex;align-items:center;justify-content:space-between;
+    background:#080a17d9;backdrop-filter:blur(20px);border-bottom:1px solid #ffffff16;
+}
+.logo {
+    font-size:25px;font-weight:900;letter-spacing:1px;
+    background:linear-gradient(100deg,#70c4ff,#b47aff,#65e2ff,#70c4ff);
+    background-size:250% auto;-webkit-background-clip:text;background-clip:text;
+    color:transparent;animation:logoGradient 4s linear infinite;
+    filter:drop-shadow(0 0 8px #579bff65);
+}
+.nav-links {display:flex;align-items:center;gap:29px}
+.nav-links a {color:#bdc8df;font-size:13px;font-weight:600;transition:.3s}
+.nav-links a:hover {color:white;text-shadow:0 0 15px var(--blue)}
+.discord-btn {
+    padding:12px 19px;border-radius:10px;background:linear-gradient(110deg,#388cff,#9652ff);
+    box-shadow:0 0 25px #477dff50;color:white!important;transition:.3s;
+}
+.discord-btn:hover {transform:translateY(-3px);box-shadow:0 0 35px #9652ff90}
+
+.hero {
+    min-height:480px;padding:160px 7% 75px;display:flex;align-items:center;
+    justify-content:center;text-align:center;
+    background:radial-gradient(ellipse at 50% 70%,#477dff20,transparent 60%);
+}
+.hero-content {animation:heroIn 1.2s ease}
+.label {color:#b79aff;font-size:11px;font-weight:800;letter-spacing:3px}
+.hero h1 {font-size:clamp(38px,6vw,67px);font-weight:900;letter-spacing:-3px;margin:20px 0}
+.gradient {
+    background:linear-gradient(100deg,#70c4ff,#b47aff,#65e2ff);background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:gradient 5s linear infinite;
+}
+.hero-line {
+    width:190px;height:2px;margin:25px auto;
+    background:linear-gradient(90deg,transparent,var(--cyan),var(--purple),transparent);
+    box-shadow:0 0 15px var(--blue);
+}
+.intro {color:#c1c9dd;line-height:1.9;max-width:680px;margin:auto;font-size:14px}
+.hero-button {
+    display:inline-block;margin-top:28px;padding:14px 23px;border-radius:12px;
+    background:linear-gradient(110deg,#388cff,#824aff);border:1px solid #ffffff40;
+    font-size:12px;font-weight:800;box-shadow:0 0 30px #477dff45;transition:.3s;
+}
+.hero-button:hover {transform:translateY(-5px);box-shadow:0 0 40px #8b5cff}
+
+main {max-width:1250px;margin:auto;padding:45px 25px 110px}
+.section-heading {text-align:center;margin-bottom:32px}
+.section-heading h2 {font-size:clamp(29px,5vw,42px);font-weight:900;margin-top:14px}
+.section-heading p {color:var(--muted);margin-top:12px;font-size:13px;line-height:1.8}
+
+/* FILTER PANEL */
+
+.filter-panel {
+    position:relative;padding:25px;margin-bottom:38px;
+    border:1px solid #579bff35;border-radius:20px;
+    background:linear-gradient(145deg,#121c32ef,#0a1020f2);
+    box-shadow:0 10px 40px #0005,0 0 30px #579bff0b;
+    overflow:hidden;
+}
+.filter-panel::before {
+    content:"";position:absolute;top:0;left:10%;width:80%;height:1px;
+    background:linear-gradient(90deg,transparent,#579bff,#b47aff,transparent);
+}
+.filter-heading {
+    display:flex;justify-content:space-between;align-items:center;
+    gap:15px;margin-bottom:20px;
+}
+.filter-heading h3 {font-size:17px;font-weight:800}
+.filter-heading span {color:#8ebaff;font-size:10px;font-weight:800;letter-spacing:1.5px}
+
+.search-wrap {position:relative;margin-bottom:19px}
+.search-icon {
+    position:absolute;left:17px;top:50%;transform:translateY(-50%);
+    font-size:18px;color:#83baff;pointer-events:none;
+}
+.search-input {
+    width:100%;padding:17px 18px 17px 48px;border-radius:12px;
+    border:1px solid #579bff45;outline:none;background:#080e20;color:white;
+    font-family:inherit;font-size:13px;transition:.3s;
+}
+.search-input::placeholder {color:#71809f}
+.search-input:focus {border-color:#8b76ff;box-shadow:0 0 20px #579bff25}
+
+.filter-label {
+    display:block;margin:0 0 11px;color:#aab6d1;
+    font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+}
+.filter-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.filter-group label {
+    display:block;margin-bottom:9px;color:#aab6d1;
+    font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+}
+.filter-select {
+    width:100%;padding:14px 12px;border-radius:10px;
+    border:1px solid #ffffff18;background:#080e20;color:#dce7ff;
+    font-family:inherit;font-size:12px;outline:none;cursor:pointer;transition:.3s;
+}
+.filter-select:focus {border-color:#8b76ff;box-shadow:0 0 15px #579bff25}
+.filter-select option {background:#101a30;color:white}
+
+/* QUICK CATEGORY TAGS */
+
+.quick-filters {display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.quick-filter {
+    padding:9px 13px;border-radius:8px;border:1px solid #579bff35;
+    background:#579bff0c;color:#aabbd9;font-size:10px;font-weight:800;
+    cursor:pointer;font-family:inherit;transition:.25s;
+}
+.quick-filter:hover,.quick-filter.active {
+    color:white;border-color:#8a75ff;background:linear-gradient(110deg,#388cff35,#824aff35);
+    box-shadow:0 0 16px #579bff20;
+}
+
+.filter-actions {
+    display:flex;align-items:center;justify-content:space-between;
+    gap:15px;flex-wrap:wrap;margin-top:22px;
+}
+.result-count {color:#8e9fbd;font-size:12px}
+.result-count strong {color:#8fc5ff}
+.reset-button {
+    border:1px solid #a36aff55;background:#a36aff12;color:#c6a9ff;
+    padding:10px 15px;border-radius:9px;font-size:11px;font-weight:800;
+    cursor:pointer;font-family:inherit;transition:.3s;
+}
+.reset-button:hover {background:#a36aff30;box-shadow:0 0 18px #a36aff30}
+.active-filters {display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.filter-tag {
+    padding:7px 10px;border-radius:7px;background:#579bff15;
+    border:1px solid #579bff35;color:#9bcaff;font-size:10px;font-weight:700;
+}
+
+/* PRODUCT GRID */
+
+.product-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.product-card {
+    position:relative;padding:1px;border-radius:19px;
+    background:linear-gradient(135deg,#263b65,#18233c,#263b65);
+    overflow:hidden;transition:transform .4s ease,box-shadow .4s ease;isolation:isolate;
+}
+.product-card::before {
+    content:"";position:absolute;inset:-100%;z-index:-1;
+    background:conic-gradient(from 0deg,transparent 0deg,transparent 250deg,#579bff 285deg,#b47aff 315deg,#65e2ff 340deg,transparent 360deg);
+    opacity:0;animation:borderRotate 4s linear infinite;transition:opacity .4s;
+}
+.product-card:hover::before {opacity:1}
+.product-card:hover {transform:translateY(-10px) scale(1.015);box-shadow:0 0 15px #579bff35,0 0 35px #8955ff35,0 20px 55px #0008}
+.product-inner {
+    height:100%;min-height:430px;padding:17px;border-radius:18px;
+    background:linear-gradient(145deg,#121c32,#0a1020);position:relative;overflow:hidden;
+}
+.product-inner::after {
+    content:"";position:absolute;width:190px;height:190px;right:-100px;top:-100px;
+    background:#835bff55;filter:blur(65px);opacity:.3;transition:.4s;pointer-events:none;
+}
+.product-card:hover .product-inner::after {opacity:.9;transform:scale(1.5)}
+.product-image {
+    height:195px;border-radius:13px;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at center,#477dff45,transparent 65%),linear-gradient(145deg,#18294a,#0b1224);
+    border:1px solid #ffffff12;
+}
+.product-image::before {content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff0a,transparent 50%,#a36aff12)}
+.product-symbol {position:relative;font-size:70px;filter:drop-shadow(0 0 20px #579bff85);transition:.45s}
+.product-card:hover .product-symbol {transform:scale(1.2) rotate(-5deg);filter:drop-shadow(0 0 30px #a36aff)}
+.image-glow {
+    position:absolute;width:130px;height:130px;border-radius:50%;
+    background:#5b86ff35;filter:blur(45px);animation:imagePulse 4s ease-in-out infinite alternate;
+}
+.product-badge {
+    position:absolute;top:13px;left:13px;padding:7px 10px;border-radius:7px;
+    background:#080e20d9;border:1px solid #579bff55;color:#a9cbff;
+    font-size:9px;font-weight:800;letter-spacing:1px;backdrop-filter:blur(10px);
+}
+.product-status {
+    position:absolute;right:13px;top:13px;padding:7px 10px;border-radius:7px;
+    background:#142a29e8;border:1px solid #35d9a155;color:#6cf0bc;font-size:9px;font-weight:800;
+}
+.product-content {padding:22px 7px 8px;position:relative;z-index:2}
+.product-category {color:#8ebaff;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.product-content h3 {font-size:20px;font-weight:800;margin:10px 0}
+.product-content p {color:#aab6d1;font-size:12px;line-height:1.9;min-height:48px}
+.product-divider {height:1px;background:#ffffff13;margin:19px 0}
+.product-bottom {display:flex;justify-content:space-between;align-items:center;gap:10px}
+.product-info {color:#8797b6;font-size:10px}
+.product-button {
+    display:inline-block;padding:11px 15px;border-radius:9px;border:1px solid #579bff66;
+    background:linear-gradient(110deg,#2767ed30,#6848e930);color:#c2d9ff;font-size:10px;font-weight:800;transition:.3s;
+}
+.product-card:hover .product-button {background:linear-gradient(110deg,#388cff,#824aff);color:white;border-color:transparent;box-shadow:0 0 20px #579bff55}
+
+/* PRODUCT TAGS */
+
+.product-tags {display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.product-tag {
+    font-size:9px;padding:6px 8px;border-radius:6px;
+    color:#a9caff;background:#579bff12;border:1px solid #579bff25;
+}
+.empty-state {
+    display:none;text-align:center;padding:65px 20px;border:1px dashed #579bff45;
+    border-radius:18px;background:#10182b80;margin-top:10px;
+}
+.empty-state.show {display:block}
+.empty-state .empty-icon {font-size:40px;margin-bottom:15px}
+.empty-state h3 {font-size:19px;margin-bottom:10px}
+.empty-state p {color:var(--muted);font-size:12px;line-height:1.8}
+
+/* BANNER + FOOTER */
+
+.banner {
+    margin-top:85px;padding:65px 25px;text-align:center;border:1px solid #648eff75;
+    border-radius:20px;background:radial-gradient(ellipse at 50% 100%,#477dff35,transparent 65%),linear-gradient(145deg,#141d35,#0c1121);
+    box-shadow:0 0 45px #477dff18;transition:.4s;
+}
+.banner:hover {border-color:#b17aff;box-shadow:0 0 55px #7c4cff30}
+.banner h2 {font-size:clamp(26px,4vw,36px);font-weight:900;margin:15px 0}
+.banner p {color:var(--muted);font-size:13px;line-height:1.9;max-width:600px;margin:0 auto 28px}
+.banner-button {
+    display:inline-block;padding:14px 22px;border-radius:12px;
+    background:linear-gradient(110deg,#388cff,#824aff);border:1px solid #ffffff30;
+    box-shadow:0 0 25px #477dff45;font-size:12px;font-weight:800;transition:.3s;
+}
+.banner-button:hover {transform:translateY(-5px);box-shadow:0 0 35px #8b5cff}
+footer {padding:30px 7%;border-top:1px solid #ffffff15;background:#080a17}
+.footer {max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+footer p {color:#8591ad;font-size:12px}
+.footer-links {display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a {color:#aab6d1;font-size:12px;transition:.3s}
+.footer-links a:hover {color:white}
+
+.reveal {opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible {opacity:1;transform:translateY(0)}
+@keyframes logoGradient {to{background-position:250% center}}
+@keyframes gradient {to{background-position:200% center}}
+@keyframes heroIn {from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes borderRotate {to{transform:rotate(360deg)}}
+@keyframes imagePulse {from{transform:scale(.8);opacity:.5}to{transform:scale(1.3);opacity:1}}
+
+@media(max-width:950px){.product-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+    nav{padding:16px 5%}.nav-links{gap:12px}.nav-links a{font-size:10px}
+    .nav-links .discord-btn{padding:10px}.logo{font-size:19px}
+    .hero{padding:145px 6% 75px}main{padding:45px 20px 80px}
+    .filter-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+    .nav-links{gap:8px}.nav-links a{font-size:9px}.nav-links .discord-btn{padding:9px 7px}
+    .product-grid{grid-template-columns:1fr}.product-inner{min-height:420px}
+    .filter-grid{grid-template-columns:1fr}.filter-panel{padding:18px}
+    .filter-heading{align-items:flex-start;flex-direction:column}
+    .footer{justify-content:center;text-align:center}.footer-links{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html" class="logo">NEX<span>ORA</span></a>
+    <div class="nav-links">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">Über uns</a>
+        <a href="categories.html">Produkte</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="DEIN-DISCORD-LINK" class="discord-btn">Discord ↗</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <span class="label">NEXORA FIVE M COLLECTION</span>
+        <h1>Custom <span class="gradient">FiveM Scripts.</span></h1>
+        <div class="hero-line"></div>
+        <p class="intro">
+            Entdecke unsere FiveM-Ressourcen. Filtere nach Framework,
+            Kategorie oder suche gezielt nach deinem nächsten Script.
+        </p>
+        <a href="#products" class="hero-button">Scripts entdecken ↓</a>
+    </div>
+</header>
+
+<main id="products">
+
+    <div class="section-heading reveal">
+        <span class="label">FIND YOUR NEXT RESOURCE</span>
+        <h2>FiveM <span class="gradient">Marketplace.</span></h2>
+        <p>Finde genau die Ressourcen, die zu deinem Server passen.</p>
+    </div>
+
+    <!-- FILTER SYSTEM -->
+
+    <section class="filter-panel reveal">
+
+        <div class="filter-heading">
+            <h3>⌕ Suche & Filter</h3>
+            <span>NEXORA RESOURCE DISCOVERY</span>
+        </div>
+
+        <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input id="searchInput" class="search-input" type="search"
+                placeholder="Suche nach Scripts, MLOs, Fahrzeugen, Police ..." autocomplete="off">
+        </div>
+
+        <span class="filter-label">Schnellauswahl</span>
+        <div class="quick-filters">
+            <button type="button" class="quick-filter active" data-quick="all">Alle</button>
+            <button type="button" class="quick-filter" data-quick="recommended">Recommended</button>
+            <button type="button" class="quick-filter" data-quick="new">New</button>
+            <button type="button" class="quick-filter" data-quick="random">Random</button>
+        </div>
+
+        <div style="height:20px"></div>
+
+        <div class="filter-grid">
+
+            <div class="filter-group">
+                <label for="frameworkFilter">Framework</label>
+                <select id="frameworkFilter" class="filter-select">
+                    <option value="all">Alle Frameworks</option>
+                    <option value="qbcore">QBCore</option>
+                    <option value="esx">ESX / es_extended</option>
+                    <option value="qbox">Qbox</option>
+                    <option value="ox">OX</option>
+                    <option value="standalone">Standalone</option>
+                    <option value="vrp">vRP</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="categoryFilter">Kategorie</label>
+                <select id="categoryFilter" class="filter-select">
+                    <option value="all">Alle Kategorien</option>
+                    <option value="scripts">Scripts</option>
+                    <option value="mlo">MLOs</option>
+                    <option value="vehicles">Vehicles</option>
+                    <option value="clothes">Clothes / EUP</option>
+                    <option value="maps">Maps</option>
+                    <option value="mods">Mods</option>
+                    <option value="police">Police</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="sortFilter">Sortierung</label>
+                <select id="sortFilter" class="filter-select">
+                    <option value="default">Standard</option>
+                    <option value="az">Name: A – Z</option>
+                    <option value="za">Name: Z – A</option>
+                    <option value="recommended">Recommended zuerst</option>
+                    <option value="new">Neue zuerst</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="filter-actions">
+            <div class="result-count" id="resultCount">
+                <strong>4</strong> Produkte gefunden
+            </div>
+            <button type="button" class="reset-button" id="resetFilters">↻ FILTER ZURÜCKSETZEN</button>
+        </div>
+
+        <div class="active-filters" id="activeFilters"></div>
+    </section>
+
+    <!-- PRODUCTS: BEISPIELKARTEN -->
+
+    <div class="product-grid" id="productGrid">
+
+        <article class="product-card reveal"
+            data-name="Advanced Police System"
+            data-description="police cop law enforcement polizei qbcore esx job script"
+            data-framework="qbcore esx"
+            data-category="scripts police"
+            data-status="available"
+            data-featured="recommended"
+            data-date="4">
+
+            <div class="product-inner">
+                <div class="product-image">
+                    <div class="image-glow"></div>
+                    <span class="product-symbol">🚔</span>
+                    <span class="product-badge">POLICE</span>
+                    <span class="product-status">AVAILABLE</span>
+                </div>
+                <div class="product-content">
+                    <span class="product-category">JOB / ROLEPLAY</span>
+                    <h3>Advanced Police System</h3>
+                    <p>Ein Beispielprodukt für ein umfangreiches Polizei- und Job-System für deinen FiveM-Server.</p>
+                    <div class="product-tags">
+                        <span class="product-tag">QBCore</span>
+                        <span class="product-tag">ESX</span>
+                        <span class="product-tag">Police</span>
+                    </div>
+                    <div class="product-divider"></div>
+                    <div class="product-bottom">
+                        <span class="product-info">Example Resource</span>
+                        <a href="#" class="product-button">DETAILS ↗</a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="product-card reveal"
+            data-name="Premium Vehicle Pack"
+            data-description="vehicles cars autos fahrzeuge car pack"
+            data-framework="standalone"
+            data-category="vehicles"
+            data-status="available"
+            data-featured="new"
+            data-date="3">
+
+            <div class="product-inner">
+                <div class="product-image">
+                    <div class="image-glow"></div>
+                    <span class="product-symbol">🏎️</span>
+                    <span class="product-badge">VEHICLES</span>
+                    <span class="product-status">AVAILABLE</span>
+                </div>
+                <div class="product-content">
+                    <span class="product-category">VEHICLE COLLECTION</span>
+                    <h3>Premium Vehicle Pack</h3>
+                    <p>Ein Beispielprodukt für eine Sammlung hochwertiger Fahrzeuge für deinen Server.</p>
+                    <div class="product-tags">
+                        <span class="product-tag">Standalone</span>
+                        <span class="product-tag">Vehicles</span>
+                    </div>
+                    <div class="product-divider"></div>
+                    <div class="product-bottom">
+                        <span class="product-info">Example Resource</span>
+                        <a href="#" class="product-button">DETAILS ↗</a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="product-card reveal"
+            data-name="Modern Housing System"
+            data-description="housing house apartment wohnung häuser mlo interiors"
+            data-framework="qbcore esx qbox"
+            data-category="scripts mlo"
+            data-status="available"
+            data-featured="recommended"
+            data-date="2">
+
+            <div class="product-inner">
+                <div class="product-image">
+                    <div class="image-glow"></div>
+                    <span class="product-symbol">🏠</span>
+                    <span class="product-badge">HOUSING</span>
+                    <span class="product-status">AVAILABLE</span>
+                </div>
+                <div class="product-content">
+                    <span class="product-category">HOUSING / MLO</span>
+                    <h3>Modern Housing System</h3>
+                    <p>Ein Beispielprodukt für ein modernes Housing-System mit Immobilienfunktionen.</p>
+                    <div class="product-tags">
+                        <span class="product-tag">QBCore</span>
+                        <span class="product-tag">ESX</span>
+                        <span class="product-tag">Qbox</span>
+                    </div>
+                    <div class="product-divider"></div>
+                    <div class="product-bottom">
+                        <span class="product-info">Example Resource</span>
+                        <a href="#" class="product-button">DETAILS ↗</a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="product-card reveal"
+            data-name="Premium Clothing Pack"
+            data-description="clothes clothing eup kleidung outfits uniforms"
+            data-framework="standalone"
+            data-category="clothes"
+            data-status="available"
+            data-featured="new"
+            data-date="1">
+
+            <div class="product-inner">
+                <div class="product-image">
+                    <div class="image-glow"></div>
+                    <span class="product-symbol">👕</span>
+                    <span class="product-badge">CLOTHES</span>
+                    <span class="product-status">AVAILABLE</span>
+                </div>
+                <div class="product-content">
+                    <span class="product-category">CLOTHING / EUP</span>
+                    <h3>Premium Clothing Pack</h3>
+                    <p>Ein Beispielprodukt für Kleidung, Outfits und Uniformen für FiveM.</p>
+                    <div class="product-tags">
+                        <span class="product-tag">Standalone</span>
+                        <span class="product-tag">EUP</span>
+                    </div>
+                    <div class="product-divider"></div>
+                    <div class="product-bottom">
+                        <span class="product-info">Example Resource</span>
+                        <a href="#" class="product-button">DETAILS ↗</a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="empty-state" id="emptyState">
+        <div class="empty-icon">⌕</div>
+        <h3>Keine Produkte gefunden</h3>
+        <p>Für deine Suche wurden keine passenden Ressourcen gefunden. Ändere deine Filter oder setze sie zurück.</p>
+    </div>
+
+    <div class="banner reveal">
+        <span class="label">JOIN THE COMMUNITY</span>
+        <h2>Become Part of <span class="gradient">NEXORA.</span></h2>
+        <p>Bleib auf dem Laufenden, entdecke neue Ressourcen und werde Teil unserer Community.</p>
+        <a href="DEIN-DISCORD-LINK" class="banner-button">Unserem Discord beitreten →</a>
+    </div>
+
+</main>
+
+<footer>
+    <div class="footer">
+        <a href="index.html" class="logo">NEX<span>ORA</span></a>
+        <p>© 2026 NEXORA. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#about">Über uns</a>
+            <a href="categories.html">Produkte</a>
+            <a href="index.html#roadmap">Roadmap</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+const searchInput = document.getElementById("searchInput");
+const frameworkFilter = document.getElementById("frameworkFilter");
+const categoryFilter = document.getElementById("categoryFilter");
+const sortFilter = document.getElementById("sortFilter");
+const productGrid = document.getElementById("productGrid");
+const resultCount = document.getElementById("resultCount");
+const emptyState = document.getElementById("emptyState");
+const activeFilters = document.getElementById("activeFilters");
+const resetButton = document.getElementById("resetFilters");
+const quickButtons = document.querySelectorAll(".quick-filter");
+
+const products = Array.from(document.querySelectorAll(".product-card"));
+let quickMode = "all";
+
+function filterProducts() {
+    const search = searchInput.value.toLowerCase().trim();
+    const framework = frameworkFilter.value;
+    const category = categoryFilter.value;
+
+    let visibleProducts = products.filter(product => {
+        const name = product.dataset.name.toLowerCase();
+        const description = product.dataset.description.toLowerCase();
+        const frameworks = product.dataset.framework.split(" ");
+        const categories = product.dataset.category.split(" ");
+
+        const matchesSearch = !search || name.includes(search) || description.includes(search);
+        const matchesFramework = framework === "all" || frameworks.includes(framework);
+        const matchesCategory = category === "all" || categories.includes(category);
+
+        let matchesQuick = true;
+        if (quickMode === "recommended") matchesQuick = product.dataset.featured === "recommended";
+        if (quickMode === "new") matchesQuick = product.dataset.featured === "new";
+
+        return matchesSearch && matchesFramework && matchesCategory && matchesQuick;
+    });
+
+    const sorting = sortFilter.value;
+
+    if (sorting === "az") {
+        visibleProducts.sort((a,b) => a.dataset.name.localeCompare(b.dataset.name));
+    } else if (sorting === "za") {
+        visibleProducts.sort((a,b) => b.dataset.name.localeCompare(a.dataset.name));
+    } else if (sorting === "recommended") {
+        visibleProducts.sort((a,b) =>
+            (b.dataset.featured === "recommended") - (a.dataset.featured === "recommended")
+        );
+    } else if (sorting === "new") {
+        visibleProducts.sort((a,b) => Number(a.dataset.date) - Number(b.dataset.date));
+    } else if (quickMode === "random") {
+        visibleProducts.sort((a,b) => (a.dataset.name > b.dataset.name ? 1 : -1));
+        visibleProducts = visibleProducts.sort(() => Math.random() - .5);
+    }
+
+    products.forEach(product => product.style.display = "none");
+
+    visibleProducts.forEach(product => {
+        product.style.display = "";
+        productGrid.appendChild(product);
+    });
+
+    resultCount.innerHTML = "<strong>" + visibleProducts.length + "</strong> von " + products.length + " Produkten gefunden";
+    emptyState.classList.toggle("show", visibleProducts.length === 0);
+
+    activeFilters.innerHTML = "";
+    const selected = [
+        ["Suche", search],
+        ["Framework", frameworkFilter.options[frameworkFilter.selectedIndex].text],
+        ["Kategorie", categoryFilter.options[categoryFilter.selectedIndex].text],
+        ["Ansicht", quickMode === "all" ? "" : quickMode]
+    ];
+
+    selected.forEach(([label,value],index) => {
+        const isDefault = index === 0 ? !value :
+            index === 1 ? framework === "all" :
+            index === 2 ? category === "all" : !value;
+
+        if (!isDefault) {
+            const tag = document.createElement("span");
+            tag.className = "filter-tag";
+            tag.textContent = label + ": " + value;
+            activeFilters.appendChild(tag);
+        }
+    });
+}
+
+searchInput.addEventListener("input", filterProducts);
+frameworkFilter.addEventListener("change", filterProducts);
+categoryFilter.addEventListener("change", filterProducts);
+sortFilter.addEventListener("change", filterProducts);
+
+quickButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        quickMode = button.dataset.quick;
+        quickButtons.forEach(item => item.classList.toggle("active", item === button));
+        filterProducts();
+    });
+});
+
+resetButton.addEventListener("click", () => {
+    searchInput.value = "";
+    frameworkFilter.value = "all";
+    categoryFilter.value = "all";
+    sortFilter.value = "default";
+    quickMode = "all";
+    quickButtons.forEach(button => button.classList.toggle("active", button.dataset.quick === "all"));
+    filterProducts();
+});
+
+/* SCROLL REVEAL */
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+
+filterProducts();
+</script>
+</body>
+</html>
