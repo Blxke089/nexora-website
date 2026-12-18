@@ -4,18 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA – Digital Marketplace</title>
-
+<title>NEXORA | Digital Marketplace</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --bg: #070914;
-    --card: #101426;
-    --blue: #477dff;
-    --purple: #914dff;
-    --text: #f4f6ff;
-    --muted: #9ba5c2;
+    --blue: #428cff;
+    --purple: #9257ff;
+    --bg: #060914;
+    --card: #10172a;
+    --muted: #a4aec8;
+    --white: #f5f7ff;
 }
 
 * {
@@ -26,9 +25,9 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: Inter, sans-serif;
     background: var(--bg);
-    color: var(--text);
+    color: var(--white);
     overflow-x: hidden;
 }
 
@@ -38,23 +37,8 @@ body::before {
     inset: 0;
     z-index: -2;
     background:
-        radial-gradient(ellipse at 15% 15%, #243d8630, transparent 40%),
-        radial-gradient(ellipse at 85% 35%, #7828a52a, transparent 40%),
-        radial-gradient(ellipse at 50% 90%, #174e9630, transparent 45%);
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: .13;
-    background-image:
-        linear-gradient(#5268a522 1px, transparent 1px),
-        linear-gradient(90deg, #5268a522 1px, transparent 1px);
-    background-size: 45px 45px;
-    mask-image: linear-gradient(to bottom, black, transparent 90%);
+        radial-gradient(circle at 15% 20%, #2456a52b, transparent 35%),
+        radial-gradient(circle at 85% 50%, #812dba22, transparent 35%);
 }
 
 a {
@@ -67,75 +51,77 @@ nav {
     top: 0;
     width: 100%;
     z-index: 100;
+    padding: 19px 7%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 20px 8%;
-    background: #080b18c9;
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid #ffffff0d;
+    align-items: center;
+    background: #070b18c9;
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid #ffffff12;
 }
 
 .logo {
     font-size: 25px;
     font-weight: 900;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
 }
 
 .logo span {
-    color: var(--blue);
+    color: #699dff;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: 30px;
 }
 
 .nav-links a {
-    color: #aeb8d3;
-    font-size: 14px;
+    color: #b7c1d9;
+    font-size: 13px;
     font-weight: 600;
     transition: .3s;
 }
 
 .nav-links a:hover {
     color: white;
+    text-shadow: 0 0 15px var(--blue);
 }
 
 .discord-btn {
-    padding: 12px 20px;
+    padding: 12px 19px;
     border-radius: 10px;
     background: linear-gradient(110deg, var(--blue), var(--purple));
     color: white !important;
-    box-shadow: 0 0 25px #477dff35;
+    box-shadow: 0 0 25px #477dff40;
     transition: .3s;
 }
 
 .discord-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 35px #765aff80;
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px #765aff90;
 }
 
 .hero {
-    min-height: 100vh;
+    min-height: 790px;
+    padding: 160px 7% 90px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 150px 20px 100px;
     position: relative;
     overflow: hidden;
+    background:
+        linear-gradient(to bottom, #05081755 0%, #06091465 55%, #060914 100%),
+        linear-gradient(to right, #06091475, transparent, #06091475),
+        url("nexora-bg.png") center 45% / cover no-repeat;
 }
 
-.hero::before {
-    content: "</>";
+.hero::after {
+    content: "";
     position: absolute;
-    font-size: clamp(180px, 35vw, 430px);
-    font-weight: 900;
-    color: #ffffff05;
-    letter-spacing: -25px;
-    animation: float 7s ease-in-out infinite;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 15%, #05081770 100%);
     pointer-events: none;
 }
 
@@ -143,54 +129,56 @@ nav {
     position: relative;
     z-index: 2;
     max-width: 900px;
-    animation: appear 1s ease forwards;
+    animation: heroIn 1s ease;
 }
 
 .eyebrow {
     display: inline-block;
-    padding: 9px 16px;
-    border: 1px solid #477dff55;
-    background: #477dff13;
+    padding: 10px 17px;
+    border: 1px solid #5597ff80;
     border-radius: 30px;
-    color: #8db1ff;
-    font-size: 12px;
-    font-weight: 700;
+    background: #102c584c;
+    color: #9dc2ff;
+    font-size: 11px;
+    font-weight: 800;
     letter-spacing: 2px;
     margin-bottom: 28px;
+    box-shadow: 0 0 25px #397fff22;
 }
 
 .hero h1 {
-    font-size: clamp(48px, 9vw, 90px);
-    line-height: 1.05;
+    font-size: clamp(55px, 10vw, 105px);
     font-weight: 900;
-    letter-spacing: -4px;
+    letter-spacing: -5px;
+    line-height: 1;
+    text-shadow: 0 5px 35px #0008;
 }
 
 .gradient {
-    background: linear-gradient(100deg, #64a2ff, #a56aff, #65caff);
+    background: linear-gradient(100deg, #72baff, #9d70ff, #65d8ff);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: gradientMove 5s linear infinite;
+    animation: gradient 5s linear infinite;
 }
 
 .hero p {
-    max-width: 650px;
-    margin: 25px auto 35px;
-    color: var(--muted);
-    line-height: 1.9;
+    max-width: 680px;
+    margin: 28px auto 35px;
+    color: #d0d9ef;
     font-size: 16px;
+    line-height: 1.9;
 }
 
-.hero-buttons {
+.buttons {
     display: flex;
     justify-content: center;
     gap: 15px;
     flex-wrap: wrap;
 }
 
-.primary-btn, .secondary-btn {
+.primary, .secondary {
     padding: 16px 25px;
     border-radius: 11px;
     font-size: 14px;
@@ -198,297 +186,405 @@ nav {
     transition: .3s;
 }
 
-.primary-btn {
-    background: linear-gradient(110deg, var(--blue), var(--purple));
-    box-shadow: 0 0 30px #477dff35;
+.primary {
+    background: linear-gradient(110deg, #348cff, #813dff);
+    box-shadow: 0 0 30px #477dff55;
 }
 
-.secondary-btn {
-    border: 1px solid #ffffff25;
-    background: #ffffff08;
+.secondary {
+    background: #0c1429c9;
+    border: 1px solid #7ba7ff70;
 }
 
-.primary-btn:hover, .secondary-btn:hover {
+.primary:hover, .secondary:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 35px #477dff35;
+    box-shadow: 0 0 35px #6b8cff90;
+}
+
+.hero-scroll {
+    margin-top: 65px;
+    color: #9ebdff;
+    font-size: 25px;
+    animation: bounce 2s infinite;
 }
 
 section {
-    padding: 110px 8%;
+    padding: 100px 7%;
 }
 
-.section-heading {
+.heading {
     text-align: center;
     margin-bottom: 55px;
 }
 
-.section-heading span {
-    color: #7da6ff;
-    text-transform: uppercase;
-    letter-spacing: 3px;
+.heading span {
+    color: #9a8bff;
     font-size: 11px;
     font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
 }
 
-.section-heading h2 {
-    font-size: clamp(30px, 5vw, 45px);
-    margin-top: 15px;
+.heading h2 {
+    font-size: clamp(30px, 5vw, 46px);
     font-weight: 900;
+    margin-top: 15px;
 }
 
-.section-heading p {
+.heading p {
     color: var(--muted);
     margin-top: 15px;
     line-height: 1.8;
 }
 
-.about-container {
-    max-width: 1100px;
+.features {
+    max-width: 1250px;
+    margin: -20px auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    position: relative;
+    z-index: 5;
+}
+
+.feature {
+    padding: 27px 24px;
+    background: linear-gradient(145deg, #111b31ed, #0b1121f2);
+    border: 1px solid #6d8fff35;
+    border-radius: 17px;
+    transition: .35s;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    background: #488fff35;
+    filter: blur(55px);
+    right: -80px;
+    top: -80px;
+    transition: .4s;
+}
+
+.feature:hover {
+    transform: translateY(-10px);
+    border-color: #7e9eff;
+    box-shadow: 0 15px 40px #477dff25;
+}
+
+.feature:hover::before {
+    background: #a05aff70;
+    transform: scale(1.7);
+}
+
+.feature-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px #62a6ff);
+}
+
+.feature h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.about {
+    max-width: 1200px;
     margin: auto;
     display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    gap: 45px;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
     align-items: center;
 }
 
-.about-text h3 {
-    font-size: 28px;
-    line-height: 1.4;
-    margin-bottom: 20px;
+.about-text h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.2;
+    margin: 17px 0 22px;
 }
 
 .about-text p {
     color: var(--muted);
     line-height: 1.9;
-    margin-bottom: 22px;
+    margin-bottom: 23px;
 }
 
 .about-list {
-    list-style: none;
     display: grid;
     gap: 15px;
+    list-style: none;
 }
 
 .about-list li {
-    color: #dce4ff;
     display: flex;
     gap: 12px;
     align-items: center;
+    color: #dce5ff;
     font-size: 14px;
 }
 
 .check {
-    color: #75a5ff;
-    font-weight: 900;
-    font-size: 18px;
+    width: 23px;
+    height: 23px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #477dff30;
+    border: 1px solid #6b9bff80;
+    color: #8db9ff;
 }
 
-.code-card {
-    background: linear-gradient(145deg, #151d36, #0d1120);
-    border: 1px solid #6c8fff30;
-    border-radius: 18px;
-    padding: 25px;
+.visual-card {
+    min-height: 350px;
+    position: relative;
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 50% 50%, #3159a866, transparent 60%),
+        linear-gradient(145deg, #172b50, #101328);
+    border: 1px solid #729bff55;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
     box-shadow: 0 20px 70px #0006;
-    transform: rotate(2deg);
     transition: .4s;
 }
 
-.code-card:hover {
-    transform: rotate(0deg) translateY(-8px);
-    border-color: #729bff90;
+.visual-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 70px #397bff30;
+    border-color: #a18bff;
 }
 
-.code-top {
-    display: flex;
-    gap: 7px;
-    margin-bottom: 25px;
-}
-
-.dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #ff657a;
-}
-
-.dot:nth-child(2) { background: #ffc45d; }
-.dot:nth-child(3) { background: #5cdb9b; }
-
-.code-card pre {
-    color: #a9c5ff;
-    white-space: pre-wrap;
-    line-height: 2;
-    font-size: 13px;
-    font-family: monospace;
-}
-
-.features-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    max-width: 1200px;
-    margin: auto;
-}
-
-.feature-card {
-    padding: 30px;
-    background: linear-gradient(145deg, #131a30, #0c1020);
-    border: 1px solid #ffffff10;
-    border-radius: 17px;
-    transition: .35s;
-    position: relative;
-    overflow: hidden;
-}
-
-.feature-card::before {
+.visual-card::before {
     content: "";
     position: absolute;
-    width: 180px;
-    height: 180px;
-    background: #477dff18;
-    filter: blur(60px);
-    top: -100px;
-    right: -80px;
-    transition: .4s;
+    width: 260px;
+    height: 260px;
+    border: 1px solid #6ca8ff55;
+    border-radius: 50%;
+    box-shadow: 0 0 50px #477dff30;
+    animation: orbit 15s linear infinite;
 }
 
-.feature-card:hover {
-    transform: translateY(-9px);
-    border-color: #668eff80;
-    box-shadow: 0 15px 40px #477dff18;
+.visual-center {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 30px;
 }
 
-.feature-card:hover::before {
-    background: #914dff45;
+.visual-logo {
+    width: 90px;
+    height: 90px;
+    display: grid;
+    place-items: center;
+    margin: auto auto 18px;
+    border-radius: 24px;
+    font-size: 40px;
+    font-weight: 900;
+    background: linear-gradient(145deg, #408cff, #824aff);
+    box-shadow: 0 0 40px #477dff90;
 }
 
-.feature-icon {
-    font-size: 30px;
-    margin-bottom: 22px;
+.visual-center h3 {
+    font-size: 29px;
+    letter-spacing: 2px;
 }
 
-.feature-card h3 {
-    font-size: 19px;
-    margin-bottom: 13px;
+.visual-center p {
+    color: #aab9dc;
+    font-size: 12px;
+    margin-top: 8px;
 }
 
-.feature-card p {
-    color: var(--muted);
-    line-height: 1.8;
-    font-size: 14px;
+.float-tag {
+    position: absolute;
+    padding: 13px 17px;
+    border: 1px solid #7c9fff70;
+    border-radius: 13px;
+    background: #182b4bdc;
+    color: #b7d1ff;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 0 25px #477dff30;
+    animation: float 4s ease-in-out infinite;
+}
+
+.tag-one { top: 35px; left: 25px; }
+.tag-two { bottom: 40px; right: 25px; animation-delay: 1s; }
+.tag-three { bottom: 35px; left: 35px; animation-delay: 2s; }
+
+.roadmap-section {
+    background: linear-gradient(180deg, transparent, #0b1124 50%, transparent);
 }
 
 .roadmap {
-    max-width: 1000px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-}
-
-.project-card {
-    padding: 28px;
-    border-radius: 17px;
-    background: linear-gradient(145deg, #151b31, #0c1020);
-    border: 1px solid #ffffff12;
+    max-width: 1200px;
+    margin: 65px auto 0;
     position: relative;
-    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.roadmap::before {
+    content: "";
+    position: absolute;
+    height: 2px;
+    top: -22px;
+    left: 12%;
+    right: 12%;
+    background: linear-gradient(90deg, #31d9a1, #3c9bff, #9a57ff);
+    box-shadow: 0 0 15px #488cff;
+}
+
+.project {
+    position: relative;
+    padding: 26px 22px;
+    background: linear-gradient(145deg, #141d35, #0c1121);
+    border: 1px solid #718fff40;
+    border-radius: 17px;
     transition: .35s;
+    overflow: visible;
 }
 
-.project-card:hover {
-    transform: translateY(-8px) scale(1.015);
-    border-color: #8a70ff90;
-    box-shadow: 0 15px 45px #744dff20;
+.project::before {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #a276ff;
+    border: 3px solid #0b1124;
+    box-shadow: 0 0 15px #945cff;
 }
 
-.project-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 22px;
+.project.done::before {
+    background: #35d9a1;
+    box-shadow: 0 0 15px #35d9a1;
 }
 
-.project-icon {
-    font-size: 28px;
+.project.updating::before {
+    background: #42a5ff;
+    box-shadow: 0 0 20px #42a5ff;
+    animation: pulse 1.5s infinite;
+}
+
+.project:hover {
+    transform: translateY(-10px);
+    border-color: #a17bff;
+    box-shadow: 0 15px 45px #7d4cff25;
 }
 
 .status {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
+    display: inline-block;
     padding: 7px 10px;
     border-radius: 20px;
-    color: #a9c4ff;
-    background: #477dff20;
-    border: 1px solid #477dff45;
+    font-size: 10px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    background: #8357ff20;
+    color: #c2aaff;
+    border: 1px solid #9257ff70;
 }
 
-.project-card h3 {
-    font-size: 20px;
+.status.done {
+    color: #6cf0bc;
+    background: #20c88c18;
+    border-color: #20c88c70;
+}
+
+.status.updating {
+    color: #7ec5ff;
+    background: #268bff20;
+    border-color: #268bff80;
+}
+
+.project-icon {
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.project h3 {
+    font-size: 16px;
     margin-bottom: 12px;
 }
 
-.project-card p {
+.project p {
+    font-size: 12px;
     color: var(--muted);
-    font-size: 14px;
     line-height: 1.8;
 }
 
-.project-line {
-    height: 3px;
-    background: linear-gradient(90deg, var(--blue), var(--purple), transparent);
-    margin-top: 25px;
-    border-radius: 10px;
-    opacity: .7;
-}
-
 .community {
-    max-width: 1100px;
-    margin: 30px auto 100px;
-    padding: 75px 25px;
+    max-width: 1200px;
+    margin: 40px auto 100px;
+    padding: 85px 25px;
     text-align: center;
     border-radius: 25px;
+    border: 1px solid #648eff55;
     background:
-        linear-gradient(120deg, #111b3aee, #29184eee),
-        repeating-linear-gradient(45deg, #ffffff08 0 1px, transparent 1px 12px);
-    border: 1px solid #718eff35;
-    box-shadow: 0 0 70px #477dff15;
-    position: relative;
+        linear-gradient(90deg, #071124d9, #14163bd9),
+        url("nexora-bg.png") center 60% / cover;
+    box-shadow: 0 0 60px #477dff18;
     overflow: hidden;
 }
 
 .community h2 {
-    font-size: clamp(30px, 5vw, 45px);
-    margin-bottom: 17px;
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 15px 0;
 }
 
 .community p {
-    color: #b7c1dc;
-    line-height: 1.8;
-    max-width: 600px;
+    max-width: 620px;
     margin: 0 auto 30px;
+    color: #bdc9e2;
+    line-height: 1.9;
 }
 
 footer {
-    padding: 30px 8%;
-    border-top: 1px solid #ffffff12;
+    padding: 30px 7%;
+    border-top: 1px solid #ffffff15;
     display: flex;
     justify-content: space-between;
-    gap: 20px;
+    align-items: center;
     flex-wrap: wrap;
-    color: #78839f;
+    gap: 20px;
+    color: #8591ad;
     font-size: 12px;
 }
 
 footer strong {
+    color: white;
+    font-size: 20px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a:hover {
     color: white;
 }
 
 .reveal {
     opacity: 0;
     transform: translateY(35px);
-    transition: opacity .8s ease, transform .8s ease;
+    transition: .8s ease;
 }
 
 .reveal.visible {
@@ -496,38 +592,61 @@ footer strong {
     transform: translateY(0);
 }
 
-@keyframes appear {
+@keyframes heroIn {
     from { opacity: 0; transform: translateY(25px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes float {
-    0%, 100% { transform: translateY(0) rotate(-5deg); }
-    50% { transform: translateY(-25px) rotate(5deg); }
-}
-
-@keyframes gradientMove {
+@keyframes gradient {
     to { background-position: 200% center; }
 }
 
-@media (max-width: 800px) {
-    nav { padding: 17px 5%; }
-    .nav-links { gap: 13px; }
-    .nav-links a { font-size: 11px; }
-    .nav-links .discord-btn { padding: 10px 12px; }
-    section { padding: 80px 6%; }
-    .about-container { grid-template-columns: 1fr; }
-    .features-grid { grid-template-columns: 1fr; }
-    .roadmap { grid-template-columns: 1fr; }
-    .code-card { transform: none; }
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-13px); }
 }
 
-@media (max-width: 480px) {
-    .logo { font-size: 19px; }
-    .nav-links { gap: 9px; }
+@keyframes orbit {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(9px); }
+}
+
+@keyframes pulse {
+    50% { box-shadow: 0 0 25px #42a5ff; }
+}
+
+@media(max-width: 950px) {
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .roadmap { grid-template-columns: repeat(2, 1fr); row-gap: 45px; }
+    .roadmap::before { display: none; }
+    .project::before { display: none; }
+}
+
+@media(max-width: 700px) {
+    nav { padding: 16px 5%; }
+    .nav-links { gap: 12px; }
     .nav-links a { font-size: 10px; }
-    .nav-links .discord-btn { padding: 9px; }
+    .nav-links .discord-btn { padding: 10px; }
+    .logo { font-size: 19px; }
+    .hero { min-height: 700px; padding-top: 140px; }
     .hero h1 { letter-spacing: -2px; }
+    section { padding: 75px 6%; }
+    .about { grid-template-columns: 1fr; gap: 35px; }
+    .community { margin: 20px 5% 70px; }
+}
+
+@media(max-width: 480px) {
+    .features, .roadmap { grid-template-columns: 1fr; }
+    .nav-links { gap: 8px; }
+    .nav-links a { font-size: 9px; }
+    .nav-links .discord-btn { padding: 9px 7px; }
+    .hero p { font-size: 14px; }
+    .visual-card { min-height: 310px; }
+    footer { justify-content: center; text-align: center; }
 }
 </style>
 </head>
@@ -535,199 +654,158 @@ footer strong {
 <body>
 
 <nav>
-    <a href="index.html" class="logo">NEX<span>ORA</span></a>
-
+    <a href="#home" class="logo">NEX<span>ORA</span></a>
     <div class="nav-links">
         <a href="#home">Home</a>
         <a href="categories.html">Kategorien</a>
         <a href="#about">Über uns</a>
+        <a href="#roadmap">Roadmap</a>
         <a href="DEIN-DISCORD-LINK" class="discord-btn">Discord ↗</a>
     </div>
 </nav>
 
 <header class="hero" id="home">
     <div class="hero-content">
-        <div class="eyebrow">DIGITAL MARKETPLACE · NEXT GENERATION</div>
-
-        <h1>
-            Enter the world of<br>
-            <span class="gradient">NEXORA.</span>
-        </h1>
-
+        <div class="eyebrow">✦ DIGITAL MARKETPLACE · NEXT GENERATION</div>
+        <h1>Welcome to<br><span class="gradient">NEXORA.</span></h1>
         <p>
-            Entdecke digitale Produkte, innovative Ressourcen und neue Möglichkeiten.
-            NEXORA verbindet moderne digitale Inhalte mit einer Community,
-            die gemeinsam mehr erreichen möchte.
+            Deine Plattform für hochwertige digitale Produkte, moderne Projekte,
+            kreative Ressourcen und eine starke Community.
+            Entdecke neue Möglichkeiten mit NEXORA.
         </p>
-
-        <div class="hero-buttons">
-            <a href="categories.html" class="primary-btn">Kategorien entdecken ↗</a>
-            <a href="#about" class="secondary-btn">Mehr über NEXORA</a>
+        <div class="buttons">
+            <a href="categories.html" class="primary">▦ Kategorien entdecken →</a>
+            <a href="#about" class="secondary">ⓘ Über NEXORA</a>
         </div>
+        <div class="hero-scroll">⌄</div>
     </div>
 </header>
 
-<section id="about">
-    <div class="section-heading reveal">
-        <span>About NEXORA</span>
-        <h2>Mehr als nur ein Marketplace.</h2>
-        <p>Ein moderner Ort für digitale Produkte, Ideen und Möglichkeiten.</p>
+<div class="features">
+    <div class="feature reveal">
+        <div class="feature-icon">ϟ</div>
+        <h3>Moderne Projekte</h3>
+        <p>Innovative und durchdachte Lösungen für verschiedene digitale Plattformen.</p>
     </div>
+    <div class="feature reveal">
+        <div class="feature-icon">♧</div>
+        <h3>Starke Community</h3>
+        <p>Ein aktiver Austausch, Support und gemeinsame Entwicklung neuer Ideen.</p>
+    </div>
+    <div class="feature reveal">
+        <div class="feature-icon">◈</div>
+        <h3>Digitale Ressourcen</h3>
+        <p>Hochwertige Inhalte, Tools und Assets an einem zentralen Ort.</p>
+    </div>
+    <div class="feature reveal">
+        <div class="feature-icon">◇</div>
+        <h3>Qualität & Sicherheit</h3>
+        <p>Geprüfte Inhalte und ein zuverlässiges, modernes Nutzererlebnis.</p>
+    </div>
+</div>
 
-    <div class="about-container">
+<section id="about">
+    <div class="about">
         <div class="about-text reveal">
-            <h3>Deine Plattform für die digitale Welt.</h3>
-
+            <div class="eyebrow">ABOUT NEXORA</div>
+            <h2>Eine Plattform mit <span class="gradient">Anspruch.</span></h2>
             <p>
-                NEXORA steht für eine moderne und übersichtliche Plattform,
-                auf der digitale Inhalte und verschiedene Kategorien
-                an einem zentralen Ort zusammenkommen.
+                NEXORA steht für eine moderne und zentrale Anlaufstelle rund um
+                digitale Ressourcen, kreative Projekte und innovative Lösungen.
+                Unser Ziel ist es, Qualität, Übersichtlichkeit und ein
+                überzeugendes Nutzererlebnis zu vereinen.
             </p>
-
             <ul class="about-list">
-                <li><span class="check">✦</span> Moderne und übersichtliche Benutzeroberfläche</li>
-                <li><span class="check">✦</span> Verschiedene digitale Produktkategorien</li>
-                <li><span class="check">✦</span> Stetig wachsende Inhalte und neue Ideen</li>
-                <li><span class="check">✦</span> Community und Austausch</li>
-                <li><span class="check">✦</span> Fokus auf Qualität und Benutzerfreundlichkeit</li>
+                <li><span class="check">✓</span> Zentrale Plattform für digitale Inhalte</li>
+                <li><span class="check">✓</span> Moderne und intuitive Benutzeroberfläche</li>
+                <li><span class="check">✓</span> Stetige Weiterentwicklung und neue Funktionen</li>
+                <li><span class="check">✓</span> Eine aktive und wachsende Community</li>
             </ul>
         </div>
 
-        <div class="code-card reveal">
-            <div class="code-top">
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
+        <div class="visual-card reveal">
+            <div class="float-tag tag-one">⚡ Digital</div>
+            <div class="float-tag tag-two">♧ Community</div>
+            <div class="float-tag tag-three">✦ Innovation</div>
+            <div class="visual-center">
+                <div class="visual-logo">N</div>
+                <h3>NEXORA</h3>
+                <p>Digital Marketplace</p>
             </div>
-
-<pre>
-const nexora = {
-  platform: "Digital Marketplace",
-  categories: [
-    "FiveM",
-    "Roblox",
-    "More"
-  ],
-  focus: [
-    "Quality",
-    "Community",
-    "Innovation"
-  ],
-  status: "Growing..."
-};
-
-console.log("Welcome to NEXORA.");
-</pre>
         </div>
     </div>
 </section>
 
-<section>
-    <div class="section-heading reveal">
-        <span>Why NEXORA?</span>
-        <h2>Was dich erwartet.</h2>
-        <p>Alles an einem Ort. Modern, übersichtlich und auf das Wesentliche fokussiert.</p>
-    </div>
-
-    <div class="features-grid">
-        <div class="feature-card reveal">
-            <div class="feature-icon">⚡</div>
-            <h3>Modern Experience</h3>
-            <p>Ein futuristisches Design mit einer klaren Struktur und einer angenehmen Benutzererfahrung.</p>
-        </div>
-
-        <div class="feature-card reveal">
-            <div class="feature-icon">🌐</div>
-            <h3>Verschiedene Kategorien</h3>
-            <p>Entdecke unterschiedliche Bereiche und digitale Inhalte, die stetig erweitert werden können.</p>
-        </div>
-
-        <div class="feature-card reveal">
-            <div class="feature-icon">💎</div>
-            <h3>Qualität im Fokus</h3>
-            <p>Eine Plattform mit dem Anspruch, digitale Inhalte übersichtlich und ansprechend zu präsentieren.</p>
-        </div>
-    </div>
-</section>
-
-<section id="projects">
-    <div class="section-heading reveal">
-        <span>What's Next?</span>
-        <h2>Die Zukunft von NEXORA.</h2>
-        <p>Neue Ideen. Neue Funktionen. Neue Möglichkeiten.</p>
+<section class="roadmap-section" id="roadmap">
+    <div class="heading reveal">
+        <div class="eyebrow">✧ OUR ROADMAP</div>
+        <h2>Die Zukunft von <span class="gradient">NEXORA.</span></h2>
+        <p>Ein Überblick über aktuelle Entwicklungen, laufende Updates und geplante Projekte.</p>
     </div>
 
     <div class="roadmap">
 
-        <div class="project-card reveal">
-            <div class="project-top">
-                <div class="project-icon">🛍️</div>
-                <span class="status">GEPLANT</span>
-            </div>
-            <h3>Erweiterter Marketplace</h3>
-            <p>Mehr Kategorien, neue digitale Produkte und eine noch bessere Übersicht über alle Inhalte.</p>
-            <div class="project-line"></div>
+        <div class="project done reveal">
+            <span class="status done">✓ Abgeschlossen</span>
+            <div class="project-icon">🚀</div>
+            <h3>Plattform Launch</h3>
+            <p>Der offizielle Start von NEXORA mit den ersten Kernfunktionen.</p>
         </div>
 
-        <div class="project-card reveal">
-            <div class="project-top">
-                <div class="project-icon">👤</div>
-                <span class="status">GEPLANT</span>
-            </div>
-            <h3>Benutzerprofile</h3>
-            <p>Eine persönliche Umgebung mit Profilen und zusätzlichen Möglichkeiten für die Community.</p>
-            <div class="project-line"></div>
+        <div class="project updating reveal">
+            <span class="status updating">↻ Updating</span>
+            <div class="project-icon">🔄</div>
+            <h3>Marketplace Erweiterung</h3>
+            <p>Neue Kategorien, Inhalte und Verbesserungen am System.</p>
         </div>
 
-        <div class="project-card reveal">
-            <div class="project-top">
-                <div class="project-icon">🔔</div>
-                <span class="status">IN PLANUNG</span>
-            </div>
-            <h3>Updates & News</h3>
-            <p>Neue Veröffentlichungen, wichtige Ankündigungen und aktuelle Informationen direkt im Blick.</p>
-            <div class="project-line"></div>
+        <div class="project reveal">
+            <span class="status">✧ In Planung</span>
+            <div class="project-icon">👥</div>
+            <h3>Benutzerkonten</h3>
+            <p>Persönliche Profile, Favoriten und individuelle Bereiche.</p>
         </div>
 
-        <div class="project-card reveal">
-            <div class="project-top">
-                <div class="project-icon">🚀</div>
-                <span class="status">IN PLANUNG</span>
-            </div>
-            <h3>Weitere Funktionen</h3>
-            <p>NEXORA soll kontinuierlich wachsen. Weitere Features und Verbesserungen sind bereits als Ideen vorgesehen.</p>
-            <div class="project-line"></div>
+        <div class="project reveal">
+            <span class="status">✧ In Planung</span>
+            <div class="project-icon">✚</div>
+            <h3>Weitere Features</h3>
+            <p>Zusätzliche Funktionen, Integrationen und Optimierungen.</p>
         </div>
 
     </div>
 </section>
 
 <div class="community reveal">
-    <div class="eyebrow">JOIN THE COMMUNITY</div>
-    <h2>Werde Teil von <span class="gradient">NEXORA.</span></h2>
+    <div class="eyebrow">✦ JOIN THE COMMUNITY</div>
+    <h2>Become Part of <span class="gradient">NEXORA.</span></h2>
     <p>
-        Bleib auf dem Laufenden, entdecke Neuigkeiten und werde Teil
-        einer wachsenden Community.
+        Entdecke neue Möglichkeiten, bleib über aktuelle Entwicklungen informiert
+        und werde Teil einer Community, die digitale Ideen und Projekte verbindet.
     </p>
-    <a href="DEIN-DISCORD-LINK" class="primary-btn">Unserem Discord beitreten ↗</a>
+    <a href="DEIN-DISCORD-LINK" class="primary">Unserem Discord beitreten →</a>
 </div>
 
 <footer>
-    <div><strong>NEXORA</strong> · Digital Marketplace</div>
+    <div><strong>NEX<span class="gradient">ORA</span></strong></div>
     <div>© 2026 NEXORA. All rights reserved.</div>
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="categories.html">Kategorien</a>
+        <a href="#about">Über uns</a>
+        <a href="#roadmap">Roadmap</a>
+    </div>
 </footer>
 
 <script>
-const observer = new IntersectionObserver((entries) => {
+const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add("visible");
             observer.unobserve(entry.target);
         }
     });
-}, {
-    threshold: 0.12
-});
+}, { threshold: 0.12 });
 
 document.querySelectorAll(".reveal").forEach(element => {
     observer.observe(element);
