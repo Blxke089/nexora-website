@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXORA – Dein Hub für digitale Ressourcen, Tutorials und Support.">
+  <title>NEXORA — Digital Resource Hub</title>
+
+  <style>
+    :root {
+      --bg: #090910;
+      --panel: #151522;
+      --border: #29283b;
+      --text: #f5f3ff;
+      --muted: #a5a2b8;
+      --purple: #9875ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 75% -10%, #302052 0, transparent 38%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    header {
+      border-bottom: 1px solid #ffffff15;
+      position: sticky;
+      top: 0;
+      background: #090910ed;
+      backdrop-filter: blur(15px);
+      z-index: 10;
+    }
+
+    .navbar {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: var(--purple);
+    }
+
+    nav {
+      display: flex;
+      gap: 27px;
+    }
+
+    nav a {
+      color: var(--muted);
+      transition: .2s;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 19px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: white;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: var(--purple);
+    }
+
+    .primary {
+      background: linear-gradient(110deg, #7958ed, #b35fe4);
+      border: none;
+    }
+
+    /* HERO */
+
+    .hero {
+      text-align: center;
+      padding: 105px 0 85px;
+    }
+
+    .badge {
+      display: inline-block;
+      color: #c9b8ff;
+      background: #9875ff18;
+      border: 1px solid #9875ff55;
+      border-radius: 50px;
+      padding: 7px 15px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: clamp(43px, 7vw, 78px);
+      line-height: 1.05;
+      letter-spacing: -3px;
+      margin: 25px 0;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, #a78bfa, #e2a4ff, #7dddf0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 13px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 65px;
+      margin-top: 65px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stats strong {
+      display: block;
+      color: white;
+      font-size: 20px;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 65px 0;
+    }
+
+    .section-label {
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .section-title {
+      font-size: 31px;
+      margin: 8px 0;
+    }
+
+    .section-description {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .product {
+      background: linear-gradient(145deg, #191927, #10101a);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      overflow: hidden;
+      transition: .2s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      border-color: var(--purple);
+    }
+
+    .product-image {
+      height: 155px;
+      display: grid;
+      place-items: center;
+      font-size: 45px;
+      background: linear-gradient(135deg, #302052, #171725);
+    }
+
+    .product-content {
+      padding: 20px;
+    }
+
+    .tag {
+      color: #c9b8ff;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .product h3 {
+      margin: 9px 0 5px;
+    }
+
+    .product p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .product-footer {
+      border-top: 1px solid var(--border);
+      margin-top: 18px;
+      padding-top: 13px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .price {
+      color: white;
+      font-weight: bold;
+    }
+
+    /* SEARCH */
+
+    .search {
+      width: 100%;
+      max-width: 420px;
+      padding: 13px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: white;
+      margin: 15px 0 20px;
+    }
+
+    /* INFO */
+
+    .info-box {
+      padding: 30px;
+      background: linear-gradient(135deg, #211938, #141421);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .info-box p {
+      color: var(--muted);
+      margin: 10px 0 20px;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .support-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 23px;
+      border-radius: 15px;
+    }
+
+    .support-card h3 {
+      margin-bottom: 7px;
+    }
+
+    .support-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    @media(max-width: 750px) {
+      nav {
+        display: none;
+      }
+
+      .products,
+      .support-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .stats {
+        gap: 22px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+
+    <a href="#" class="logo">NEX<span>ORA</span></a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#marketplace">Marketplace</a>
+      <a href="#tutorials">Tutorials</a>
+      <a href="#support">Support</a>
+    </nav>
+
+    <a href="#marketplace" class="button primary">
+      Explore Resources
+    </a>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+
+  <div class="container hero" id="home">
+
+    <div class="badge">✦ YOUR DIGITAL RESOURCE HUB</div>
+
+    <h1>
+      Everything you need.<br>
+      <span class="gradient">One place.</span>
+    </h1>
+
+    <p>
+      Entdecke hochwertige digitale Ressourcen,
+      praktische Tools und verständliche Tutorials –
+      alles übersichtlich an einem Ort.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#marketplace" class="button primary">
+        Marketplace entdecken →
+      </a>
+
+      <a href="#tutorials" class="button">
+        Tutorials ansehen
+      </a>
+    </div>
+
+    <div class="stats">
+      <div>
+        <strong>Resources</strong>
+        Digitale Inhalte
+      </div>
+
+      <div>
+        <strong>Tutorials</strong>
+        Wissen & Guides
+      </div>
+
+      <div>
+        <strong>Support</strong>
+        Wir helfen dir
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MARKETPLACE -->
+
+  <section class="container" id="marketplace">
+
+    <div class="section-label">Marketplace</div>
+
+    <h2 class="section-title">
+      Finde deinen nächsten Vorteil.
+    </h2>
+
+    <p class="section-description">
+      Entdecke unsere digitalen Ressourcen.
+    </p>
+
+    <input
+      class="search"
+      type="text"
+      id="search"
+      placeholder="Ressourcen durchsuchen..."
+      oninput="searchProducts()"
+    >
+
+    <div class="products" id="products">
+
+      <article class="product">
+        <div class="product-image">✦</div>
+
+        <div class="product-content">
+          <span class="tag">TOOLS</span>
+          <h3>Creator Toolkit</h3>
+
+          <p>
+            Eine Sammlung praktischer Tools
+            für deinen täglichen Workflow.
+          </p>
+
+          <div class="product-footer">
+            <span>Digitale Ressource</span>
+            <span class="price">Coming soon</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-image">⌘</div>
+
+        <div class="product-content">
+          <span class="tag">GUIDES</span>
+          <h3>Starter Guide</h3>
+
+          <p>
+            Schritt-für-Schritt-Anleitungen
+            für deinen Einstieg.
+          </p>
+
+          <div class="product-footer">
+            <span>Knowledge</span>
+            <span class="price">Coming soon</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-image">◈</div>
+
+        <div class="product-content">
+          <span class="tag">DESIGN</span>
+          <h3>Design Pack</h3>
+
+          <p>
+            Inspiration und Assets für
+            einen modernen Look.
+          </p>
+
+          <div class="product-footer">
+            <span>Creative Assets</span>
+            <span class="price">Coming soon</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- TUTORIALS -->
+
+  <section class="container" id="tutorials">
+
+    <div class="section-label">Knowledge Base</div>
+
+    <h2 class="section-title">
+      Learn something new.
+    </h2>
+
+    <p class="section-description">
+      Tutorials, Anleitungen und hilfreiche Antworten.
+    </p>
+
+    <div class="info-box">
+
+      <h3>Willkommen im Tutorial Center.</h3>
+
+      <p>
+        Hier findest du künftig ausführliche Anleitungen
+        zu unseren Produkten, Installationen und Einstellungen.
+        Die Inhalte werden später auch auf Englisch verfügbar sein.
+      </p>
+
+      <a href="#support" class="button">
+        Hilfe erhalten →
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- SUPPORT -->
+
+  <section class="container" id="support">
+
+    <div class="section-label">Support Center</div>
+
+    <h2 class="section-title">
+      Wie können wir helfen?
+    </h2>
+
+    <p class="section-description">
+      Wähle den passenden Supportbereich.
+    </p>
+
+    <div class="support-grid">
+
+      <div class="support-card">
+        <h3>◉ Order Support</h3>
+        <p>
+          Hilfe rund um Bestellungen und Zugänge.
+        </p>
+      </div>
+
+      <div class="support-card">
+        <h3>⌁ Technical Support</h3>
+        <p>
+          Technische Probleme melden und Hilfe erhalten.
+        </p>
+      </div>
+
+      <div class="support-card">
+        <h3>✦ General Questions</h3>
+        <p>
+          Allgemeine Fragen und weitere Anliegen.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <strong class="logo">NEX<span>ORA</span></strong>
+    <span>© 2026 NEXORA. All rights reserved.</span>
+    <span>Digital Resource Hub</span>
+  </div>
+</footer>
+
+<script>
+  function searchProducts() {
+
+    const input = document
+      .getElementById("search")
+      .value
+      .toLowerCase();
+
+    const products = document.querySelectorAll(".product");
+
+    products.forEach(product => {
+
+      const text = product.innerText.toLowerCase();
+
+      product.style.display =
+        text.includes(input) ? "block" : "none";
+
+    });
+
+  }
+</script>
+
+</body>
+</html>
