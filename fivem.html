@@ -328,6 +328,37 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 @media(prefers-reduced-motion:reduce){.legal-menu-panel{animation:none}}
 .nav-brand-group{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex:0 0 auto;margin-right:auto;min-width:max-content}
 .nav-brand-group .legal-menu{margin-left:0}
+
+/* MOBILE QA PASS */
+@media(max-width:760px){
+ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;padding:10px 4%;min-height:0}
+ .nav-brand-group{display:flex;align-items:center;gap:7px;min-width:0;margin:0}
+ .nav-brand-group .logo{font-size:19px}
+ .legal-menu{margin:0}
+ .legal-menu summary{font-size:10px;padding:7px 8px}
+ .legal-menu-panel{left:0;right:auto;min-width:190px}
+ .nav-links{display:flex;flex:1 0 100%;width:100%;justify-content:space-between;gap:clamp(5px,1.8vw,10px);min-width:0;flex-wrap:nowrap}
+ .nav-links a{font-size:clamp(9px,2.5vw,11px);white-space:nowrap}
+ .nav-links .nx-account-btn{font-size:10px;padding:8px 9px}
+ main{padding:36px 15px 70px}
+ .filter-panel{padding:18px}
+ .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .filter-select{padding:12px 9px;font-size:11px}
+ .product-grid{grid-template-columns:1fr;gap:17px}
+ .product-inner{min-height:0}
+ .banner{padding:30px 18px}
+ footer{padding:25px 5%}
+ .footer{justify-content:center;text-align:center}
+ .footer-links{justify-content:center;gap:12px}
+}
+@media(max-width:390px){
+ .nav-brand-group .logo{font-size:17px}
+ .legal-menu summary{font-size:9px;padding:6px}
+ .nav-links{gap:5px}
+ .nav-links a{font-size:9px}
+ .filter-grid{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 
