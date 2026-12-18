@@ -814,13 +814,15 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 @keyframes legalDropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.legal-menu{margin-left:6px}.legal-menu summary{padding:8px 7px;font-size:11px}.legal-menu-panel{left:0;right:auto;min-width:195px}}
 @media(prefers-reduced-motion:reduce){.legal-menu-panel{animation:none}}
+.nav-brand-group{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex:0 0 auto;margin-right:auto;min-width:max-content}
+.nav-brand-group .legal-menu{margin-left:0}
 </style>
 </head>
 
 <body>
 
 <header class="navbar">
-    <a href="index.html" class="logo">NEXORA</a>
+    <div class="nav-brand-group"><a href="index.html" class="logo">NEXORA</a>
     <details class="legal-menu">
   <summary>Terms of Use <span aria-hidden="true">⌄</span></summary>
   <div class="legal-menu-panel">
@@ -829,7 +831,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     <a href="privacy.html">Datenschutz</a>
     <a href="refunds.html">Rückerstattungen</a>
   </div>
-</details>
+</details></div>
 
     <nav class="nav-links">
         <a href="index.html">Home</a>
