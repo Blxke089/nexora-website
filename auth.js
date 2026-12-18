@@ -32,14 +32,12 @@ style.textContent = `
 .nx-auth-field{display:block;margin:13px 0;color:#c5d0e7;font-size:12px;font-weight:700}
 .nx-auth-field input{display:block;width:100%;margin-top:7px;padding:13px 14px;border:1px solid #ffffff22;border-radius:10px;background:#080e1d;color:white;outline:none}
 .nx-auth-field input:focus{border-color:#579bff;box-shadow:0 0 0 3px #579bff20}
-.nx-auth-submit{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:112px;min-height:36px;margin:0;padding:8px 16px;border:1px solid #ffffff30;border-radius:11px;color:#dce7ff;font-size:11px;font-weight:750;cursor:pointer;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(111,145,255,.12));box-shadow:inset 0 1px #ffffff18,0 5px 16px #0002;backdrop-filter:blur(14px);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}
-.nx-auth-submit:hover{transform:translateY(-2px);border-color:#9bbaff88;color:#fff;background:linear-gradient(135deg,#ffffff1b,#806bff30);box-shadow:0 8px 22px #477dff24,inset 0 1px #ffffff28}
+.nx-auth-submit{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:76px;min-height:29px;margin:0;padding:5px 11px;border:1px solid #ffffff27;border-radius:9px;color:#cbd7ed;font-size:10px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(111,145,255,.10));box-shadow:inset 0 1px #ffffff12,0 3px 12px #0002;backdrop-filter:blur(14px);transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.nx-auth-submit:hover{transform:translateY(-2px);border-color:#9bbaff70;color:#fff;background:linear-gradient(135deg,#ffffff17,#806bff24);box-shadow:0 6px 16px #477dff20,inset 0 1px #ffffff20}
 .nx-auth-submit:active{transform:scale(.98)}
 .nx-auth-submit:disabled{opacity:.65;cursor:wait;transform:none}
-.nx-auth-discord{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:50px;margin:12px 0 0;padding:0 18px;border-radius:13px}
-.nx-auth-discord:after{content:"Mit Discord anmelden";font:750 12px Inter,Arial,sans-serif}
-.nx-auth-footer-actions{display:flex;justify-content:flex-end;align-items:center;margin-top:13px}
-.nx-auth-discord{display:grid;place-items:center;width:54px;height:54px;margin:12px 0 0 auto;padding:0;border:1px solid #8795ff55;border-radius:18px;color:#fff;cursor:pointer;background:linear-gradient(145deg,#6875f5,#4654d9);box-shadow:0 8px 24px #5865f244,inset 0 1px #ffffff35;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.nx-auth-footer-actions{display:flex;justify-content:flex-end;align-items:center;margin-top:12px}
+.nx-auth-discord{display:grid;place-items:center;width:54px;height:54px;margin:12px auto 0;padding:0;border:1px solid #8795ff55;border-radius:18px;color:#fff;cursor:pointer;background:linear-gradient(145deg,#6875f5,#4654d9);box-shadow:0 8px 24px #5865f244,inset 0 1px #ffffff35;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
 .nx-auth-discord svg{width:29px;height:29px;fill:currentColor}
 .nx-auth-discord:hover{transform:translateY(-3px) scale(1.05);filter:brightness(1.12);box-shadow:0 13px 30px #5865f266,0 0 24px #7785ff55}
 .nx-auth-discord:active{transform:scale(.97)}
