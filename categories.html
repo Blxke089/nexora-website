@@ -15,8 +15,6 @@
     --bg: #070914;
     --text: #f4f6ff;
     --muted: #9ba4bd;
-    --blue: #66baff;
-    --purple: #a875ff;
 }
 
 * {
@@ -36,17 +34,24 @@ body {
     overflow-x: hidden;
 }
 
-/* CUSTOM BACKGROUND */
+/* VIDEO BACKGROUND */
 
-body::before {
-    content: "";
+.products-video {
     position: fixed;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     z-index: -2;
     pointer-events: none;
-    background:
-        linear-gradient(rgba(7,9,20,.68), rgba(7,9,20,.86)),
-        url("products-bg.png") center center / cover no-repeat;
+}
+
+.video-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 19, .78);
+    z-index: -1;
+    pointer-events: none;
 }
 
 body::after {
@@ -60,7 +65,6 @@ body::after {
         linear-gradient(rgba(130,160,255,.07) 1px, transparent 1px),
         linear-gradient(90deg, rgba(130,160,255,.07) 1px, transparent 1px);
     background-size: 55px 55px;
-    mask-image: linear-gradient(to bottom, black, transparent 85%);
 }
 
 a {
@@ -218,7 +222,7 @@ a {
     margin: auto;
 }
 
-/* PRODUCTS SECTION */
+/* PRODUCTS */
 
 .products-section {
     padding: 55px 8% 115px;
@@ -288,7 +292,7 @@ a {
 
 .search-hint {
     text-align: center;
-    color: #727d99;
+    color: #9ba4bd;
     font-size: 11px;
     margin-top: 13px;
 }
@@ -475,7 +479,7 @@ a {
     background:
         radial-gradient(ellipse at 20% 20%,rgba(75,130,255,.2),transparent 50%),
         radial-gradient(ellipse at 80% 80%,rgba(155,80,255,.2),transparent 50%),
-        #101329;
+        rgba(16,19,41,.95);
     border: 1px solid rgba(145,130,255,.2);
     box-shadow: 0 0 60px rgba(90,80,200,.1);
 }
@@ -519,6 +523,7 @@ footer {
     gap: 20px;
     color: #777f98;
     font-size: 12px;
+    background: rgba(7,9,20,.65);
 }
 
 .footer-logo {
@@ -528,7 +533,7 @@ footer {
     letter-spacing: 1px;
 }
 
-/* REVEAL ANIMATION */
+/* REVEAL */
 
 .reveal {
     opacity: 0;
@@ -621,6 +626,12 @@ footer {
 
 <body>
 
+<!-- DEIN NEUES VIDEO OHNE TON -->
+<video class="products-video" autoplay muted loop playsinline preload="auto">
+    <source src="1000010455_stumm.mp4" type="video/mp4">
+</video>
+<div class="video-overlay"></div>
+
 <!-- NAVBAR -->
 <nav class="navbar">
     <a href="index.html" class="logo">NEXORA</a>
@@ -631,7 +642,7 @@ footer {
         <a href="categories.html" class="active">Produkte</a>
         <a href="index.html#roadmap">Roadmap</a>
         <a href="index.html#discord">Discord</a>
-        <a href="DEIN-DISCORD-LINK" class="discord-nav" target="_blank">Community</a>
+        <a href="DEIN-DISCORD-LINK" class="discord-nav" target="_blank" rel="noopener">Community</a>
     </div>
 </nav>
 
@@ -732,7 +743,7 @@ footer {
             mit anderen Mitgliedern unserer Community aus.
         </p>
 
-        <a href="DEIN-DISCORD-LINK" target="_blank" class="discord-button">
+        <a href="DEIN-DISCORD-LINK" target="_blank" rel="noopener" class="discord-button">
             UNSEREM DISCORD BEITRETEN →
         </a>
     </div>
