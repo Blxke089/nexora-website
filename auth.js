@@ -32,12 +32,13 @@ style.textContent = `
 .nx-auth-field{display:block;margin:13px 0;color:#c5d0e7;font-size:12px;font-weight:700}
 .nx-auth-field input{display:block;width:100%;margin-top:7px;padding:13px 14px;border:1px solid #ffffff22;border-radius:10px;background:#080e1d;color:white;outline:none}
 .nx-auth-field input:focus{border-color:#579bff;box-shadow:0 0 0 3px #579bff20}
-.nx-auth-submit{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:13px 0 0;padding:13px 18px;border:1px solid #8eb6ff65;border-radius:12px;color:#fff;font-size:13px;font-weight:800;cursor:pointer;background:linear-gradient(110deg,#388cff,#824aff);box-shadow:0 9px 24px #477dff30,inset 0 1px #ffffff35;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
-.nx-auth-submit:before{content:"";position:absolute;top:-80%;left:-35%;width:24%;height:260%;transform:rotate(25deg);background:#ffffff35;transition:left .55s ease}
-.nx-auth-submit:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 13px 30px #477dff55,0 0 22px #8a65ff22,inset 0 1px #ffffff45}
-.nx-auth-submit:hover:before{left:125%}
-.nx-auth-submit:active{transform:translateY(0) scale(.99)}
+.nx-auth-submit{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:112px;min-height:36px;margin:0;padding:8px 16px;border:1px solid #ffffff30;border-radius:11px;color:#dce7ff;font-size:11px;font-weight:750;cursor:pointer;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(111,145,255,.12));box-shadow:inset 0 1px #ffffff18,0 5px 16px #0002;backdrop-filter:blur(14px);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}
+.nx-auth-submit:hover{transform:translateY(-2px);border-color:#9bbaff88;color:#fff;background:linear-gradient(135deg,#ffffff1b,#806bff30);box-shadow:0 8px 22px #477dff24,inset 0 1px #ffffff28}
+.nx-auth-submit:active{transform:scale(.98)}
 .nx-auth-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.nx-auth-discord{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:50px;margin:12px 0 0;padding:0 18px;border-radius:13px}
+.nx-auth-discord:after{content:"Mit Discord anmelden";font:750 12px Inter,Arial,sans-serif}
+.nx-auth-footer-actions{display:flex;justify-content:flex-end;align-items:center;margin-top:13px}
 .nx-auth-discord{display:grid;place-items:center;width:54px;height:54px;margin:12px 0 0 auto;padding:0;border:1px solid #8795ff55;border-radius:18px;color:#fff;cursor:pointer;background:linear-gradient(145deg,#6875f5,#4654d9);box-shadow:0 8px 24px #5865f244,inset 0 1px #ffffff35;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
 .nx-auth-discord svg{width:29px;height:29px;fill:currentColor}
 .nx-auth-discord:hover{transform:translateY(-3px) scale(1.05);filter:brightness(1.12);box-shadow:0 13px 30px #5865f266,0 0 24px #7785ff55}
@@ -77,13 +78,15 @@ overlay.innerHTML = `
       <label class="nx-auth-field">E-Mail-Adresse<input id="nxAuthEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label>
       <label class="nx-auth-field">Passwort<input id="nxAuthPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="Mindestens 6 Zeichen"></label>
       <button id="nxForgot" class="nx-auth-forgot" type="button">Passwort vergessen?</button>
-      <button class="nx-auth-submit" id="nxAuthSubmit" type="submit">Anmelden</button>
-    </form>
+      </form>
     <div class="nx-auth-social">
       <div class="nx-auth-social-label">Anmelden mit:</div>
       <button class="nx-auth-discord" id="nxDiscordLogin" type="button" aria-label="Mit Discord anmelden" title="Mit Discord anmelden">
         <svg viewBox="0 0 127.14 96.36" role="img" aria-hidden="true"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.84 97.68 97.68 0 0 0-29.1 0A72.37 72.37 0 0 0 45.65 0a105.89 105.89 0 0 0-26.25 8.09C2.78 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.2 16.15 77.7 77.7 0 0 0 6.9-11.18 68.42 68.42 0 0 1-10.87-5.18c.91-.66 1.8-1.34 2.66-2.04 20.96 9.82 43.7 9.82 64.41 0 .87.7 1.76 1.38 2.67 2.04a68.68 68.68 0 0 1-10.89 5.19 77 77 0 0 0 6.9 11.17 105.1 105.1 0 0 0 32.21-16.15c2.64-27.38-4.52-51.1-19.03-72.14ZM42.45 65.65c-6.27 0-11.43-5.75-11.43-12.8s5.05-12.8 11.43-12.8 11.54 5.8 11.43 12.8c0 7.05-5.05 12.8-11.43 12.8Zm42.24 0c-6.27 0-11.43-5.75-11.43-12.8s5.05-12.8 11.43-12.8 11.54 5.8 11.43 12.8c0 7.05-5.05 12.8-11.43 12.8Z"/></svg>
       </button>
+    </div>
+    <div class="nx-auth-footer-actions">
+      <button class="nx-auth-submit" id="nxAuthSubmit" type="submit" form="nxAuthForm">Anmelden</button>
     </div>
     <p class="nx-auth-message" id="nxAuthMessage" role="status"></p>
     <p class="nx-auth-legal">Mit der Registrierung stimmst du der Nutzung deines Kontos für NEXORA zu.</p>
