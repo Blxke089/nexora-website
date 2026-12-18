@@ -979,7 +979,7 @@ footer strong {
 <header class="hero" id="home">
 
     <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true">
-        <source src="./1000010451_stumm.mp4" type="video/mp4">
+        <source src="./1000010455_stumm.mp4" type="video/mp4">
     </video>
 
     <div class="hero-content">
@@ -995,7 +995,7 @@ footer strong {
     </div>
 </header>
 
-<!-- DESKTOP + MOBILE VIDEO PLAYBACK -->
+<!-- HOMEPAGE VIDEO PLAYBACK -->
 <script>
 (() => {
     const video = document.querySelector(".hero-video");
@@ -1010,65 +1010,22 @@ footer strong {
 
     const startVideo = () => {
         if (document.visibilityState !== "visible") return;
-        const attempt = video.play();
-        if (attempt && typeof attempt.catch === "function") {
-            attempt.catch(error => {
-                console.warn("NEXORA background video could not autoplay:", error);
+        const playAttempt = video.play();
+        if (playAttempt && typeof playAttempt.catch === "function") {
+            playAttempt.catch(() => {
+                // Retry when the browser allows playback after interaction.
             });
         }
     };
 
-    let fallbackUsed = false;
-    let playbackWatchdog;
-
-    const confirmPlayback = () => {
-        if (!video.paused && video.readyState >= 2) {
-            clearTimeout(playbackWatchdog);
-        }
-    };
-
-    video.addEventListener("playing", confirmPlayback);
     video.addEventListener("canplay", startVideo);
     video.addEventListener("loadeddata", startVideo);
-
-    // Desktop browsers can occasionally stall on the larger MP4 without
-    // firing an error. Switch to the smaller encoded clip if playback never starts.
-    const useFallback = () => {
-        if (fallbackUsed) return;
-        fallbackUsed = true;
-        clearTimeout(playbackWatchdog);
-        video.pause();
-        video.removeAttribute("src");
-        video.querySelectorAll("source").forEach(source => source.remove());
-        video.src = "./1000010455_stumm.mp4";
-        video.load();
-        startVideo();
-    };
-
-    video.addEventListener("error", () => {
-        console.error("NEXORA homepage video failed:", video.currentSrc);
-
-        // The smaller product-page clip is a fallback for browsers
-        // that cannot decode or load the original homepage MP4.
-        useFallback();
-    });
-
-    video.addEventListener("stalled", () => {
-        playbackWatchdog = setTimeout(() => {
-            if (video.paused || video.readyState < 2) useFallback();
-        }, 5000);
-    });
-
-    playbackWatchdog = setTimeout(() => {
-        if (video.paused || video.readyState < 2) useFallback();
-    }, 9000);
-
-    if (video.readyState >= 2) startVideo();
-    else video.load();
-
     document.addEventListener("visibilitychange", startVideo);
     window.addEventListener("pageshow", startVideo);
     window.addEventListener("pointerdown", startVideo, { once: true });
+
+    if (video.readyState >= 2) startVideo();
+    else video.load();
 })();
 </script>
 
