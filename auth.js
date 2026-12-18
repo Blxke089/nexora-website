@@ -46,9 +46,9 @@ style.textContent = `
 .nx-auth-social-label:before,.nx-auth-social-label:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ffffff26)}
 .nx-auth-social-label:after{background:linear-gradient(90deg,#ffffff26,transparent)}
 .nx-auth-social{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
-.nx-auth-social-label{justify-content:center;width:100%;text-align:center}
-.nx-auth-social-label:before{background:linear-gradient(90deg,transparent,#ffffff26)}
-.nx-auth-social-label:after{display:none}
+.nx-auth-social-label{display:block;width:100%;text-align:center;justify-content:initial}
+.nx-auth-social-label:before{display:none!important}
+.nx-auth-social-label:after{display:none!important}
 .nx-auth-forgot{display:block;width:max-content;margin:5px 0 12px auto;padding:5px 0;color:#9ec5ff;font:600 12px Inter,Arial,sans-serif;cursor:pointer;background:none;border:0;transition:color .2s ease,text-shadow .2s ease}
 .nx-auth-forgot:hover{color:#d5c5ff;text-shadow:0 0 14px #9b75ff99}
 .nx-auth-forgot:focus-visible{outline:2px solid #9ec5ff;outline-offset:4px;border-radius:4px}
