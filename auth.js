@@ -30,7 +30,9 @@ style.textContent = `
 .nx-auth-field input:focus{border-color:#579bff;box-shadow:0 0 0 3px #579bff20}
 .nx-auth-submit,.nx-auth-discord{width:100%;border:0;border-radius:10px;padding:14px;margin-top:12px;color:#fff;font-weight:800;cursor:pointer;background:linear-gradient(110deg,#388cff,#824aff);box-shadow:0 0 22px #477dff35}
 .nx-auth-discord{background:#5865f2}
-.nx-auth-forgot{display:block;text-align:right;margin:4px 0 8px;color:#9ec5ff;font-size:12px;cursor:pointer;background:none;border:0}
+.nx-auth-forgot{display:block;width:max-content;margin:5px 0 12px auto;padding:5px 0;color:#9ec5ff;font:600 12px Inter,Arial,sans-serif;cursor:pointer;background:none;border:0;transition:color .2s ease,text-shadow .2s ease}
+.nx-auth-forgot:hover{color:#d5c5ff;text-shadow:0 0 14px #9b75ff99}
+.nx-auth-forgot:focus-visible{outline:2px solid #9ec5ff;outline-offset:4px;border-radius:4px}
 .nx-auth-divider{display:flex;align-items:center;gap:12px;color:#7584a5;font-size:11px;margin:17px 0}
 .nx-auth-divider:before,.nx-auth-divider:after{content:"";height:1px;background:#ffffff20;flex:1}
 .nx-auth-message{min-height:18px;margin-top:13px;color:#9ec5ff;font-size:12px;line-height:1.5;text-align:center}
