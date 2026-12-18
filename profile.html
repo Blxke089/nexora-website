@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08091a">
+<title>Mein Konto | NEXORA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080a17;--panel:#11182b;--blue:#579bff;--purple:#a36aff;--muted:#aab6d1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Inter,sans-serif;background:var(--bg);color:#f5f7ff;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 15% 15%,#315cba30,transparent 40%),radial-gradient(ellipse at 85% 50%,#863cbd20,transparent 40%)}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:5;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;background:#080a17df;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff18}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px;background:linear-gradient(100deg,#70c4ff,#b47aff,#65e2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-back{font-size:13px;color:#bdc8df}
+main{width:min(100% - 36px,1050px);margin:65px auto 100px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:3px;color:#b79aff}
+h1{font-size:clamp(34px,6vw,52px);margin:12px 0 10px}
+.intro{color:var(--muted);line-height:1.7;margin-bottom:35px}
+.profile-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px}
+.panel{padding:28px;border:1px solid #719bff40;border-radius:18px;background:linear-gradient(145deg,#141d35,#0c1121);box-shadow:0 18px 50px #0004}
+.identity{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#388cff,#9652ff);font-size:24px;font-weight:900;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.identity h2{font-size:19px;margin-bottom:5px}
+.identity p,.muted{color:var(--muted);font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.panel h3{font-size:17px;margin-bottom:12px}
+.data-row{padding:13px 0;border-bottom:1px solid #ffffff12}
+.data-row:last-child{border-bottom:0}
+.data-row small{display:block;color:#8292b4;font-size:10px;margin-bottom:5px}
+.data-row strong{font-size:13px;overflow-wrap:anywhere}
+.action{display:inline-flex;justify-content:center;align-items:center;width:100%;padding:13px 16px;margin-top:15px;border:1px solid #ffffff25;border-radius:10px;background:linear-gradient(110deg,#388cff,#824aff);color:white;font-weight:800;font-size:12px;cursor:pointer}
+.action.secondary{background:#111a2d}
+.action.danger{background:#321a2a;border-color:#a34b6a}
+.notice{min-height:20px;margin-top:12px;color:#9ec5ff;font-size:12px;line-height:1.5}
+.download-empty{margin-top:17px;padding:18px;border:1px dashed #719bff55;border-radius:12px;color:var(--muted);font-size:12px;line-height:1.7}
+@media(max-width:760px){.profile-grid{grid-template-columns:1fr}nav{padding:16px 5%}main{margin-top:42px}.panel{padding:22px}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="index.html">NEXORA</a><a class="nav-back" href="categories.html">← Zurück zu den Produkten</a></nav>
+<main>
+<span class="eyebrow">NEXORA ACCOUNT</span>
+<h1>Mein Konto.</h1>
+<p class="intro">Verwalte hier deine Kontodaten, verbinde Discord und behalte deine Downloads im Blick.</p>
+<div id="profileLoading" class="panel">Dein Konto wird geladen …</div>
+<div id="profileContent" hidden>
+<div class="profile-grid">
+<section class="panel">
+<div class="identity"><div class="avatar" id="avatar">N</div><div><h2 id="displayName">NEXORA Member</h2><p id="emailAddress"></p></div></div>
+<h3>Kontoinformationen</h3>
+<div class="data-row"><small>Benutzername</small><strong id="username">–</strong></div>
+<div class="data-row"><small>Registriert seit</small><strong id="createdAt">–</strong></div>
+<div class="data-row"><small>Discord-Status</small><strong id="discordStatus">Nicht verbunden</strong></div>
+<button class="action" id="connectDiscord">Discord verbinden</button>
+<button class="action secondary" id="editUsername">Benutzernamen festlegen</button>
+<button class="action danger" id="signOut">Abmelden</button>
+<p class="notice" id="profileNotice"></p>
+</section>
+<section class="panel">
+<h3>Meine Downloads</h3>
+<p class="muted">Hier werden später deine freigeschalteten NEXORA-Produkte und Downloads angezeigt.</p>
+<div class="download-empty">Noch keine Downloads vorhanden.<br>Deine verfügbaren Produkte erscheinen hier, sobald sie deinem Konto zugewiesen wurden.</div>
+</section>
+</div>
+</div>
+</main>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const supabase=createClient("https://mlreatvptjygwqzfhklj.supabase.co","sb_publishable__Om9psKbnfT126CCwdR6_A_GVbmE5ss");
+const SITE_URL="https://blxke089.github.io/nexora-website/";
+const loading=document.getElementById("profileLoading");
+const content=document.getElementById("profileContent");
+const notice=document.getElementById("profileNotice");
+const say=(text,error=false)=>{notice.textContent=text;notice.style.color=error?"#ff9caa":"#9ec5ff"};
+async function loadProfile(){
+ const {data:{user},error}=await supabase.auth.getUser();
+ if(error||!user){location.href=SITE_URL+"?auth=required";return}
+ const meta=user.user_metadata||{};
+ const discordIdentity=(user.identities||[]).find(i=>i.provider==="discord");
+ const discordMeta=discordIdentity?.identity_data||{};
+ const discordId=discordMeta.provider_id||discordMeta.sub||null;
+ const discordName=discordMeta.full_name||discordMeta.name||discordMeta.username||null;
+ const avatarUrl=discordMeta.avatar_url||discordMeta.picture||meta.avatar_url||null;
+ const username=meta.username||discordName||user.email?.split("@")[0]||"NEXORA Member";
+ const profile={user_id:user.id,username,avatar_url:avatarUrl,discord_id:discordId,discord_username:discordName,discord_connected:!!discordIdentity};
+ const {error:saveError}=await supabase.from("profiles").upsert(profile,{onConflict:"user_id"});
+ if(saveError) console.warn("Profil konnte nicht synchronisiert werden:",saveError.message);
+ document.getElementById("displayName").textContent=username;
+ document.getElementById("emailAddress").textContent=user.email||"Mit Discord angemeldet";
+ document.getElementById("username").textContent=username;
+ document.getElementById("createdAt").textContent=new Date(user.created_at).toLocaleDateString("de-DE");
+ document.getElementById("discordStatus").textContent=discordIdentity?("Verbunden"+(discordName?" · "+discordName:"")):"Nicht verbunden";
+ document.getElementById("connectDiscord").textContent=discordIdentity?"Discord ist verbunden":"Discord verbinden";
+ if(avatarUrl) document.getElementById("avatar").innerHTML='<img src="'+avatarUrl.replace(/"/g,"&quot;")+'" alt="Profilbild">';
+ else document.getElementById("avatar").textContent=(username[0]||"N").toUpperCase();
+ loading.hidden=true;content.hidden=false;
+}
+document.getElementById("connectDiscord").addEventListener("click",async()=>{
+ say("Weiterleitung zu Discord …");
+ const {error}=await supabase.auth.linkIdentity({provider:"discord",options:{redirectTo:SITE_URL+"profile.html"}});
+ if(error)say(error.message,true);
+});
+document.getElementById("editUsername").addEventListener("click",async()=>{
+ const current=document.getElementById("username").textContent;
+ const value=prompt("Wie soll dein Benutzername lauten?",current);
+ if(value===null)return;
+ const username=value.trim();
+ if(username.length<3||username.length>24)return say("Der Benutzername muss 3 bis 24 Zeichen lang sein.",true);
+ const {error}=await supabase.auth.updateUser({data:{username}});
+ if(error)return say(error.message,true);
+ say("Benutzername gespeichert.");loadProfile();
+});
+document.getElementById("signOut").addEventListener("click",async()=>{
+ await supabase.auth.signOut();location.href=SITE_URL;
+});
+await loadProfile();
+</script>
+</body>
+</html>
