@@ -129,7 +129,8 @@ nav {
 /* HERO MIT VIDEO */
 
 .hero {
-    min-height: 790px;
+    height: clamp(620px, 56.25vw, 900px);
+    min-height: 0;
     padding: 150px 7% 110px;
     display: flex;
     align-items: center;
@@ -148,8 +149,8 @@ nav {
     height: 100%;
     min-width: 100%;
     min-height: 100%;
-    object-fit: cover;
-    object-position: center;
+    object-fit: contain;
+    object-position: center center;
     opacity: 1;
     visibility: visible;
     z-index: 0;
@@ -872,8 +873,14 @@ footer strong {
     }
 
     .hero {
+        height: 650px;
         min-height: 650px;
         padding-top: 130px;
+    }
+
+    .hero-video {
+        object-fit: cover;
+        object-position: center center;
     }
 
     .hero h1 {
