@@ -787,9 +787,10 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .nav-links a:not(.nx-account-btn):after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;border-radius:4px;background:linear-gradient(90deg,#65d8ff,#a36aff);transition:right .25s ease}
 .nav-links a:not(.nx-account-btn):hover:after{right:0}
 .product-card{position:relative;isolation:isolate;box-shadow:0 14px 40px #0003,inset 0 1px #ffffff09;transition:transform .32s ease,border-color .32s ease,box-shadow .32s ease}
-.product-card:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,#ffffff08,transparent 35%,transparent 70%,#8c69ff0b);opacity:.7;transition:opacity .3s ease}
+/* Keep the original animated border's dark inner glass layer intact.
+   A second ::after layer here would replace it and expose the rotating gradient
+   across the whole card instead of keeping it on the border. */
 .product-card:hover{transform:translateY(-6px);box-shadow:0 22px 55px #477dff25,inset 0 1px #ffffff16}
-.product-card:hover:after{opacity:1}
 .card-button,.discord-button{position:relative;overflow:hidden;transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
 .card-button:hover,.discord-button:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 9px 24px #477dff30}
 input,select,button{font:inherit}
