@@ -1018,10 +1018,25 @@ footer strong {
         }
     };
 
-    video.addEventListener("canplay", startVideo, { once: true });
-    video.addEventListener("loadeddata", startVideo, { once: true });
+    let fallbackUsed = false;
+
+    video.addEventListener("canplay", startVideo);
+    video.addEventListener("loadeddata", startVideo);
+
     video.addEventListener("error", () => {
-        console.error("NEXORA background video failed to load:", video.currentSrc);
+        console.error("NEXORA homepage video failed:", video.currentSrc);
+
+        // The smaller product-page clip is a fallback for browsers
+        // that cannot decode or load the original homepage MP4.
+        if (!fallbackUsed) {
+            fallbackUsed = true;
+            video.pause();
+            video.removeAttribute("src");
+            video.querySelectorAll("source").forEach(source => source.remove());
+            video.src = "./1000010455_stumm.mp4";
+            video.load();
+            video.play().catch(() => {});
+        }
     });
 
     if (video.readyState >= 2) startVideo();
