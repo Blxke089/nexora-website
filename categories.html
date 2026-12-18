@@ -121,25 +121,14 @@ a {
     isolation: isolate;
 }
 
-.hero-video-blur,
 .hero-video {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
-}
-
-.hero-video-blur {
-    z-index: -3;
-    object-fit: cover;
-    filter: blur(35px) brightness(.55);
-    transform: scale(1.12);
-}
-
-.hero-video {
     z-index: -2;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center center;
 }
 
@@ -724,13 +713,8 @@ footer {
 
 <section class="hero">
 
-    <!-- Weicher Hintergrund, damit das Video nicht abgeschnitten wirkt -->
-    <video class="hero-video-blur" autoplay muted loop playsinline>
-        <source src="1000010455_stumm.mp4" type="video/mp4">
-    </video>
-
-    <!-- Das eigentliche Video bleibt vollständig sichtbar -->
-    <video class="hero-video" autoplay muted loop playsinline preload="auto">
+    <!-- Einzelnes Hintergrundvideo: spart einen zusätzlichen Videodecoder -->
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata">
         <source src="1000010455_stumm.mp4" type="video/mp4">
     </video>
 
