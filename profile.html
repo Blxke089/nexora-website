@@ -61,6 +61,8 @@ main:before{content:"";position:absolute;z-index:-1;top:80px;left:-180px;width:4
 .data-row:hover{padding-left:7px}
 .data-row small{font-size:10px;letter-spacing:.7px;text-transform:uppercase}
 .data-row strong{font-size:14px}
+/* Explicitly respect the hidden state; .action uses display:flex otherwise. */
+#connectDiscord[hidden]{display:none!important}
 .action{position:relative;overflow:hidden;min-height:47px;margin-top:12px;border-radius:12px;font-size:12px;letter-spacing:.15px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,filter .25s ease}
 .action:before{content:"";position:absolute;top:-80%;left:-35%;width:25%;height:260%;transform:rotate(25deg);background:#ffffff30;transition:left .55s ease}
 .action:hover{transform:translateY(-3px);box-shadow:0 12px 28px #477dff30;filter:brightness(1.08)}
