@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const SUPABASE_URL = "https://mlreatvptjygwqzfhklj.supabase.co";
+const SUPABASE_URL = "https://mlreatvptjygwqzfhkjl.supabase.co";
 const SUPABASE_KEY = "sb_publishable__Om9psKbnfT126CCwdR6_A_GVbmE5ss";
 const SITE_URL = "https://blxke089.github.io/nexora-website/";
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
