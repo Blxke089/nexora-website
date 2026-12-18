@@ -1003,6 +1003,37 @@ nav{transition:background .25s ease,border-color .25s ease}
 @media(prefers-reduced-motion:reduce){.legal-menu-panel{animation:none}}
 .nav-brand-group{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex:0 0 auto;margin-right:auto;min-width:max-content}
 .nav-brand-group .legal-menu{margin-left:0}
+
+/* MOBILE QA PASS */
+@media(max-width:700px){
+ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;padding:10px 4%;min-height:0}
+ .nav-brand-group{gap:7px;margin:0;min-width:0}
+ .nav-brand-group .logo{font-size:19px}
+ .legal-menu{margin:0}
+ .legal-menu summary{font-size:10px;padding:7px 8px;gap:4px}
+ .legal-menu-panel{left:0;right:auto;min-width:190px}
+ .nav-links{display:flex;flex:1 0 100%;width:100%;justify-content:space-between;gap:clamp(5px,2vw,12px);min-width:0}
+ .nav-links a{font-size:clamp(9px,2.7vw,11px);white-space:nowrap}
+ .hero{height:min(720px,calc(100svh - 96px));min-height:560px;padding:110px 6% 60px}
+ .hero-content{width:100%;max-width:100%}
+ .hero h1{font-size:clamp(38px,11vw,62px);overflow-wrap:anywhere}
+ .hero p{font-size:14px;line-height:1.65}
+ .features{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px}
+ .feature{padding:20px 16px;min-width:0}
+ .roadmap{grid-template-columns:1fr;gap:16px}
+ .projects,.project-grid{grid-template-columns:1fr}
+ section{padding:64px 5%}
+ img,video{max-width:100%}
+}
+@media(max-width:390px){
+ .nav-brand-group .logo{font-size:17px}
+ .legal-menu summary{font-size:9px;padding:6px}
+ .nav-links{gap:5px}
+ .nav-links a{font-size:9px}
+ .features{grid-template-columns:1fr}
+ .hero{min-height:540px}
+}
+
 </style>
 </head>
 
