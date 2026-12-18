@@ -42,8 +42,8 @@ a {
 /* NAVBAR */
 
 .navbar {
-    min-height: 76px;
-    padding: 16px 7%;
+    min-height: 0;
+    padding: 19px 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -92,19 +92,6 @@ a {
     color: white;
 }
 
-.nav-community {
-    padding: 12px 19px;
-    border-radius: 10px;
-    background: linear-gradient(110deg,#388cff,#9652ff);
-    color: white !important;
-    box-shadow: 0 0 25px #477dff50;
-    font-weight: 700 !important;
-    transition: .3s;
-}
-.nav-community:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 30px #9652ff70;
-}
 
 /* HERO VIDEO */
 
@@ -172,7 +159,7 @@ a {
 }
 
 .hero h1 {
-    font-size: clamp(48px,7vw,82px);
+    font-size: clamp(42px,6vw,72px);
     font-weight: 900;
     letter-spacing: -3px;
     line-height: 1.05;
@@ -192,8 +179,8 @@ a {
     margin: 24px auto 0;
     max-width: 620px;
     color: #d0d5e5;
-    font-size: 17px;
-    line-height: 1.8;
+    font-size: 15px;
+    line-height: 1.7;
     text-shadow: 0 2px 15px rgba(0,0,0,.8);
 }
 
@@ -201,7 +188,7 @@ a {
 
 .main-content {
     position: relative;
-    padding: 90px 8% 100px;
+    padding: 76px 7% 90px;
     background:
         radial-gradient(ellipse at 15% 15%,rgba(48,85,190,.13),transparent 40%),
         radial-gradient(ellipse at 85% 30%,rgba(128,55,200,.13),transparent 40%),
@@ -293,7 +280,7 @@ a {
 .product-grid {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 35px;
+    gap: 26px;
     align-items: stretch;
 }
 
@@ -306,9 +293,9 @@ a {
 
     position: relative;
     isolation: isolate;
-    padding: 42px;
-    min-height: 475px;
-    border-radius: 27px;
+    padding: 30px;
+    min-height: 410px;
+    border-radius: 22px;
     background: linear-gradient(135deg,#141b35,#0d1226 65%,#11172d);
     display: flex;
     flex-direction: column;
@@ -500,11 +487,11 @@ a {
     justify-content: center;
     align-items: center;
     gap: 8px;
-    padding: 12px 18px;
+    padding: 11px 16px;
     border-radius: 10px;
     color: white;
     font-size: 12px;
-    font-weight: 750;
+    font-weight: 700;
     background: linear-gradient(110deg,#5d9dff,#9d5bff);
     box-shadow: 0 7px 25px rgba(100,105,255,.2);
     transition: .3s;
@@ -596,10 +583,6 @@ footer {
         font-size: 12px;
     }
 
-    .nav-community {
-        padding: 10px 15px;
-    }
-
     .product-grid {
         grid-template-columns: 1fr;
     }
@@ -646,10 +629,6 @@ footer {
 
     .nav-links a {
         font-size: 11px;
-    }
-
-    .nav-community {
-        padding: 8px 11px;
     }
 
     .hero {
@@ -713,7 +692,6 @@ footer {
         <a href="index.html#about">Über uns</a>
         <a href="categories.html" class="active">Produkte</a>
         <a href="index.html#roadmap">Roadmap</a>
-        <a href="DEIN-DISCORD-LINK" class="nav-community">Discord</a>
     </nav>
 </header>
 
