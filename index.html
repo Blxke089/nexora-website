@@ -2,611 +2,482 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NEXORA – Dein Hub für digitale Ressourcen, Tutorials und Support.">
-  <title>NEXORA — Digital Resource Hub</title>
-
-  <style>
-    :root {
-      --bg: #090910;
-      --panel: #151522;
-      --border: #29283b;
-      --text: #f5f3ff;
-      --muted: #a5a2b8;
-      --purple: #9875ff;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background:
-        radial-gradient(ellipse at 75% -10%, #302052 0, transparent 38%),
-        var(--bg);
-      color: var(--text);
-      font-family: Inter, Arial, sans-serif;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .container {
-      width: min(1120px, calc(100% - 40px));
-      margin: auto;
-    }
-
-    header {
-      border-bottom: 1px solid #ffffff15;
-      position: sticky;
-      top: 0;
-      background: #090910ed;
-      backdrop-filter: blur(15px);
-      z-index: 10;
-    }
-
-    .navbar {
-      height: 75px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      font-size: 23px;
-      font-weight: 900;
-      letter-spacing: 2px;
-    }
-
-    .logo span {
-      color: var(--purple);
-    }
-
-    nav {
-      display: flex;
-      gap: 27px;
-    }
-
-    nav a {
-      color: var(--muted);
-      transition: .2s;
-    }
-
-    nav a:hover {
-      color: white;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 12px 19px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: white;
-      font-weight: 700;
-      transition: .2s;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-      border-color: var(--purple);
-    }
-
-    .primary {
-      background: linear-gradient(110deg, #7958ed, #b35fe4);
-      border: none;
-    }
-
-    /* HERO */
-
-    .hero {
-      text-align: center;
-      padding: 105px 0 85px;
-    }
-
-    .badge {
-      display: inline-block;
-      color: #c9b8ff;
-      background: #9875ff18;
-      border: 1px solid #9875ff55;
-      border-radius: 50px;
-      padding: 7px 15px;
-      font-size: 12px;
-      letter-spacing: 1px;
-      font-weight: bold;
-    }
-
-    .hero h1 {
-      font-size: clamp(43px, 7vw, 78px);
-      line-height: 1.05;
-      letter-spacing: -3px;
-      margin: 25px 0;
-    }
-
-    .gradient {
-      background: linear-gradient(90deg, #a78bfa, #e2a4ff, #7dddf0);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      max-width: 620px;
-      margin: auto;
-      color: var(--muted);
-      font-size: 17px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 13px;
-      margin-top: 30px;
-      flex-wrap: wrap;
-    }
-
-    .stats {
-      display: flex;
-      justify-content: center;
-      gap: 65px;
-      margin-top: 65px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .stats strong {
-      display: block;
-      color: white;
-      font-size: 20px;
-    }
-
-    /* SECTIONS */
-
-    section {
-      padding: 65px 0;
-    }
-
-    .section-label {
-      color: var(--purple);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 11px;
-      font-weight: bold;
-    }
-
-    .section-title {
-      font-size: 31px;
-      margin: 8px 0;
-    }
-
-    .section-description {
-      color: var(--muted);
-      margin-bottom: 25px;
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .product {
-      background: linear-gradient(145deg, #191927, #10101a);
-      border: 1px solid var(--border);
-      border-radius: 17px;
-      overflow: hidden;
-      transition: .2s;
-    }
-
-    .product:hover {
-      transform: translateY(-5px);
-      border-color: var(--purple);
-    }
-
-    .product-image {
-      height: 155px;
-      display: grid;
-      place-items: center;
-      font-size: 45px;
-      background: linear-gradient(135deg, #302052, #171725);
-    }
-
-    .product-content {
-      padding: 20px;
-    }
-
-    .tag {
-      color: #c9b8ff;
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    .product h3 {
-      margin: 9px 0 5px;
-    }
-
-    .product p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .product-footer {
-      border-top: 1px solid var(--border);
-      margin-top: 18px;
-      padding-top: 13px;
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .price {
-      color: white;
-      font-weight: bold;
-    }
-
-    /* SEARCH */
-
-    .search {
-      width: 100%;
-      max-width: 420px;
-      padding: 13px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: white;
-      margin: 15px 0 20px;
-    }
-
-    /* INFO */
-
-    .info-box {
-      padding: 30px;
-      background: linear-gradient(135deg, #211938, #141421);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-    }
-
-    .info-box p {
-      color: var(--muted);
-      margin: 10px 0 20px;
-    }
-
-    .support-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 17px;
-    }
-
-    .support-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 23px;
-      border-radius: 15px;
-    }
-
-    .support-card h3 {
-      margin-bottom: 7px;
-    }
-
-    .support-card p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 30px 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    @media(max-width: 750px) {
-      nav {
-        display: none;
-      }
-
-      .products,
-      .support-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding: 75px 0;
-      }
-
-      .stats {
-        gap: 22px;
-      }
-
-      .hero h1 {
-        letter-spacing: -1px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b12">
+<title>NEXORA — Digital Marketplace</title>
+<style>
+:root{
+  --bg:#0b0b12;--surface:#11111b;--surface2:#171725;
+  --border:#262638;--text:#f4f3fa;--muted:#9292a8;
+  --purple:#9365f5;--purple2:#7145d8;--green:#63d6a0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:14px/1.5 Inter,Arial,sans-serif}
+button,input,select{font:inherit}
+button,a{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button{color:inherit}
+.layout{min-height:100vh}
+.sidebar{
+ position:fixed;left:0;top:0;bottom:0;width:245px;
+ background:#0e0e17;border-right:1px solid var(--border);
+ padding:25px 17px;display:flex;flex-direction:column;z-index:20;
+}
+.logo{font-size:25px;font-weight:950;letter-spacing:2px;padding:4px 10px 28px}
+.logo span{color:var(--purple)}
+.side-label{font-size:10px;color:#68687d;font-weight:800;letter-spacing:1.6px;padding:14px 12px 8px}
+.side-link{
+ width:100%;display:flex;align-items:center;gap:12px;
+ border:0;background:transparent;color:var(--muted);
+ padding:11px 12px;border-radius:9px;text-align:left;
+ margin:2px 0;transition:.2s;font-size:13px;
+}
+.side-link:hover,.side-link.active{background:#9365f51c;color:white}
+.side-link.active{box-shadow:inset 2px 0 var(--purple)}
+.side-icon{width:20px;text-align:center;font-size:16px}
+.side-bottom{margin-top:auto;border-top:1px solid var(--border);padding-top:15px}
+.discord-box{background:linear-gradient(140deg,#21183c,#171727);border:1px solid #49346e;border-radius:12px;padding:14px;margin:12px 2px}
+.discord-box b{display:block;margin-bottom:5px}
+.discord-box p{font-size:11px;color:var(--muted);margin-bottom:12px}
+.main{margin-left:245px;min-height:100vh}
+.topbar{
+ height:70px;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;padding:0 34px;gap:15px;
+ background:#0b0b12eF;position:sticky;top:0;z-index:10;
+ backdrop-filter:blur(15px)
+}
+.mobile-logo{display:none;font-weight:900;letter-spacing:1px}
+.top-search{position:relative;max-width:460px;width:100%}
+.top-search input{
+ width:100%;background:var(--surface);border:1px solid var(--border);
+ color:white;padding:11px 14px 11px 39px;border-radius:9px;outline:none
+}
+.top-search input:focus{border-color:var(--purple)}
+.search-icon{position:absolute;left:13px;top:10px;color:var(--muted)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+.top-btn{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:9px 13px}
+.avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#32254e;color:#d9c8ff;font-weight:800}
+.content{max-width:1450px;margin:auto;padding:30px 34px 70px}
+.hero{
+ border:1px solid #40305e;border-radius:17px;padding:43px;
+ background:radial-gradient(ellipse at 85% 20%,#7449bb66,transparent 38%),linear-gradient(115deg,#211735,#151321 60%,#11121d);
+ position:relative;overflow:hidden;min-height:260px
+}
+.hero:after{content:"N";position:absolute;right:9%;top:-90px;font-size:370px;font-weight:950;color:#ffffff06;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:650px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#c5a9ff;font-weight:900}
+.hero h1{font-size:clamp(34px,4vw,51px);line-height:1.1;margin:13px 0}
+.gradient{background:linear-gradient(90deg,#a987ff,#e1b4ff);background-clip:text;color:transparent}
+.hero p{color:#b4aec4;max-width:520px;font-size:14px}
+.hero-buttons{display:flex;gap:11px;margin-top:24px;flex-wrap:wrap}
+.btn{border:1px solid var(--border);border-radius:9px;background:var(--surface2);padding:10px 15px;font-weight:700;font-size:12px}
+.btn-primary{background:var(--purple2);border-color:var(--purple2);color:white}
+.btn:hover{filter:brightness(1.15)}
+.stats{display:flex;gap:35px;margin-top:28px}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:11px;color:var(--muted)}
+.section{margin-top:37px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}
+.section-head h2{font-size:19px}
+.section-head p{font-size:12px;color:var(--muted);margin-top:3px}
+.view-all{color:#bba2ff;font-size:12px}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.category{
+ border:1px solid var(--border);border-radius:12px;padding:18px;
+ background:linear-gradient(135deg,#171725,#11111b);
+ display:flex;align-items:center;gap:14px;cursor:pointer;transition:.2s
+}
+.category:hover{border-color:var(--purple);transform:translateY(-2px)}
+.category-icon{height:46px;width:46px;display:grid;place-items:center;border-radius:11px;background:#9365f51c;font-size:23px}
+.category h3{font-size:14px}
+.category p{font-size:11px;color:var(--muted)}
+.product-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+.filter{
+ border:1px solid var(--border);background:var(--surface);
+ color:var(--muted);padding:8px 13px;border-radius:8px;font-size:11px
+}
+.filter.active{color:#e2d6ff;background:#9365f522;border-color:#8055df}
+.sort{margin-left:auto;background:var(--surface);border:1px solid var(--border);color:white;padding:9px;border-radius:8px}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.product{
+ border:1px solid var(--border);background:var(--surface);
+ border-radius:12px;overflow:hidden;transition:.2s;min-width:0
+}
+.product:hover{transform:translateY(-3px);border-color:#7654c5}
+.product-art{
+ height:160px;position:relative;display:grid;place-items:center;
+ background:radial-gradient(circle at 70% 30%,#7957bd88,transparent 43%),linear-gradient(135deg,#29203e,#151522);
+ font-size:42px;font-weight:900;letter-spacing:3px;color:#e5d7ff
+}
+.product-art.blue{background:radial-gradient(circle at 70% 30%,#287a9788,transparent 43%),linear-gradient(135deg,#183543,#151522)}
+.product-art.pink{background:radial-gradient(circle at 70% 30%,#a64c8688,transparent 43%),linear-gradient(135deg,#44223c,#151522)}
+.product-art.green{background:radial-gradient(circle at 70% 30%,#32866a88,transparent 43%),linear-gradient(135deg,#183b32,#151522)}
+.product-art.gold{background:radial-gradient(circle at 70% 30%,#aa854788,transparent 43%),linear-gradient(135deg,#493522,#151522)}
+.product-badge{position:absolute;top:11px;left:11px;background:#11111bdc;border:1px solid #ffffff22;padding:5px 8px;border-radius:6px;font-size:9px;letter-spacing:.5px}
+.product-body{padding:15px}
+.product-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+.product h3{font-size:15px;margin:9px 0 5px}
+.product p{color:var(--muted);font-size:11px;min-height:34px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);margin-top:13px;padding-top:12px}
+.price{font-weight:800;font-size:13px}
+.rating{color:#e9bd69;font-size:11px}
+.product-bottom button{font-size:10px;padding:7px 10px}
+.empty{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:12px;display:none}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info-card{padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.info-card .big-icon{font-size:24px}
+.info-card h3{font-size:14px;margin:10px 0 5px}
+.info-card p{color:var(--muted);font-size:11px}
+.page{display:none}
+.page.active{display:block}
+.page-title{font-size:28px;margin:8px 0}
+.page-desc{color:var(--muted);font-size:13px;margin-bottom:25px}
+.panel{padding:22px;border:1px solid var(--border);background:var(--surface);border-radius:12px;margin-bottom:15px}
+.panel h3{margin-bottom:8px}
+.panel p{color:var(--muted);font-size:12px}
+.tutorial-row{padding:15px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:15px}
+.tutorial-row:last-child{border:0}
+.tutorial-row span{color:var(--muted);font-size:11px}
+.mobile-menu{display:none}
+footer{border-top:1px solid var(--border);padding:22px 0;color:var(--muted);font-size:11px;margin-top:50px}
+.modal-bg{display:none;position:fixed;inset:0;background:#000b;z-index:50;align-items:center;justify-content:center;padding:20px}
+.modal-bg.open{display:flex}
+.modal{background:#151522;border:1px solid #39364e;border-radius:15px;padding:25px;width:min(480px,100%);position:relative}
+.modal-close{position:absolute;right:15px;top:12px;border:0;background:none;color:var(--muted);font-size:22px}
+.modal h2{font-size:21px;margin:10px 0}
+.modal p{color:var(--muted);font-size:12px;margin-bottom:15px}
+.modal-art{height:150px;border-radius:10px;background:linear-gradient(135deg,#302052,#171725);display:grid;place-items:center;font-size:40px;margin-bottom:17px}
+.notice{color:#d4c3ff;background:#9365f515;border:1px solid #9365f544;border-radius:8px;padding:10px;font-size:11px;margin-top:12px}
+@media(max-width:1050px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .sidebar{display:none}.main{margin-left:0}.topbar{padding:0 15px;height:62px}
+ .mobile-logo{display:block}.top-search{max-width:none}.top-actions .top-btn{display:none}
+ .content{padding:20px 15px 50px}.hero{padding:28px 22px;min-height:0}
+ .hero:after{font-size:230px;right:-5%;top:-35px}.stats{gap:20px}
+ .category-grid,.info-grid{grid-template-columns:1fr}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product-art{height:120px;font-size:30px}.product-body{padding:11px}
+ .product h3{font-size:13px}.product p{font-size:10px}
+ .product-bottom{gap:5px}.product-bottom button{padding:6px}
+ .sort{margin-left:0}
+}
+@media(max-width:420px){.product-grid{grid-template-columns:1fr}.product-art{height:150px}}
+</style>
 </head>
-
 <body>
+<div class="layout">
 
-<header>
-  <div class="container navbar">
-
-    <a href="#" class="logo">NEX<span>ORA</span></a>
-
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#marketplace">Marketplace</a>
-      <a href="#tutorials">Tutorials</a>
-      <a href="#support">Support</a>
-    </nav>
-
-    <a href="#marketplace" class="button primary">
-      Explore Resources
-    </a>
-
+<aside class="sidebar">
+ <a href="#" class="logo">NEX<span>ORA</span></a>
+ <div class="side-label">DISCOVER</div>
+ <button class="side-link active" data-page="home"><span class="side-icon">⌂</span>Home</button>
+ <button class="side-link" data-page="market"><span class="side-icon">▦</span>Marketplace</button>
+ <button class="side-link" data-category="FiveM"><span class="side-icon">◈</span>FiveM Resources</button>
+ <button class="side-link" data-category="Roblox"><span class="side-icon">◇</span>Roblox Resources</button>
+ <button class="side-link" data-page="categories"><span class="side-icon">▤</span>Alle Kategorien</button>
+ <div class="side-label">COMMUNITY</div>
+ <button class="side-link" data-page="tutorials"><span class="side-icon">▣</span>Tutorials</button>
+ <button class="side-link" data-page="support"><span class="side-icon">◉</span>Support Center</button>
+ <div class="side-bottom">
+  <div class="discord-box">
+   <b>✦ Join our Discord</b>
+   <p>Werde Teil der NEXORA Community.</p>
+   <button class="btn btn-primary" style="width:100%" onclick="alert('Discord-Server wird später verbunden.')">Discord beitreten</button>
   </div>
-</header>
+  <button class="side-link" data-page="profile"><span class="side-icon">◉</span>Mein Profil</button>
+ </div>
+</aside>
 
-<main>
-
-  <!-- HERO -->
-
-  <div class="container hero" id="home">
-
-    <div class="badge">✦ YOUR DIGITAL RESOURCE HUB</div>
-
-    <h1>
-      Everything you need.<br>
-      <span class="gradient">One place.</span>
-    </h1>
-
-    <p>
-      Entdecke hochwertige digitale Ressourcen,
-      praktische Tools und verständliche Tutorials –
-      alles übersichtlich an einem Ort.
-    </p>
-
-    <div class="hero-buttons">
-      <a href="#marketplace" class="button primary">
-        Marketplace entdecken →
-      </a>
-
-      <a href="#tutorials" class="button">
-        Tutorials ansehen
-      </a>
-    </div>
-
-    <div class="stats">
-      <div>
-        <strong>Resources</strong>
-        Digitale Inhalte
-      </div>
-
-      <div>
-        <strong>Tutorials</strong>
-        Wissen & Guides
-      </div>
-
-      <div>
-        <strong>Support</strong>
-        Wir helfen dir
-      </div>
-    </div>
-
+<div class="main">
+ <header class="topbar">
+  <div class="mobile-logo">NEX<span style="color:var(--purple)">ORA</span></div>
+  <div class="top-search">
+   <span class="search-icon">⌕</span>
+   <input id="search" type="search" placeholder="Ressourcen suchen...">
   </div>
+  <div class="top-actions">
+   <button class="top-btn" onclick="showPage('support')">Hilfe</button>
+   <button class="top-btn" onclick="alert('Login wird später eingerichtet.')">Anmelden</button>
+   <div class="avatar" onclick="showPage('profile')" title="Profil">N</div>
+  </div>
+ </header>
+
+ <main class="content">
+
+  <!-- HOME -->
+  <section class="page active" id="home">
+   <div class="hero">
+    <div class="hero-content">
+     <div class="eyebrow">✦ THE DIGITAL RESOURCE MARKETPLACE</div>
+     <h1>Discover more.<br><span class="gradient">Create without limits.</span></h1>
+     <p>Entdecke hochwertige FiveM- und Roblox-Ressourcen, digitale Assets und Tools. Alles an einem Ort – willkommen bei NEXORA.</p>
+     <div class="hero-buttons">
+      <button class="btn btn-primary" onclick="showPage('market')">Marketplace entdecken →</button>
+      <button class="btn" onclick="showPage('categories')">Kategorien ansehen</button>
+     </div>
+     <div class="stats">
+      <div class="stat"><b>FiveM</b><span>Game Resources</span></div>
+      <div class="stat"><b>Roblox</b><span>Digital Assets</span></div>
+      <div class="stat"><b>∞</b><span>More Categories</span></div>
+     </div>
+    </div>
+   </div>
+
+   <div class="section">
+    <div class="section-head">
+     <div><h2>Explore Categories</h2><p>Finde genau das, was du suchst.</p></div>
+     <button class="view-all" onclick="showPage('categories')">Alle Kategorien →</button>
+    </div>
+    <div class="category-grid">
+     <div class="category" onclick="chooseCategory('FiveM')"><div class="category-icon">🚘</div><div><h3>FiveM</h3><p>Scripts, MLOs, Vehicles & more</p></div></div>
+     <div class="category" onclick="chooseCategory('Roblox')"><div class="category-icon">🧊</div><div><h3>Roblox</h3><p>Models, Maps, UI & Scripts</p></div></div>
+     <div class="category" onclick="showPage('categories')"><div class="category-icon">✧</div><div><h3>More Categories</h3><p>Discover more digital resources</p></div></div>
+    </div>
+   </div>
+
+   <div class="section">
+    <div class="section-head">
+     <div><h2>Featured Resources</h2><p>Ausgewählte Ressourcen aus dem Marketplace.</p></div>
+     <button class="view-all" onclick="showPage('market')">Alle Produkte →</button>
+    </div>
+    <div class="product-grid" id="featured"></div>
+   </div>
+
+   <div class="section">
+    <div class="section-head"><div><h2>Why NEXORA?</h2><p>Dein Hub für digitale Ressourcen.</p></div></div>
+    <div class="info-grid">
+     <div class="info-card"><div class="big-icon">✦</div><h3>Curated Resources</h3><p>Eine übersichtliche Plattform für digitale Inhalte und Community-Ressourcen.</p></div>
+     <div class="info-card"><div class="big-icon">⚡</div><h3>Easy Access</h3><p>Finde Produkte, Anleitungen und wichtige Informationen an einem Ort.</p></div>
+     <div class="info-card"><div class="big-icon">◉</div><h3>Community Support</h3><p>Hilfe und Unterstützung über unser geplantes Support-System.</p></div>
+    </div>
+   </div>
+  </section>
 
   <!-- MARKETPLACE -->
+  <section class="page" id="market">
+   <div class="eyebrow">NEXORA STORE</div>
+   <h1 class="page-title">Marketplace</h1>
+   <p class="page-desc">Entdecke digitale Ressourcen für deine Projekte.</p>
+   <div class="product-toolbar" id="filters">
+    <button class="filter active" data-filter="All">Alle</button>
+    <button class="filter" data-filter="FiveM">FiveM</button>
+    <button class="filter" data-filter="Roblox">Roblox</button>
+    <button class="filter" data-filter="Other">Weitere</button>
+    <select class="sort" id="sort">
+     <option value="default">Sortierung: Standard</option>
+     <option value="name">Name A–Z</option>
+     <option value="price">Preis aufsteigend</option>
+    </select>
+   </div>
+   <div class="product-grid" id="all-products"></div>
+   <div class="empty" id="empty">Keine passenden Produkte gefunden.</div>
+  </section>
 
-  <section class="container" id="marketplace">
-
-    <div class="section-label">Marketplace</div>
-
-    <h2 class="section-title">
-      Finde deinen nächsten Vorteil.
-    </h2>
-
-    <p class="section-description">
-      Entdecke unsere digitalen Ressourcen.
-    </p>
-
-    <input
-      class="search"
-      type="text"
-      id="search"
-      placeholder="Ressourcen durchsuchen..."
-      oninput="searchProducts()"
-    >
-
-    <div class="products" id="products">
-
-      <article class="product">
-        <div class="product-image">✦</div>
-
-        <div class="product-content">
-          <span class="tag">TOOLS</span>
-          <h3>Creator Toolkit</h3>
-
-          <p>
-            Eine Sammlung praktischer Tools
-            für deinen täglichen Workflow.
-          </p>
-
-          <div class="product-footer">
-            <span>Digitale Ressource</span>
-            <span class="price">Coming soon</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="product">
-        <div class="product-image">⌘</div>
-
-        <div class="product-content">
-          <span class="tag">GUIDES</span>
-          <h3>Starter Guide</h3>
-
-          <p>
-            Schritt-für-Schritt-Anleitungen
-            für deinen Einstieg.
-          </p>
-
-          <div class="product-footer">
-            <span>Knowledge</span>
-            <span class="price">Coming soon</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="product">
-        <div class="product-image">◈</div>
-
-        <div class="product-content">
-          <span class="tag">DESIGN</span>
-          <h3>Design Pack</h3>
-
-          <p>
-            Inspiration und Assets für
-            einen modernen Look.
-          </p>
-
-          <div class="product-footer">
-            <span>Creative Assets</span>
-            <span class="price">Coming soon</span>
-          </div>
-        </div>
-      </article>
-
-    </div>
-
+  <!-- CATEGORIES -->
+  <section class="page" id="categories">
+   <div class="eyebrow">BROWSE</div>
+   <h1 class="page-title">Alle Kategorien</h1>
+   <p class="page-desc">Wähle einen Bereich und entdecke die verfügbaren Ressourcen.</p>
+   <div class="category-grid">
+    <div class="category" onclick="chooseCategory('FiveM')"><div class="category-icon">🚘</div><div><h3>FiveM</h3><p>Scripts, Vehicles, Maps, MLOs</p></div></div>
+    <div class="category" onclick="chooseCategory('Roblox')"><div class="category-icon">🧊</div><div><h3>Roblox</h3><p>Models, Scripts, UI, Maps</p></div></div>
+    <div class="category" onclick="chooseCategory('Other')"><div class="category-icon">✧</div><div><h3>Other Resources</h3><p>Weitere digitale Produkte</p></div></div>
+   </div>
+   <div class="panel" style="margin-top:20px">
+    <h3>Eigene Kategorien</h3>
+    <p>Später kannst du im Admin-Dashboard eigene Kategorien erstellen, umbenennen und mit Produkten verknüpfen. Die Kategorieverwaltung wird mit dem Backend verbunden.</p>
+   </div>
   </section>
 
   <!-- TUTORIALS -->
-
-  <section class="container" id="tutorials">
-
-    <div class="section-label">Knowledge Base</div>
-
-    <h2 class="section-title">
-      Learn something new.
-    </h2>
-
-    <p class="section-description">
-      Tutorials, Anleitungen und hilfreiche Antworten.
-    </p>
-
-    <div class="info-box">
-
-      <h3>Willkommen im Tutorial Center.</h3>
-
-      <p>
-        Hier findest du künftig ausführliche Anleitungen
-        zu unseren Produkten, Installationen und Einstellungen.
-        Die Inhalte werden später auch auf Englisch verfügbar sein.
-      </p>
-
-      <a href="#support" class="button">
-        Hilfe erhalten →
-      </a>
-
-    </div>
-
+  <section class="page" id="tutorials">
+   <div class="eyebrow">KNOWLEDGE BASE</div>
+   <h1 class="page-title">Tutorials & Guides</h1>
+   <p class="page-desc">Hilfreiche Anleitungen für deine Ressourcen.</p>
+   <div class="panel">
+    <h3>Getting Started</h3>
+    <p>Hier entsteht unser Tutorial Center mit deutschen und englischen Anleitungen.</p>
+    <div class="tutorial-row"><div><b>Erste Schritte</b><br><span>Einführung in NEXORA</span></div><span>Coming soon →</span></div>
+    <div class="tutorial-row"><div><b>Downloads & Installation</b><br><span>Ressourcen richtig installieren</span></div><span>Coming soon →</span></div>
+    <div class="tutorial-row"><div><b>Account & Profil</b><br><span>Dein Nutzerkonto verwalten</span></div><span>Coming soon →</span></div>
+   </div>
+   <div class="panel">
+    <h3>FiveM & Roblox Guides</h3>
+    <p>Produktspezifische Tutorials und Schritt-für-Schritt-Anleitungen werden hier später ergänzt.</p>
+   </div>
   </section>
 
   <!-- SUPPORT -->
-
-  <section class="container" id="support">
-
-    <div class="section-label">Support Center</div>
-
-    <h2 class="section-title">
-      Wie können wir helfen?
-    </h2>
-
-    <p class="section-description">
-      Wähle den passenden Supportbereich.
-    </p>
-
-    <div class="support-grid">
-
-      <div class="support-card">
-        <h3>◉ Order Support</h3>
-        <p>
-          Hilfe rund um Bestellungen und Zugänge.
-        </p>
-      </div>
-
-      <div class="support-card">
-        <h3>⌁ Technical Support</h3>
-        <p>
-          Technische Probleme melden und Hilfe erhalten.
-        </p>
-      </div>
-
-      <div class="support-card">
-        <h3>✦ General Questions</h3>
-        <p>
-          Allgemeine Fragen und weitere Anliegen.
-        </p>
-      </div>
-
-    </div>
-
+  <section class="page" id="support">
+   <div class="eyebrow">WE ARE HERE TO HELP</div>
+   <h1 class="page-title">Support Center</h1>
+   <p class="page-desc">Wähle den passenden Bereich für dein Anliegen.</p>
+   <div class="info-grid">
+    <div class="info-card"><div class="big-icon">🛒</div><h3>Order Support</h3><p>Fragen rund um Bestellungen, Käufe und Downloads.</p></div>
+    <div class="info-card"><div class="big-icon">⚙️</div><h3>Technical Support</h3><p>Technische Probleme und Hilfe bei der Installation.</p></div>
+    <div class="info-card"><div class="big-icon">🤝</div><h3>Partnership</h3><p>Partnerschaften, Bewerbungen und geschäftliche Anfragen.</p></div>
+   </div>
+   <div class="panel" style="margin-top:20px">
+    <h3>Ticket System</h3>
+    <p>Das Ticketsystem wird später mit deinem Discord-Bot verbunden. Geplant sind private Tickets, Kategorien, Zuständigkeiten und Transkripte.</p>
+    <div class="notice">Ticket-Erstellung ist im aktuellen Frontend-Prototyp noch nicht aktiv.</div>
+   </div>
   </section>
 
-</main>
+  <!-- PROFILE -->
+  <section class="page" id="profile">
+   <div class="eyebrow">YOUR ACCOUNT</div>
+   <h1 class="page-title">Mein Profil</h1>
+   <p class="page-desc">Dein persönlicher NEXORA-Bereich.</p>
+   <div class="panel">
+    <h3>Willkommen bei NEXORA</h3>
+    <p>Registrierung, Discord-Login, Favoriten, gekaufte Produkte und Download-Verlauf werden später eingerichtet.</p>
+    <div class="notice">Du bist aktuell nicht angemeldet. Die Anmeldung ist noch nicht mit einem Backend verbunden.</div>
+    <button class="btn btn-primary" style="margin-top:15px" onclick="alert('Login wird in einem späteren Entwicklungsschritt eingerichtet.')">Login – Coming soon</button>
+   </div>
+  </section>
 
-<footer>
-  <div class="container footer-content">
-    <strong class="logo">NEX<span>ORA</span></strong>
-    <span>© 2026 NEXORA. All rights reserved.</span>
-    <span>Digital Resource Hub</span>
+  <footer>
+   <div style="display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap">
+    <b style="letter-spacing:2px;color:white">NEX<span style="color:var(--purple)">ORA</span></b>
+    <span>© 2026 NEXORA · Digital Resource Marketplace</span>
+    <span>Prototype · Features in development</span>
+   </div>
+  </footer>
+ </main>
+</div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-bg" id="product-modal" onclick="if(event.target===this)closeModal()">
+ <div class="modal">
+  <button class="modal-close" onclick="closeModal()">×</button>
+  <div class="modal-art" id="modal-art">✦</div>
+  <div class="eyebrow" id="modal-category">CATEGORY</div>
+  <h2 id="modal-title">Product</h2>
+  <p id="modal-description"></p>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <b id="modal-price"></b>
+   <button class="btn btn-primary" onclick="alert('Produkt-Downloads und Checkout werden später verbunden.')">Details / Download</button>
   </div>
-</footer>
+  <div class="notice">Beispielprodukt: Kauf und Download sind noch nicht aktiv.</div>
+ </div>
+</div>
 
 <script>
-  function searchProducts() {
+const products=[
+ {id:1,name:"Premium Vehicle Pack",category:"FiveM",type:"Vehicles",price:9.99,art:"🚘",style:"",description:"Ein Beispielprodukt für hochwertige FiveM-Fahrzeugressourcen."},
+ {id:2,name:"Advanced Admin System",category:"FiveM",type:"Scripts",price:14.99,art:"⚙",style:"blue",description:"Ein Beispiel für ein FiveM-Admin- und Managementsystem."},
+ {id:3,name:"Modern MLO Collection",category:"FiveM",type:"Maps & MLOs",price:19.99,art:"🏙",style:"pink",description:"Ein Beispiel für moderne Maps und MLO-Ressourcen."},
+ {id:4,name:"Roblox UI Kit",category:"Roblox",type:"UI & Design",price:4.99,art:"◇",style:"pink",description:"Ein Beispiel für wiederverwendbare Roblox UI-Elemente."},
+ {id:5,name:"Roblox Simulator Pack",category:"Roblox",type:"Models",price:7.99,art:"🧊",style:"blue",description:"Ein Beispiel für Roblox-Models und Projekt-Assets."},
+ {id:6,name:"Roblox Script Collection",category:"Roblox",type:"Scripts",price:5.99,art:"⌘",style:"green",description:"Ein Beispiel für eine Sammlung von Roblox-Scripts."},
+ {id:7,name:"Creator Toolkit",category:"Other",type:"Tools",price:0,art:"✦",style:"gold",description:"Eine Beispielressource für weitere digitale Tools."},
+ {id:8,name:"Design Asset Pack",category:"Other",type:"Design",price:3.99,art:"◈",style:"pink",description:"Eine Beispielressource für digitale Design-Assets."}
+];
 
-    const input = document
-      .getElementById("search")
-      .value
-      .toLowerCase();
+let activeFilter="All";
+let searchQuery="";
 
-    const products = document.querySelectorAll(".product");
+function productHTML(p){
+ return `<article class="product">
+  <div class="product-art ${p.style}">
+   <span class="product-badge">${p.category==="Other"?"OTHER":p.category.toUpperCase()}</span>
+   ${p.art}
+  </div>
+  <div class="product-body">
+   <div class="product-meta"><span>${p.type}</span><span>★ 5.0</span></div>
+   <h3>${p.name}</h3>
+   <p>${p.description}</p>
+   <div class="product-bottom">
+    <span class="price">${p.price===0?"Free":"€"+p.price.toFixed(2)}</span>
+    <button class="btn" onclick="openProduct(${p.id})">Ansehen →</button>
+   </div>
+  </div>
+ </article>`;
+}
 
-    products.forEach(product => {
+function renderProducts(){
+ const filtered=products.filter(p=>{
+  const matchCategory=activeFilter==="All"||p.category===activeFilter;
+  const matchSearch=(p.name+" "+p.category+" "+p.type).toLowerCase().includes(searchQuery);
+  return matchCategory&&matchSearch;
+ });
+ const sort=document.getElementById("sort");
+ if(sort&&sort.value==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name));
+ if(sort&&sort.value==="price")filtered.sort((a,b)=>a.price-b.price);
 
-      const text = product.innerText.toLowerCase();
+ const html=filtered.map(productHTML).join("");
+ const all=document.getElementById("all-products");
+ if(all)all.innerHTML=html;
+ const empty=document.getElementById("empty");
+ if(empty)empty.style.display=filtered.length?"none":"block";
+}
 
-      product.style.display =
-        text.includes(input) ? "block" : "none";
+function renderFeatured(){
+ const featured=document.getElementById("featured");
+ if(featured)featured.innerHTML=products.slice(0,3).map(productHTML).join("");
+}
 
-    });
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=document.getElementById(id);
+ if(target)target.classList.add("active");
+ document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="market")renderProducts();
+}
 
-  }
+function chooseCategory(category){
+ activeFilter=category==="Other"?"Other":category;
+ document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===activeFilter));
+ showPage("market");
+ renderProducts();
+}
+
+document.querySelectorAll("[data-page]").forEach(button=>{
+ button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+
+document.querySelectorAll("[data-category]").forEach(button=>{
+ button.addEventListener("click",()=>chooseCategory(button.dataset.category));
+});
+
+document.querySelectorAll("[data-filter]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  activeFilter=button.dataset.filter;
+  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===button));
+  renderProducts();
+ });
+});
+
+document.getElementById("search").addEventListener("input",e=>{
+ searchQuery=e.target.value.toLowerCase().trim();
+ if(searchQuery)showPage("market");
+ renderProducts();
+});
+
+document.getElementById("sort").addEventListener("change",renderProducts);
+
+function openProduct(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+ document.getElementById("modal-art").textContent=p.art;
+ document.getElementById("modal-category").textContent=p.category+" / "+p.type;
+ document.getElementById("modal-title").textContent=p.name;
+ document.getElementById("modal-description").textContent=p.description;
+ document.getElementById("modal-price").textContent=p.price===0?"Free":"€"+p.price.toFixed(2);
+ document.getElementById("product-modal").classList.add("open");
+}
+
+function closeModal(){
+ document.getElementById("product-modal").classList.remove("open");
+}
+
+renderFeatured();
+renderProducts();
 </script>
-
 </body>
 </html>
