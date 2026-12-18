@@ -188,6 +188,37 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 @keyframes legalDropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.legal-menu{margin-left:6px}.legal-menu summary{padding:8px 7px;font-size:11px}.legal-menu-panel{left:0;right:auto;min-width:195px}}
 @media(prefers-reduced-motion:reduce){.legal-menu-panel{animation:none}}
+
+/* MOBILE QA PASS */
+@media(max-width:760px){
+ nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 4%}
+ .profile-nav-left{gap:6px;min-width:0}
+ .profile-nav-left .logo{font-size:19px}
+ .profile-nav-left .legal-menu summary{font-size:10px;padding:7px}
+ .profile-nav-left .legal-menu-panel{left:0;right:auto;min-width:185px}
+ .nav-back{white-space:nowrap;font-size:10px;padding:9px 10px}
+ main{width:calc(100% - 28px);margin:32px auto 55px}
+ .profile-grid{grid-template-columns:minmax(0,1fr);gap:15px}
+ .panel,.downloads-panel{min-width:0;padding:19px;border-radius:18px}
+ .identity{min-width:0;flex-wrap:wrap}
+ .identity>div{min-width:0}
+ .identity p,.data-row strong{overflow-wrap:anywhere;word-break:break-word}
+ .download-tools{display:flex;flex-direction:column;min-width:0}
+ .download-search{width:100%;min-width:0}
+ .download-search input{width:100%;min-width:0}
+ .download-filter{width:100%;min-width:0}
+ .download-empty{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:390px){
+ nav{padding:10px 3%}
+ .profile-nav-left .logo{font-size:17px}
+ .profile-nav-left .legal-menu summary{font-size:9px;padding:6px}
+ .nav-back{font-size:9px;padding:8px}
+ .panel,.downloads-panel{padding:16px}
+ .identity{gap:10px}
+ .avatar{flex-basis:58px;width:58px;height:58px}
+}
+
 </style>
 </head>
 <body>
