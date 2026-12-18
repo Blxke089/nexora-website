@@ -111,44 +111,7 @@ nav {
     box-shadow: 0 0 35px #9652ff90;
 }
 
-/* ANIMATED PETALS */
-
-.petal-container {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 30;
-}
-
-.petal {
-    position: absolute;
-    top: -35px;
-    width: 13px;
-    height: 19px;
-    border-radius: 80% 10% 80% 10%;
-    background: linear-gradient(135deg, #ffe2fa, #d77aff);
-    opacity: .8;
-    filter: drop-shadow(0 0 7px #c46aff);
-    animation: falling linear infinite;
-}
-
-@keyframes falling {
-    0% {
-        transform: translate3d(0, -35px, 0) rotate(0deg);
-        opacity: 0;
-    }
-    10% { opacity: .85; }
-    50% {
-        transform: translate3d(var(--sway), 50vh, 0) rotate(180deg);
-    }
-    100% {
-        transform: translate3d(calc(var(--sway) * -1), 110vh, 0) rotate(390deg);
-        opacity: 0;
-    }
-}
-
-/* HERO */
+/* HERO MIT VIDEO */
 
 .hero {
     min-height: 790px;
@@ -964,17 +927,14 @@ footer strong {
 
 <body>
 
-<!-- ANIMIERTE KIRSCHBLÜTEN -->
-<div class="petal-container" id="petals" aria-hidden="true"></div>
-
 <!-- NAVIGATION -->
 <nav>
     <a href="#home" class="logo">NEX<span>ORA</span></a>
 
     <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="categories.html">Kategorien</a>
         <a href="#about">Über uns</a>
+        <a href="#home">Home</a>
+        <a href="categories.html">Produkte</a>
         <a href="#roadmap">Roadmap</a>
         <a href="DEIN-DISCORD-LINK" class="discord-btn">Discord ↗</a>
     </div>
@@ -1263,7 +1223,7 @@ footer strong {
 
     <div class="footer-links">
         <a href="#home">Home</a>
-        <a href="categories.html">Kategorien</a>
+        <a href="categories.html">Produkte</a>
         <a href="#about">Über uns</a>
         <a href="#roadmap">Roadmap</a>
     </div>
@@ -1271,29 +1231,6 @@ footer strong {
 </footer>
 
 <script>
-/* KIRSCHBLÜTEN ERZEUGEN */
-
-const petalContainer = document.getElementById("petals");
-
-for (let i = 0; i < 28; i++) {
-
-    const petal = document.createElement("span");
-
-    petal.className = "petal";
-
-    petal.style.left = Math.random() * 100 + "%";
-    petal.style.width = (8 + Math.random() * 9) + "px";
-    petal.style.height = (12 + Math.random() * 12) + "px";
-    petal.style.animationDuration = (9 + Math.random() * 13) + "s";
-    petal.style.animationDelay = (-Math.random() * 20) + "s";
-    petal.style.setProperty(
-        "--sway",
-        (Math.random() * 180 - 90) + "px"
-    );
-
-    petalContainer.appendChild(petal);
-}
-
 /* SCROLL ANIMATIONEN */
 
 const observer = new IntersectionObserver(entries => {
