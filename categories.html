@@ -816,6 +816,33 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 @media(prefers-reduced-motion:reduce){.legal-menu-panel{animation:none}}
 .nav-brand-group{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex:0 0 auto;margin-right:auto;min-width:max-content}
 .nav-brand-group .legal-menu{margin-left:0}
+
+/* MOBILE QA PASS */
+@media(max-width:760px){
+ .navbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;padding:10px 4%;min-height:0;height:auto}
+ .nav-brand-group{display:flex;align-items:center;gap:7px;min-width:0;margin:0}
+ .nav-brand-group .logo{font-size:19px}
+ .legal-menu{margin:0}
+ .legal-menu summary{font-size:10px;padding:7px 8px}
+ .legal-menu-panel{left:0;right:auto;min-width:190px}
+ .navbar .nav-links{display:flex;flex:1 0 100%;width:100%;min-width:0;justify-content:space-between;gap:8px;flex-wrap:nowrap;overflow:visible}
+ .navbar .nav-links a{font-size:clamp(9px,2.7vw,11px);white-space:nowrap}
+ .navbar .nx-account-btn{flex:0 0 34px;width:34px;height:34px}
+ .hero{height:clamp(560px,78svh,680px);min-height:560px}
+ .main-content{padding:54px 5% 70px}
+ .product-grid{grid-template-columns:1fr;gap:18px}
+ .product-card{min-height:0;padding:24px 20px}
+ footer{padding:28px 5%;font-size:11px}
+}
+@media(max-width:390px){
+ .navbar .nav-links{gap:5px}
+ .navbar .nav-links a{font-size:9px}
+ .navbar .nav-links .nx-account-btn{flex-basis:31px;width:31px;height:31px}
+ .nav-brand-group .logo{font-size:17px}
+ .legal-menu summary{font-size:9px;padding:6px}
+ .product-card{padding:20px 16px}
+}
+
 </style>
 </head>
 
