@@ -69,14 +69,33 @@ nav {
     border-bottom: 1px solid var(--border);
 }
 
+/* ANIMIERTES NEXORA LOGO */
+
 .logo {
     font-size: 25px;
     font-weight: 900;
     letter-spacing: 1px;
+
+    background: linear-gradient(
+        100deg,
+        #70c4ff,
+        #b47aff,
+        #65e2ff,
+        #70c4ff
+    );
+
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    animation: logoGradient 4s linear infinite;
+
+    filter: drop-shadow(0 0 8px #579bff65);
 }
 
 .logo span {
-    color: #83b7ff;
+    color: transparent;
 }
 
 .nav-links {
@@ -766,6 +785,12 @@ footer strong {
 }
 
 /* KEYFRAMES */
+
+@keyframes logoGradient {
+    to {
+        background-position: 250% center;
+    }
+}
 
 @keyframes heroIn {
     from { opacity: 0; transform: translateY(25px); }
