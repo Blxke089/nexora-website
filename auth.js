@@ -7,8 +7,12 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const style = document.createElement("style");
 style.textContent = `
-.nx-account-btn{display:inline-flex!important;align-items:center;justify-content:center;padding:11px 17px;border-radius:10px;background:linear-gradient(110deg,#388cff,#9652ff);box-shadow:0 0 22px #477dff45;color:#fff!important;font-size:12px!important;font-weight:800!important;border:1px solid #ffffff25;cursor:pointer;white-space:nowrap}
-.nx-account-btn:hover{transform:translateY(-2px);box-shadow:0 0 30px #9652ff80}
+.nx-account-btn{display:inline-flex!important;align-items:center;justify-content:center;width:40px;height:40px;padding:0!important;border-radius:50%!important;overflow:hidden;background:linear-gradient(135deg,#388cff,#9652ff);box-shadow:0 0 18px #477dff45;border:1px solid #ffffff45;cursor:pointer;flex:0 0 40px}
+.nx-account-btn:hover{transform:translateY(-2px);box-shadow:0 0 26px #9652ff80}
+.nx-account-btn img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.nx-account-btn .nx-account-fallback{display:grid;place-items:center;width:100%;height:100%;color:#fff}
+.nx-account-btn .nx-account-fallback svg{width:21px;height:21px;fill:currentColor}
+.nx-account-btn:focus-visible{outline:2px solid #9ec5ff;outline-offset:3px}
 .nx-auth-overlay{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:20px;background:#030611c9;backdrop-filter:blur(12px)}
 .nx-auth-overlay.open{display:flex}
 .nx-auth-box{width:min(100%,440px);position:relative;padding:32px;border:1px solid #719bff55;border-radius:22px;background:linear-gradient(145deg,#141e38,#090e1e);box-shadow:0 25px 90px #000b,0 0 45px #477dff25;color:#f5f7ff;font-family:Inter,Arial,sans-serif}
@@ -29,7 +33,7 @@ style.textContent = `
 .nx-auth-divider:before,.nx-auth-divider:after{content:"";height:1px;background:#ffffff20;flex:1}
 .nx-auth-message{min-height:18px;margin-top:13px;color:#9ec5ff;font-size:12px;line-height:1.5;text-align:center}
 .nx-auth-legal{margin-top:16px;color:#7584a5;font-size:10px;line-height:1.6;text-align:center}
-@media(max-width:700px){.nx-account-btn{padding:9px 10px!important;font-size:10px!important}.nx-auth-box{padding:27px 21px}}
+@media(max-width:700px){.nx-account-btn{width:34px;height:34px;flex-basis:34px}.nx-auth-box{padding:27px 21px}}
 `;
 document.head.appendChild(style);
 
@@ -145,15 +149,41 @@ if (nav) {
   const accountButton = document.createElement("a");
   accountButton.href = "profile.html";
   accountButton.className = "nx-account-btn";
-  accountButton.textContent = "Anmelden";
+  accountButton.innerHTML = '<span class="nx-account-fallback" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.2-7.5 5v2h15v-2c0-2.8-3.3-5-7.5-5Z"/></svg></span>';
+  accountButton.setAttribute("aria-label", "Anmelden");
+  accountButton.title = "Anmelden";
   accountButton.addEventListener("click", async e => {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) { e.preventDefault(); openModal(); }
   });
   nav.appendChild(accountButton);
-  const updateAccountButton = async session => {
-    accountButton.textContent = session ? "Mein Konto" : "Anmelden";
-    accountButton.href = session ? "profile.html" : "#";
+  const updateAccountButton = session => {
+    if (!session) {
+      accountButton.href = "#";
+      accountButton.setAttribute("aria-label", "Anmelden");
+      accountButton.title = "Anmelden";
+      accountButton.innerHTML = '<span class="nx-account-fallback" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.2-7.5 5v2h15v-2c0-2.8-3.3-5-7.5-5Z"/></svg></span>';
+      return;
+    }
+    const user = session.user || {};
+    const discord = (user.identities || []).find(identity => identity.provider === "discord");
+    const identityData = discord?.identity_data || {};
+    const avatar = identityData.avatar_url || identityData.picture || user.user_metadata?.avatar_url || user.user_metadata?.picture || "";
+    accountButton.href = "profile.html";
+    accountButton.setAttribute("aria-label", "Mein Profil");
+    accountButton.title = "Mein Profil";
+    if (avatar) {
+      const image = document.createElement("img");
+      image.src = avatar;
+      image.alt = "";
+      image.referrerPolicy = "no-referrer";
+      image.onerror = () => {
+        accountButton.innerHTML = '<span class="nx-account-fallback" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.2-7.5 5v2h15v-2c0-2.8-3.3-5-7.5-5Z"/></svg></span>';
+      };
+      accountButton.replaceChildren(image);
+    } else {
+      accountButton.innerHTML = '<span class="nx-account-fallback" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.2-7.5 5v2h15v-2c0-2.8-3.3-5-7.5-5Z"/></svg></span>';
+    }
   };
   const { data: { session } } = await supabase.auth.getSession();
   updateAccountButton(session);
