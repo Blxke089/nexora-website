@@ -29,42 +29,9 @@ html {
 
 body {
     font-family: 'Inter', sans-serif;
-    background: var(--bg);
+    background: #070914;
     color: var(--text);
     overflow-x: hidden;
-}
-
-/* VIDEO BACKGROUND */
-
-.products-video {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -2;
-    pointer-events: none;
-}
-
-.video-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(5, 7, 19, .78);
-    z-index: -1;
-    pointer-events: none;
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: .13;
-    background-image:
-        linear-gradient(rgba(130,160,255,.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(130,160,255,.07) 1px, transparent 1px);
-    background-size: 55px 55px;
 }
 
 a {
@@ -133,10 +100,10 @@ a {
     box-shadow: 0 0 20px rgba(125,100,255,.25);
 }
 
-/* HERO */
+/* HERO WITH VIDEO */
 
 .hero {
-    min-height: 490px;
+    min-height: 510px;
     padding: 165px 20px 85px;
     display: flex;
     align-items: center;
@@ -144,32 +111,21 @@ a {
     text-align: center;
     position: relative;
     overflow: hidden;
+    isolation: isolate;
+    background: #070914;
 }
 
-.hero-glow {
+.hero-video {
     position: absolute;
-    width: 550px;
-    height: 300px;
-    left: 50%;
-    top: 30%;
-    transform: translate(-50%,-50%);
-    background: linear-gradient(90deg,#397dff,#a04dff);
-    filter: blur(140px);
-    opacity: .19;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
     pointer-events: none;
-    animation: heroPulse 6s ease-in-out infinite alternate;
 }
 
-@keyframes heroPulse {
-    from {
-        opacity: .12;
-        transform: translate(-50%,-50%) scale(.85);
-    }
-    to {
-        opacity: .25;
-        transform: translate(-50%,-50%) scale(1.15);
-    }
-}
+/* KEIN DUNKLES OVERLAY ÜBER DEM VIDEO */
 
 .hero-content {
     position: relative;
@@ -183,13 +139,14 @@ a {
     gap: 9px;
     padding: 9px 16px;
     border: 1px solid rgba(126,160,255,.3);
-    background: rgba(91,113,255,.1);
+    background: rgba(7,9,20,.35);
     color: #a9c8ff;
     border-radius: 30px;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
     margin-bottom: 25px;
+    backdrop-filter: blur(8px);
 }
 
 .hero-tag span {
@@ -205,6 +162,7 @@ a {
     font-weight: 900;
     letter-spacing: -3px;
     margin-bottom: 20px;
+    text-shadow: 0 3px 25px rgba(0,0,0,.25);
 }
 
 .gradient-text {
@@ -215,17 +173,44 @@ a {
 }
 
 .hero p {
-    color: var(--muted);
+    color: #e0e5f5;
     font-size: 16px;
     line-height: 1.8;
     max-width: 600px;
     margin: auto;
+    text-shadow: 0 2px 15px rgba(0,0,0,.4);
+}
+
+/* NORMAL MAIN PAGE BACKGROUND BELOW HERO */
+
+.main-content {
+    position: relative;
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(52,112,255,.13), transparent 35%),
+        radial-gradient(ellipse at 85% 40%, rgba(145,65,255,.11), transparent 38%),
+        radial-gradient(ellipse at 50% 95%, rgba(35,145,255,.08), transparent 40%),
+        #070914;
+}
+
+.main-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .13;
+    background-image:
+        linear-gradient(rgba(130,160,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(130,160,255,.07) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
 }
 
 /* PRODUCTS */
 
 .products-section {
-    padding: 55px 8% 115px;
+    position: relative;
+    z-index: 1;
+    padding: 85px 8% 115px;
     max-width: 1450px;
     margin: auto;
 }
@@ -292,7 +277,7 @@ a {
 
 .search-hint {
     text-align: center;
-    color: #9ba4bd;
+    color: #727d99;
     font-size: 11px;
     margin-top: 13px;
 }
@@ -467,7 +452,9 @@ a {
 /* DISCORD */
 
 .discord-section {
-    padding: 70px 8%;
+    position: relative;
+    z-index: 1;
+    padding: 20px 8% 70px;
 }
 
 .discord-box {
@@ -479,7 +466,7 @@ a {
     background:
         radial-gradient(ellipse at 20% 20%,rgba(75,130,255,.2),transparent 50%),
         radial-gradient(ellipse at 80% 80%,rgba(155,80,255,.2),transparent 50%),
-        rgba(16,19,41,.95);
+        #101329;
     border: 1px solid rgba(145,130,255,.2);
     box-shadow: 0 0 60px rgba(90,80,200,.1);
 }
@@ -515,6 +502,8 @@ a {
 /* FOOTER */
 
 footer {
+    position: relative;
+    z-index: 1;
     padding: 35px 8%;
     border-top: 1px solid rgba(255,255,255,.07);
     display: flex;
@@ -523,7 +512,7 @@ footer {
     gap: 20px;
     color: #777f98;
     font-size: 12px;
-    background: rgba(7,9,20,.65);
+    background: #070914;
 }
 
 .footer-logo {
@@ -626,13 +615,7 @@ footer {
 
 <body>
 
-<!-- DEIN NEUES VIDEO OHNE TON -->
-<video class="products-video" autoplay muted loop playsinline preload="auto">
-    <source src="1000010455_stumm.mp4" type="video/mp4">
-</video>
-<div class="video-overlay"></div>
-
-<!-- NAVBAR -->
+<!-- VIDEO NUR IM OBEREN PRODUKTE-HERO -->
 <nav class="navbar">
     <a href="index.html" class="logo">NEXORA</a>
 
@@ -646,9 +629,10 @@ footer {
     </div>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
-    <div class="hero-glow"></div>
+    <video class="hero-video" autoplay muted loop playsinline preload="auto">
+        <source src="1000010455_stumm.mp4" type="video/mp4">
+    </video>
 
     <div class="hero-content reveal">
         <div class="hero-tag"><span></span> NEXORA MARKETPLACE</div>
@@ -664,7 +648,9 @@ footer {
     </div>
 </section>
 
-<!-- PRODUCTS -->
+<!-- AB HIER NORMALER NEXORA-HINTERGRUND -->
+<div class="main-content">
+
 <section class="products-section">
 
     <div class="section-heading reveal">
@@ -672,7 +658,6 @@ footer {
         <p>Wähle eine Kategorie und entdecke unsere verfügbaren Produkte.</p>
     </div>
 
-    <!-- SEARCH -->
     <div class="search-wrapper reveal">
         <div class="search-box">
             <span class="search-icon">⌕</span>
@@ -686,12 +671,10 @@ footer {
         <div class="search-hint">Suche zum Beispiel nach FiveM oder Scripts</div>
     </div>
 
-    <!-- PRODUCT CARDS -->
     <div class="product-grid" id="productGrid">
 
         <div class="product-card reveal" data-search="custom fivem scripts fivem resources scripts">
             <div class="card-glow"></div>
-
             <div class="product-icon">🎮</div>
 
             <h3>Custom FiveM Scripts</h3>
@@ -709,7 +692,6 @@ footer {
 
         <div class="product-card reveal" data-search="more categories weitere kategorien bald verfügbar coming soon">
             <div class="card-glow"></div>
-
             <div class="product-icon">✨</div>
 
             <h3>More Categories</h3>
@@ -733,7 +715,6 @@ footer {
     </div>
 </section>
 
-<!-- DISCORD -->
 <section class="discord-section" id="discord">
     <div class="discord-box reveal">
         <h2>Werde Teil der <span class="gradient-text">NEXORA Community.</span></h2>
@@ -749,12 +730,13 @@ footer {
     </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
     <div class="footer-logo">NEXORA</div>
     <div>© 2026 NEXORA. All rights reserved.</div>
     <div>Built for the future.</div>
 </footer>
+
+</div>
 
 <script>
 /* LIVE SEARCH */
@@ -773,9 +755,7 @@ searchInput.addEventListener("input", function() {
 
         card.style.display = matches ? "flex" : "none";
 
-        if (matches) {
-            visibleCount++;
-        }
+        if (matches) visibleCount++;
     });
 
     noResults.style.display = visibleCount === 0 ? "block" : "none";
