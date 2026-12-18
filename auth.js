@@ -56,6 +56,10 @@ style.textContent = `
 .nx-auth-divider:before,.nx-auth-divider:after{content:"";height:1px;background:#ffffff20;flex:1}
 .nx-auth-message{min-height:18px;margin-top:13px;color:#9ec5ff;font-size:12px;line-height:1.5;text-align:center}
 .nx-auth-legal{margin-top:16px;color:#7584a5;font-size:10px;line-height:1.6;text-align:center}
+.nx-auth-consent{display:flex;align-items:flex-start;gap:9px;margin:13px 0 4px;color:#93a2bf;font-size:10px;line-height:1.6;text-align:left}
+.nx-auth-consent input{flex:0 0 14px;width:14px;height:14px;margin:2px 0 0;accent-color:#7b79ff}
+.nx-auth-consent a{color:#a9c8ff;text-decoration:none}
+.nx-auth-consent a:hover{text-decoration:underline}
 @media(max-width:700px){.nx-account-btn{width:34px;height:34px;flex-basis:34px}.nx-auth-box{padding:27px 21px}}
 `;
 document.head.appendChild(style);
@@ -83,6 +87,7 @@ overlay.innerHTML = `
         <svg viewBox="0 0 127.14 96.36" role="img" aria-hidden="true"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.84 97.68 97.68 0 0 0-29.1 0A72.37 72.37 0 0 0 45.65 0a105.89 105.89 0 0 0-26.25 8.09C2.78 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.2 16.15 77.7 77.7 0 0 0 6.9-11.18 68.42 68.42 0 0 1-10.87-5.18c.91-.66 1.8-1.34 2.66-2.04 20.96 9.82 43.7 9.82 64.41 0 .87.7 1.76 1.38 2.67 2.04a68.68 68.68 0 0 1-10.89 5.19 77 77 0 0 0 6.9 11.17 105.1 105.1 0 0 0 32.21-16.15c2.64-27.38-4.52-51.1-19.03-72.14ZM42.45 65.65c-6.27 0-11.43-5.75-11.43-12.8s5.05-12.8 11.43-12.8 11.54 5.8 11.43 12.8c0 7.05-5.05 12.8-11.43 12.8Zm42.24 0c-6.27 0-11.43-5.75-11.43-12.8s5.05-12.8 11.43-12.8 11.54 5.8 11.43 12.8c0 7.05-5.05 12.8-11.43 12.8Z"/></svg>
       </button>
     </div>
+    <label class="nx-auth-consent"><input id="nxLegalConsent" type="checkbox"><span>Ich akzeptiere die <a href="terms.html" target="_blank" rel="noopener">Nutzungsbedingungen</a> und die <a href="community-guidelines.html" target="_blank" rel="noopener">Community Guidelines</a>.</span></label>
     <div class="nx-auth-footer-actions">
       <button class="nx-auth-submit" id="nxAuthSubmit" type="submit" form="nxAuthForm">Anmelden</button>
     </div>
@@ -98,6 +103,7 @@ const title = document.getElementById("nxAuthTitle");
 const submit = document.getElementById("nxAuthSubmit");
 const password = document.getElementById("nxAuthPassword");
 const forgot = document.getElementById("nxForgot");
+const legalConsent = document.getElementById("nxLegalConsent");
 
 function showMessage(text, error = false) {
   message.textContent = text;
@@ -109,6 +115,8 @@ function setMode(next) {
   submit.textContent = mode === "login" ? "Anmelden" : "Konto erstellen";
   password.autocomplete = mode === "login" ? "current-password" : "new-password";
   forgot.style.display = mode === "login" ? "block" : "none";
+  legalConsent.checked = false;
+  legalConsent.required = mode === "register";
   overlay.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
   showMessage("");
 }
@@ -127,6 +135,7 @@ form.addEventListener("submit", async e => {
   e.preventDefault();
   const email = document.getElementById("nxAuthEmail").value.trim();
   const passwordValue = password.value;
+  if (mode === "register" && !legalConsent.checked) return showMessage("Bitte akzeptiere die Nutzungsbedingungen und Community Guidelines.", true);
   submit.disabled = true;
   submit.textContent = "Bitte warten …";
   showMessage("");
@@ -134,7 +143,7 @@ form.addEventListener("submit", async e => {
     if (mode === "register") {
       const { data, error } = await supabase.auth.signUp({
         email, password: passwordValue,
-        options: { emailRedirectTo: SITE_URL }
+        options: { emailRedirectTo: SITE_URL, data: { accepted_terms_version: "2026-12-19", accepted_community_guidelines_version: "2026-12-19", accepted_legal_at: new Date().toISOString() } }
       });
       if (error) throw error;
       if (data.session) {
@@ -165,6 +174,7 @@ forgot.addEventListener("click", async () => {
 });
 
 document.getElementById("nxDiscordLogin").addEventListener("click", async () => {
+  if (!legalConsent.checked) return showMessage("Bitte akzeptiere vor der Discord-Anmeldung die Nutzungsbedingungen und Community Guidelines.", true);
   showMessage("Weiterleitung zu Discord …");
   const { error } = await supabase.auth.signInWithOAuth({
     provider: "discord",
