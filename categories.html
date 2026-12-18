@@ -109,9 +109,9 @@ a {
 /* HERO VIDEO */
 
 .hero {
-    height: 760px;
-    min-height: 620px;
-    max-height: 900px;
+    height: clamp(620px, 56.25vw, 900px);
+    min-height: 0;
+    max-height: none;
     position: relative;
     display: flex;
     align-items: center;
@@ -128,8 +128,9 @@ a {
     height: 100%;
     pointer-events: none;
     z-index: -2;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center center;
+    background: #080b1b;
 }
 
 .hero-overlay {
@@ -610,6 +611,11 @@ footer {
     .hero {
         height: 680px;
         min-height: 580px;
+    }
+
+    .hero-video {
+        object-fit: cover;
+        object-position: center center;
     }
 
     .main-content {
