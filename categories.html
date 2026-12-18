@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080a17">
-<title>NEXORA | Produkte</title>
+<title>NEXORA | Products</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -13,12 +13,10 @@
 <style>
 :root {
     --bg: #080a17;
-    --panel: #11182b;
     --blue: #579bff;
     --purple: #a36aff;
     --cyan: #6ce1ff;
     --muted: #aab6d1;
-    --border: #ffffff16;
 }
 
 * {
@@ -47,8 +45,8 @@ body::before {
 }
 
 a {
-    color: inherit;
     text-decoration: none;
+    color: inherit;
 }
 
 /* NAVIGATION */
@@ -63,22 +61,16 @@ nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #080a17c9;
+    background: #080a17d9;
     backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #ffffff16;
 }
 
 .logo {
     font-size: 25px;
     font-weight: 900;
     letter-spacing: 1px;
-    background: linear-gradient(
-        100deg,
-        #70c4ff,
-        #b47aff,
-        #65e2ff,
-        #70c4ff
-    );
+    background: linear-gradient(100deg,#70c4ff,#b47aff,#65e2ff,#70c4ff);
     background-size: 250% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -112,7 +104,7 @@ nav {
 .discord-btn {
     padding: 12px 19px;
     border-radius: 10px;
-    background: linear-gradient(110deg, #388cff, #9652ff);
+    background: linear-gradient(110deg,#388cff,#9652ff);
     box-shadow: 0 0 25px #477dff50;
     color: white !important;
     transition: .3s;
@@ -126,55 +118,37 @@ nav {
 /* HERO */
 
 .hero {
-    min-height: 570px;
-    padding: 170px 7% 100px;
+    min-height: 530px;
+    padding: 165px 7% 90px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     position: relative;
-    overflow: hidden;
-    isolation: isolate;
     background:
-        linear-gradient(180deg, #080a1740, #080a17d9),
-        url("nexora-bg.png") center 55% / cover no-repeat;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-        radial-gradient(ellipse at center, #477dff18, transparent 65%),
-        linear-gradient(90deg, #080a1760, transparent, #080a1760);
+        radial-gradient(ellipse at 50% 70%, #477dff20, transparent 60%);
 }
 
 .hero-content {
-    position: relative;
-    z-index: 2;
     animation: heroIn 1.2s ease;
 }
 
 .label {
-    display: inline-block;
     color: #b79aff;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 3px;
-    text-transform: uppercase;
 }
 
 .hero h1 {
-    font-size: clamp(42px, 7vw, 72px);
+    font-size: clamp(42px,7vw,72px);
     font-weight: 900;
     letter-spacing: -3px;
     margin: 20px 0;
-    text-shadow: 0 0 35px #000b;
 }
 
 .gradient {
-    background: linear-gradient(100deg, #70c4ff, #b47aff, #65e2ff);
+    background: linear-gradient(100deg,#70c4ff,#b47aff,#65e2ff);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -186,7 +160,7 @@ nav {
     width: 190px;
     height: 2px;
     margin: 25px auto;
-    background: linear-gradient(90deg, transparent, var(--cyan), var(--purple), transparent);
+    background: linear-gradient(90deg,transparent,var(--cyan),var(--purple),transparent);
     box-shadow: 0 0 15px var(--blue);
 }
 
@@ -203,7 +177,7 @@ nav {
     margin-top: 30px;
     padding: 15px 24px;
     border-radius: 12px;
-    background: linear-gradient(110deg, #388cff, #824aff);
+    background: linear-gradient(110deg,#388cff,#824aff);
     border: 1px solid #ffffff40;
     font-size: 13px;
     font-weight: 700;
@@ -216,180 +190,281 @@ nav {
     box-shadow: 0 0 40px #8b5cff;
 }
 
-/* MAIN */
+/* PRODUCTS SECTION */
 
 main {
-    max-width: 1200px;
+    max-width: 1250px;
     margin: auto;
-    padding: 90px 25px 100px;
+    padding: 60px 25px 110px;
 }
 
-.heading {
+.section-heading {
     text-align: center;
-    margin-bottom: 50px;
+    margin-bottom: 48px;
 }
 
-.heading h2 {
-    font-size: clamp(30px, 5vw, 45px);
+.section-heading h2 {
+    font-size: clamp(30px,5vw,43px);
     font-weight: 900;
     margin-top: 15px;
 }
 
-.heading p {
+.section-heading p {
     color: var(--muted);
-    margin-top: 15px;
-    line-height: 1.8;
+    margin-top: 14px;
     font-size: 13px;
+    line-height: 1.8;
 }
 
-/* CATEGORY GRID */
+/* PRODUCT GRID */
 
-.grid {
+.product-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
 }
 
-.card {
-    min-height: 310px;
-    padding: 28px;
-    border: 1px solid #719bff45;
-    border-radius: 17px;
-    background: linear-gradient(145deg, #121d35ee, #0c1222f5);
-    display: flex;
-    flex-direction: column;
+/* ANIMATED PRODUCT CARD */
+
+.product-card {
     position: relative;
+    padding: 1px;
+    border-radius: 19px;
+    background: linear-gradient(
+        135deg,
+        #263b65,
+        #18233c,
+        #263b65
+    );
     overflow: hidden;
-    transition: .4s;
+    transition: transform .4s ease, box-shadow .4s ease;
+    isolation: isolate;
 }
 
-.card::after {
+.product-card::before {
     content: "";
     position: absolute;
-    width: 150px;
-    height: 150px;
-    right: -80px;
-    top: -80px;
+    inset: -100%;
+    z-index: -1;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 250deg,
+        #579bff 285deg,
+        #b47aff 315deg,
+        #65e2ff 340deg,
+        transparent 360deg
+    );
+    opacity: 0;
+    animation: borderRotate 4s linear infinite;
+    transition: opacity .4s;
+}
+
+.product-card:hover::before {
+    opacity: 1;
+}
+
+.product-card:hover {
+    transform: translateY(-10px) scale(1.015);
+    box-shadow:
+        0 0 15px #579bff35,
+        0 0 35px #8955ff35,
+        0 20px 55px #0008;
+}
+
+.product-inner {
+    height: 100%;
+    min-height: 440px;
+    padding: 17px;
+    border-radius: 18px;
+    background: linear-gradient(145deg,#121c32,#0a1020);
+    position: relative;
+    overflow: hidden;
+}
+
+.product-inner::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: -100px;
+    top: -100px;
     background: #835bff55;
-    filter: blur(55px);
+    filter: blur(65px);
+    opacity: .3;
     transition: .4s;
     pointer-events: none;
 }
 
-.card:hover {
-    transform: translateY(-9px);
-    border-color: #b17aff;
-    box-shadow: 0 15px 40px #477dff25;
+.product-card:hover .product-inner::after {
+    opacity: .9;
+    transform: scale(1.5);
 }
 
-.card:hover::after {
-    transform: scale(1.7);
+/* PRODUCT IMAGE AREA */
+
+.product-image {
+    height: 205px;
+    border-radius: 13px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at center,#477dff45,transparent 65%),
+        linear-gradient(145deg,#18294a,#0b1224);
+    border: 1px solid #ffffff12;
 }
 
-.card-top {
+.product-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,#ffffff0a,transparent 50%,#a36aff12);
+}
+
+.product-symbol {
+    position: relative;
+    font-size: 75px;
+    filter: drop-shadow(0 0 20px #579bff85);
+    transition: .45s;
+}
+
+.product-card:hover .product-symbol {
+    transform: scale(1.2) rotate(-5deg);
+    filter: drop-shadow(0 0 30px #a36aff);
+}
+
+.image-glow {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #5b86ff35;
+    filter: blur(45px);
+    animation: imagePulse 4s ease-in-out infinite alternate;
+}
+
+/* PRODUCT LABELS */
+
+.product-badge {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: #080e20d9;
+    border: 1px solid #579bff55;
+    color: #a9cbff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    backdrop-filter: blur(10px);
+}
+
+.product-status {
+    position: absolute;
+    right: 13px;
+    top: 13px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: #142a29e8;
+    border: 1px solid #35d9a155;
+    color: #6cf0bc;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+/* PRODUCT CONTENT */
+
+.product-content {
+    padding: 22px 7px 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.product-category {
+    color: #8ebaff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.product-content h3 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.product-content p {
+    color: #aab6d1;
+    font-size: 12px;
+    line-height: 1.9;
+    min-height: 48px;
+}
+
+.product-divider {
+    height: 1px;
+    background: #ffffff13;
+    margin: 20px 0;
+}
+
+.product-bottom {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
 }
 
-.icon {
-    width: 62px;
-    height: 62px;
-    display: grid;
-    place-items: center;
-    border-radius: 15px;
-    background: #3985ff20;
-    border: 1px solid #5797ff55;
-    font-size: 29px;
-    transition: .3s;
-    box-shadow: 0 0 20px #3985ff12;
+.product-info {
+    color: #8797b6;
+    font-size: 10px;
 }
 
-.card:hover .icon {
-    transform: scale(1.1) rotate(-5deg);
-    box-shadow: 0 0 25px #579bff35;
-}
-
-.arrow {
-    width: 37px;
-    height: 37px;
-    display: grid;
-    place-items: center;
-    border: 1px solid #344463;
-    border-radius: 50%;
-    color: #8db9ff;
-    transition: .3s;
-}
-
-.card:hover .arrow {
-    background: #3479e9;
-    border-color: #579bff;
-    color: white;
-    transform: rotate(45deg);
-}
-
-.card h3 {
-    font-size: 21px;
-    font-weight: 800;
-    margin: 26px 0 12px;
-}
-
-.card p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.9;
-}
-
-.card-bottom {
-    margin-top: auto;
-    padding-top: 25px;
-}
-
-.card-button {
+.product-button {
     display: inline-block;
     padding: 11px 15px;
-    border: 1px solid #5c83ce66;
-    background: #3985ff12;
     border-radius: 9px;
-    color: #b8d2ff;
-    font-size: 11px;
+    border: 1px solid #579bff66;
+    background: linear-gradient(110deg,#2767ed30,#6848e930);
+    color: #c2d9ff;
+    font-size: 10px;
     font-weight: 800;
     transition: .3s;
 }
 
-.card:hover .card-button {
-    background: linear-gradient(110deg, #388cff, #824aff);
+.product-card:hover .product-button {
+    background: linear-gradient(110deg,#388cff,#824aff);
     color: white;
     border-color: transparent;
+    box-shadow: 0 0 20px #579bff55;
 }
 
 /* COMING SOON */
 
-.coming-soon {
-    display: inline-block;
-    padding: 7px 11px;
-    border-radius: 20px;
-    background: #8357ff20;
-    color: #c2aaff;
-    border: 1px solid #9257ff70;
-    font-size: 10px;
-    font-weight: 800;
-    margin-bottom: 15px;
+.product-card.coming .product-image {
+    background:
+        radial-gradient(ellipse at center,#8a54ff35,transparent 65%),
+        linear-gradient(145deg,#20183d,#0b1020);
 }
 
-/* COMMUNITY BANNER */
+.product-card.coming .product-symbol {
+    color: #b28aff;
+}
+
+/* DISCORD BANNER */
 
 .banner {
-    margin-top: 75px;
+    margin-top: 85px;
     padding: 65px 25px;
     text-align: center;
     border: 1px solid #648eff75;
     border-radius: 20px;
     background:
-        radial-gradient(ellipse at 50% 100%, #477dff35, transparent 65%),
-        linear-gradient(145deg, #141d35, #0c1121);
-    position: relative;
-    overflow: hidden;
+        radial-gradient(ellipse at 50% 100%,#477dff35,transparent 65%),
+        linear-gradient(145deg,#141d35,#0c1121);
     box-shadow: 0 0 45px #477dff18;
     transition: .4s;
 }
@@ -400,9 +475,9 @@ main {
 }
 
 .banner h2 {
-    font-size: clamp(26px, 4vw, 36px);
+    font-size: clamp(26px,4vw,36px);
     font-weight: 900;
-    margin-bottom: 15px;
+    margin: 15px 0;
 }
 
 .banner p {
@@ -413,11 +488,11 @@ main {
     margin: 0 auto 28px;
 }
 
-.banner a {
+.banner-button {
     display: inline-block;
     padding: 14px 22px;
     border-radius: 12px;
-    background: linear-gradient(110deg, #388cff, #824aff);
+    background: linear-gradient(110deg,#388cff,#824aff);
     border: 1px solid #ffffff30;
     box-shadow: 0 0 25px #477dff45;
     font-size: 12px;
@@ -425,7 +500,7 @@ main {
     transition: .3s;
 }
 
-.banner a:hover {
+.banner-button:hover {
     transform: translateY(-5px);
     box-shadow: 0 0 35px #8b5cff;
 }
@@ -469,32 +544,7 @@ footer p {
     color: white;
 }
 
-/* ANIMATIONS */
-
-@keyframes logoGradient {
-    to {
-        background-position: 250% center;
-    }
-}
-
-@keyframes gradient {
-    to {
-        background-position: 200% center;
-    }
-}
-
-@keyframes heroIn {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* SCROLL REVEAL */
+/* SCROLL ANIMATION */
 
 .reveal {
     opacity: 0;
@@ -507,15 +557,35 @@ footer p {
     transform: translateY(0);
 }
 
+/* KEYFRAMES */
+
+@keyframes logoGradient {
+    to { background-position: 250% center; }
+}
+
+@keyframes gradient {
+    to { background-position: 200% center; }
+}
+
+@keyframes heroIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes borderRotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes imagePulse {
+    from { transform: scale(.8); opacity: .5; }
+    to { transform: scale(1.3); opacity: 1; }
+}
+
 /* RESPONSIVE */
 
 @media(max-width:950px) {
-    .grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .nav-links {
-        gap: 16px;
+    .product-grid {
+        grid-template-columns: repeat(2,1fr);
     }
 }
 
@@ -541,16 +611,15 @@ footer p {
     }
 
     .hero {
-        min-height: 530px;
         padding: 145px 6% 80px;
     }
 
     main {
-        padding: 70px 20px 80px;
+        padding: 55px 20px 80px;
     }
 }
 
-@media(max-width:480px) {
+@media(max-width:520px) {
     .nav-links {
         gap: 8px;
     }
@@ -563,12 +632,12 @@ footer p {
         padding: 9px 7px;
     }
 
-    .grid {
+    .product-grid {
         grid-template-columns: 1fr;
     }
 
-    .card {
-        min-height: 285px;
+    .product-inner {
+        min-height: 420px;
     }
 
     .footer {
@@ -596,6 +665,7 @@ footer p {
 <body>
 
 <!-- NAVIGATION -->
+
 <nav>
     <a href="index.html" class="logo">NEX<span>ORA</span></a>
 
@@ -609,142 +679,181 @@ footer p {
 </nav>
 
 <!-- HERO -->
-<header class="hero">
 
+<header class="hero">
     <div class="hero-content">
 
         <span class="label">THE NEXORA COLLECTION</span>
 
         <h1>
             Explore our
-            <span class="gradient">Categories.</span>
+            <span class="gradient">Products.</span>
         </h1>
 
         <div class="hero-line"></div>
 
         <p class="intro">
-            Entdecke die verschiedenen Bereiche von NEXORA.
-            Von FiveM über Roblox bis hin zu weiteren digitalen
-            Ressourcen – finde den passenden Bereich für dein Projekt.
+            Entdecke hochwertige digitale Ressourcen und Produkte.
+            Von FiveM bis Roblox – finde alles, was du für deine
+            nächsten Projekte benötigst.
         </p>
 
-        <a href="#categories" class="hero-button">
-            Alle Produkte entdecken ↓
+        <a href="#products" class="hero-button">
+            Produkte entdecken ↓
         </a>
 
     </div>
 </header>
 
-<!-- CATEGORIES -->
-<main id="categories">
+<!-- PRODUCTS -->
 
-    <div class="heading reveal">
+<main id="products">
 
-        <span class="label">DISCOVER</span>
+    <div class="section-heading reveal">
+
+        <span class="label">DISCOVER NEXORA</span>
 
         <h2>
-            Unsere
-            <span class="gradient">Kategorien.</span>
+            Unsere <span class="gradient">Produkte.</span>
         </h2>
 
         <p>
-            Wähle einen Bereich und entdecke die Möglichkeiten von NEXORA.
+            Entdecke unsere digitalen Bereiche und finde die passenden Ressourcen.
         </p>
 
     </div>
 
-    <div class="grid">
+    <div class="product-grid">
 
         <!-- FIVEM -->
-        <a class="card reveal" href="#">
 
-            <div class="card-top">
-                <div class="icon">🚘</div>
-                <div class="arrow">↗</div>
+        <article class="product-card reveal">
+            <div class="product-inner">
+
+                <div class="product-image">
+                    <div class="image-glow"></div>
+                    <span class="product-symbol">🚘</span>
+                    <span class="product-badge">FIVEM</span>
+                    <span class="product-status">AVAILABLE</span>
+                </div>
+
+                <div class="product-content">
+
+                    <span class="product-category">GAMING RESOURCES</span>
+
+                    <h3>FiveM Resources</h3>
+
+                    <p>
+                        Scripts, Fahrzeuge, Maps, MLOs, EUP und weitere
+                        digitale Inhalte für dein FiveM-Projekt.
+                    </p>
+
+                    <div class="product-divider"></div>
+
+                    <div class="product-bottom">
+                        <span class="product-info">Digital Collection</span>
+                        <a href="#" class="product-button">
+                            ENTDECKEN ↗
+                        </a>
+                    </div>
+
+                </div>
             </div>
-
-            <h3>FiveM Resources</h3>
-
-            <p>
-                Entdecke Scripts, Fahrzeuge, Maps, MLOs, EUP und weitere
-                Ressourcen für FiveM-Projekte.
-            </p>
-
-            <div class="card-bottom">
-                <span class="card-button">
-                    Kategorie entdecken →
-                </span>
-            </div>
-
-        </a>
+        </article>
 
         <!-- ROBLOX -->
-        <a class="card reveal" href="#">
 
-            <div class="card-top">
-                <div class="icon">🧊</div>
-                <div class="arrow">↗</div>
+        <article class="product-card reveal">
+            <div class="product-inner">
+
+                <div class="product-image">
+                    <div class="image-glow"></div>
+                    <span class="product-symbol">🧊</span>
+                    <span class="product-badge">ROBLOX</span>
+                    <span class="product-status">AVAILABLE</span>
+                </div>
+
+                <div class="product-content">
+
+                    <span class="product-category">CREATIVE RESOURCES</span>
+
+                    <h3>Roblox Resources</h3>
+
+                    <p>
+                        Scripts, Models, Maps, UI-Elemente und kreative
+                        Assets für deine Roblox-Projekte.
+                    </p>
+
+                    <div class="product-divider"></div>
+
+                    <div class="product-bottom">
+                        <span class="product-info">Digital Collection</span>
+                        <a href="#" class="product-button">
+                            ENTDECKEN ↗
+                        </a>
+                    </div>
+
+                </div>
             </div>
+        </article>
 
-            <h3>Roblox Resources</h3>
+        <!-- MORE PRODUCTS -->
 
-            <p>
-                Finde Roblox Scripts, Models, Maps, UI-Elemente und
-                kreative Assets für deine Projekte.
-            </p>
+        <article class="product-card coming reveal">
+            <div class="product-inner">
 
-            <div class="card-bottom">
-                <span class="card-button">
-                    Kategorie entdecken →
-                </span>
+                <div class="product-image">
+                    <div class="image-glow"></div>
+                    <span class="product-symbol">✦</span>
+                    <span class="product-badge">NEXORA</span>
+                    <span class="product-status" style="background:#241b3d;color:#c5a5ff;border-color:#a36aff66;">
+                        COMING SOON
+                    </span>
+                </div>
+
+                <div class="product-content">
+
+                    <span class="product-category">NEW COLLECTION</span>
+
+                    <h3>More Categories</h3>
+
+                    <p>
+                        Weitere digitale Kategorien und spannende
+                        Ressourcen werden in Zukunft ergänzt.
+                    </p>
+
+                    <div class="product-divider"></div>
+
+                    <div class="product-bottom">
+                        <span class="product-info">Coming soon</span>
+                        <span class="product-button">
+                            BALD VERFÜGBAR
+                        </span>
+                    </div>
+
+                </div>
             </div>
-
-        </a>
-
-        <!-- MORE CATEGORIES -->
-        <div class="card reveal">
-
-            <div class="card-top">
-                <div class="icon">✦</div>
-                <div class="arrow">↗</div>
-            </div>
-
-            <span class="coming-soon">DEMNÄCHST</span>
-
-            <h3>More Categories</h3>
-
-            <p>
-                Weitere digitale Themenbereiche und individuelle
-                Kategorien werden zukünftig ergänzt.
-            </p>
-
-            <div class="card-bottom">
-                <span class="card-button">
-                    Demnächst verfügbar
-                </span>
-            </div>
-
-        </div>
+        </article>
 
     </div>
 
     <!-- DISCORD BANNER -->
+
     <div class="banner reveal">
 
         <span class="label">JOIN THE COMMUNITY</span>
 
         <h2>
-            Du suchst etwas
-            <span class="gradient">Bestimmtes?</span>
+            Become Part of
+            <span class="gradient">NEXORA.</span>
         </h2>
 
         <p>
-            Werde Teil der NEXORA-Community und bleib über neue Inhalte,
-            Produkte und Kategorien informiert.
-            Wir freuen uns auf dich!
+            Bleib auf dem Laufenden, entdecke neue Produkte und werde Teil
+            unserer Community. Verpasse keine Updates und zukünftigen Releases.
         </p>
 
-        <a href="DEIN-DISCORD-LINK" target="_blank" rel="noopener noreferrer">
+        <a href="DEIN-DISCORD-LINK" class="banner-button">
             Unserem Discord beitreten →
         </a>
 
@@ -753,8 +862,8 @@ footer p {
 </main>
 
 <!-- FOOTER -->
-<footer>
 
+<footer>
     <div class="footer">
 
         <a href="index.html" class="logo">
@@ -771,11 +880,10 @@ footer p {
         </div>
 
     </div>
-
 </footer>
 
 <script>
-/* SCROLL ANIMATIONS */
+/* SCROLL REVEAL */
 
 const observer = new IntersectionObserver(entries => {
 
