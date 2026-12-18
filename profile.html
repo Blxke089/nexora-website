@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08091a">
 <title>Mein Konto | NEXORA</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXORA">
+<meta property="og:title" content="Mein Konto | NEXORA">
+<meta property="og:description" content="Verwalte dein NEXORA-Konto, deine Discord-Verknüpfung und deine freigeschalteten Downloads an einem Ort.">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Verwalte dein NEXORA-Konto, deine Discord-Verknüpfung und deine freigeschalteten Downloads an einem Ort.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#080a17;--panel:#11182b;--blue:#579bff;--purple:#a36aff;--muted:#aab6d1}
@@ -146,6 +153,14 @@ h1{font-size:clamp(38px,6vw,58px);letter-spacing:-2.2px;margin:15px 0 8px;backgr
 @media(max-width:850px){.profile-grid{grid-template-columns:1fr}.downloads-panel{min-height:0}}
 @media(max-width:560px){main{width:min(100% - 26px,1180px);margin:35px auto 65px}h1{letter-spacing:-1.5px}.intro{font-size:13px;margin-bottom:23px}.panel,.downloads-panel{padding:22px;border-radius:20px}.identity{gap:14px}.identity:after{position:absolute;right:0;top:0;font-size:8px}.avatar{flex-basis:66px;width:66px;height:66px}.identity h2{font-size:19px}.account-actions{grid-template-columns:1fr}.data-row{align-items:flex-start}.data-row strong{max-width:58%}.download-heading{align-items:flex-start}.download-tools{gap:9px}.download-empty{padding:17px;gap:12px}.empty-icon{flex-basis:46px;width:46px;height:46px}.nav-back{font-size:11px;padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* GLOBAL ACCESSIBILITY + FINISHING */
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,svg{max-width:100%}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #8fc5ff;outline-offset:4px}
+::selection{background:rgba(105,145,255,.35);color:#fff}
+@media(hover:none){a:hover,button:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
