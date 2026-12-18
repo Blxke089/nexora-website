@@ -42,23 +42,23 @@ a {
 /* NAVBAR */
 
 .navbar {
-    height: 94px;
-    padding: 0 8%;
+    min-height: 76px;
+    padding: 16px 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 20;
-    background: rgba(5, 7, 18, .78);
-    backdrop-filter: blur(18px);
+    z-index: 100;
+    background: rgba(8, 10, 23, .82);
+    backdrop-filter: blur(20px);
     border-bottom: 1px solid rgba(255,255,255,.09);
 }
 
 .logo {
-    font-size: 30px;
+    font-size: 25px;
     font-weight: 900;
     letter-spacing: 1px;
     background: linear-gradient(100deg,#70c4ff,#b47aff,#65e2ff,#70c4ff);
@@ -77,14 +77,14 @@ a {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 38px;
+    gap: 29px;
 }
 
 .nav-links a {
-    color: #b8bfd1;
-    font-size: 15px;
-    font-weight: 650;
-    transition: .25s;
+    color: #bdc8df;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
 }
 
 .nav-links a:hover,
@@ -93,11 +93,17 @@ a {
 }
 
 .nav-community {
-    padding: 14px 24px;
-    border-radius: 12px;
-    background: linear-gradient(110deg,#5d7cff,#a64fff);
+    padding: 12px 19px;
+    border-radius: 10px;
+    background: linear-gradient(110deg,#388cff,#9652ff);
     color: white !important;
-    box-shadow: 0 0 24px #795cff35;
+    box-shadow: 0 0 25px #477dff50;
+    font-weight: 700 !important;
+    transition: .3s;
+}
+.nav-community:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px #9652ff70;
 }
 
 /* HERO VIDEO */
@@ -503,12 +509,12 @@ a {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
-    padding: 16px 23px;
-    border-radius: 12px;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 10px;
     color: white;
-    font-size: 13px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 750;
     background: linear-gradient(110deg,#5d9dff,#9d5bff);
     box-shadow: 0 7px 25px rgba(100,105,255,.2);
     transition: .3s;
@@ -588,8 +594,8 @@ footer {
 
 @media(max-width:850px) {
     .navbar {
-        padding: 0 5%;
-        height: 80px;
+        padding: 14px 5%;
+        min-height: 72px;
     }
 
     .nav-links {
@@ -601,7 +607,7 @@ footer {
     }
 
     .nav-community {
-        padding: 11px 14px;
+        padding: 10px 15px;
     }
 
     .product-grid {
@@ -625,11 +631,10 @@ footer {
 
 @media(max-width:560px) {
     .navbar {
-        height: auto;
         min-height: 76px;
-        padding: 17px 5%;
-        align-items: flex-start;
-        gap: 15px;
+        padding: 13px 5%;
+        align-items: center;
+        gap: 12px;
         flex-direction: column;
     }
 
@@ -649,7 +654,7 @@ footer {
     }
 
     .nav-community {
-        padding: 8px 10px;
+        padding: 8px 11px;
     }
 
     .hero {
