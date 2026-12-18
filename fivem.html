@@ -296,6 +296,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 ::selection{background:rgba(105,145,255,.35);color:#fff}
 @media(hover:none){a:hover,button:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* NEXORA VISUAL POLISH */
+:root{color-scheme:dark}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.nav-links a{position:relative;padding:7px 0}
+.nav-links a:not(.nx-account-btn):not(.discord-btn):after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;border-radius:4px;background:linear-gradient(90deg,#65d8ff,#a36aff);transition:right .25s ease}
+.nav-links a:not(.nx-account-btn):not(.discord-btn):hover:after{right:0}
+.product-card,.filter-panel{box-shadow:0 14px 40px #0003,inset 0 1px #ffffff09;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 22px 55px #477dff25,inset 0 1px #ffffff15}
+.product-button,.hero-button,.banner-button,.reset-button,.quick-filter{transition:transform .22s ease,filter .22s ease,box-shadow .22s ease,border-color .22s ease}
+.product-button:hover,.hero-button:hover,.banner-button:hover,.reset-button:hover,.quick-filter:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.filter-select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #8fc5ff;outline-offset:3px}
+@media(max-width:700px){.product-card:hover{transform:none}}
 </style>
 </head>
 
