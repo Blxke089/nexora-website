@@ -7,9 +7,10 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const style = document.createElement("style");
 style.textContent = `
-.nx-account-btn{display:inline-flex!important;align-items:center;justify-content:center;width:40px;height:40px;padding:0!important;border-radius:50%!important;overflow:hidden;background:linear-gradient(135deg,#388cff,#9652ff);box-shadow:0 0 18px #477dff45;border:1px solid #ffffff45;cursor:pointer;flex:0 0 40px}
-.nx-account-btn:hover{transform:translateY(-2px);box-shadow:0 0 26px #9652ff80}
-.nx-account-btn img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.nx-account-btn{display:inline-flex!important;align-items:center;justify-content:center;width:38px;height:38px;padding:0!important;border-radius:50%!important;overflow:hidden;background:linear-gradient(135deg,#263d70,#49316f);box-shadow:0 0 9px #477dff20;border:1px solid #8a9bc533;cursor:pointer;flex:0 0 38px;transition:transform .2s ease,box-shadow .2s ease}
+.nx-account-btn:hover{transform:translateY(-1px);box-shadow:0 0 13px #7b65d933}
+.nx-account-btn img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;filter:brightness(.72) saturate(.82);opacity:.92;transition:filter .2s ease,opacity .2s ease}
+.nx-account-btn:hover img{filter:brightness(.88) saturate(.9);opacity:1}
 .nx-account-btn .nx-account-fallback{display:grid;place-items:center;width:100%;height:100%;color:#fff}
 .nx-account-btn .nx-account-fallback svg{width:21px;height:21px;fill:currentColor}
 .nx-account-btn:focus-visible{outline:2px solid #9ec5ff;outline-offset:3px}
