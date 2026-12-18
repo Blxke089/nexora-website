@@ -364,6 +364,23 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 <meta property="og:url" content="https://blxke089.github.io/nexora-website/fivem.html">
 <meta name="twitter:title" content="Custom FiveM Scripts | NEXORA">
 <meta name="twitter:description" content="Entdecke die Custom FiveM Scripts von NEXORA – moderne Systeme und Erweiterungen für deinen FiveM-Server.">
+
+<style>
+/* NEXORA IMPORTANT INFORMATION NOTICE */
+.nexora-notice{position:fixed;left:clamp(12px,6vw,92px);right:clamp(12px,2vw,32px);bottom:12px;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:16px 19px;border:1px solid #ffffff20;border-radius:15px;background:rgba(25,22,43,.96);box-shadow:0 12px 40px #0009,inset 0 1px #ffffff0b;backdrop-filter:blur(18px);color:#f7f5ff;font-family:Inter,sans-serif;animation:noticeIn .35s ease both}
+.nexora-notice[hidden]{display:none}
+.nexora-notice-copy{min-width:0}
+.nexora-notice-title{display:block;font-size:14px;font-weight:800;margin-bottom:5px}
+.nexora-notice-copy p{margin:0;color:#c5c0d5;font-size:13px;line-height:1.55}
+.nexora-notice-copy a{color:#d7a1ff;text-decoration:underline;text-underline-offset:2px}
+.nexora-notice-accept{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border:0;border-radius:999px;background:linear-gradient(110deg,#a900f5,#8c22ff);color:#fff;font:700 13px Inter,sans-serif;cursor:pointer;box-shadow:0 5px 22px #a000f555;transition:transform .2s ease,filter .2s ease}
+.nexora-notice-accept:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.nexora-notice-accept:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes noticeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.nexora-notice{left:10px;right:10px;bottom:10px;padding:14px;gap:12px;align-items:stretch}.nexora-notice-copy p{font-size:11px}.nexora-notice-title{font-size:13px}.nexora-notice-accept{padding:11px 13px;font-size:12px;align-self:center}}
+@media(prefers-reduced-motion:reduce){.nexora-notice{animation:none}}
+</style>
+
 </head>
 
 <body>
@@ -792,5 +809,27 @@ document.querySelectorAll(".legal-menu").forEach(menu=>{
   });
 });
 </script>
+
+<aside class="nexora-notice" id="nexora-notice" role="region" aria-label="Wichtige Informationen" hidden>
+  <div class="nexora-notice-copy">
+    <strong class="nexora-notice-title">Wichtige Informationen</strong>
+    <p>Mit der weiteren Nutzung von NEXORA bestätigst du, dass du unsere <a href="terms.html">Nutzungsbedingungen</a> und <a href="community-guidelines.html">Community-Richtlinien</a> zur Kenntnis genommen hast.</p>
+  </div>
+  <button class="nexora-notice-accept" id="nexora-notice-accept" type="button"><span aria-hidden="true">✓</span> Verstanden</button>
+</aside>
+<script>
+(()=>{
+  const notice=document.getElementById("nexora-notice");
+  const accept=document.getElementById("nexora-notice-accept");
+  if(!notice||!accept)return;
+  try{if(localStorage.getItem("nexora_notice_acknowledged")==="yes")return;}catch(e){}
+  notice.hidden=false;
+  accept.addEventListener("click",()=>{
+    try{localStorage.setItem("nexora_notice_acknowledged","yes");}catch(e){}
+    notice.hidden=true;
+  });
+})();
+</script>
+
 </body>
 </html>
