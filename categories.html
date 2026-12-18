@@ -5,16 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEXORA | Produkte</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
     --bg: #070914;
+    --blue: #70c4ff;
+    --purple: #a56bff;
     --text: #f4f6ff;
-    --muted: #9ba4bd;
+    --muted: #9ba5bd;
 }
 
 * {
@@ -29,36 +29,36 @@ html {
 
 body {
     font-family: 'Inter', sans-serif;
-    background: #070914;
+    background: var(--bg);
     color: var(--text);
     overflow-x: hidden;
 }
 
 a {
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
 }
 
 /* NAVBAR */
 
 .navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 82px;
+    height: 94px;
     padding: 0 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(7,9,20,.82);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255,255,255,.07);
-    z-index: 1000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    background: rgba(5, 7, 18, .78);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,.09);
 }
 
 .logo {
-    font-size: 25px;
+    font-size: 30px;
     font-weight: 900;
     letter-spacing: 1px;
     background: linear-gradient(100deg,#70c4ff,#b47aff,#65e2ff,#70c4ff);
@@ -77,14 +77,14 @@ a {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 34px;
+    gap: 38px;
 }
 
 .nav-links a {
-    color: #b8bfd3;
-    font-size: 14px;
-    font-weight: 600;
-    transition: .3s;
+    color: #b8bfd1;
+    font-size: 15px;
+    font-weight: 650;
+    transition: .25s;
 }
 
 .nav-links a:hover,
@@ -92,123 +92,123 @@ a {
     color: white;
 }
 
-.discord-nav {
-    padding: 11px 20px;
-    border-radius: 9px;
-    background: linear-gradient(110deg,#647dff,#a45bff);
+.nav-community {
+    padding: 14px 24px;
+    border-radius: 12px;
+    background: linear-gradient(110deg,#5d7cff,#a64fff);
     color: white !important;
-    box-shadow: 0 0 20px rgba(125,100,255,.25);
+    box-shadow: 0 0 24px #795cff35;
 }
 
 /* HERO VIDEO */
 
 .hero {
-    min-height: 540px;
-    padding: 165px 20px 115px;
+    height: 760px;
+    min-height: 620px;
+    max-height: 900px;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    position: relative;
     overflow: hidden;
+    background: #080b1b;
     isolation: isolate;
-    background: #070914;
 }
 
+.hero-video-blur,
 .hero-video {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    pointer-events: none;
+}
+
+.hero-video-blur {
+    z-index: -3;
     object-fit: cover;
-    z-index: -1;
-    pointer-events: none;
+    filter: blur(35px) brightness(.55);
+    transform: scale(1.12);
 }
 
-/* HERO CONTENT */
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 800px;
+.hero-video {
+    z-index: -2;
+    object-fit: contain;
+    object-position: center center;
 }
 
-.hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 9px 16px;
-    border: 1px solid rgba(126,160,255,.4);
-    background: rgba(7,9,20,.3);
-    color: #a9c8ff;
-    border-radius: 30px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 25px;
-    backdrop-filter: blur(8px);
-}
-
-.hero-tag span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #75c9ff;
-    box-shadow: 0 0 12px #75c9ff;
-}
-
-.hero h1 {
-    font-size: clamp(42px,7vw,75px);
-    font-weight: 900;
-    letter-spacing: -3px;
-    margin-bottom: 20px;
-    text-shadow: 0 3px 25px rgba(0,0,0,.35);
-}
-
-.gradient-text {
-    background: linear-gradient(100deg,#72caff,#a875ff,#72caff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.hero p {
-    color: #f0f3ff;
-    font-size: 16px;
-    line-height: 1.8;
-    max-width: 600px;
-    margin: auto;
-    text-shadow: 0 2px 15px rgba(0,0,0,.45);
-}
-
-/* CINEMATIC VIDEO FADE INTO MAIN BACKGROUND */
-
-.hero-fade {
+.hero-overlay {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 230px;
-    z-index: 1;
-    pointer-events: none;
+    inset: 0;
+    z-index: -1;
     background: linear-gradient(
-        to bottom,
-        rgba(7,9,20,0) 0%,
-        rgba(7,9,20,.08) 20%,
-        rgba(7,9,20,.30) 42%,
-        rgba(7,9,20,.70) 68%,
+        180deg,
+        rgba(5,7,18,.48) 0%,
+        rgba(5,7,18,.12) 40%,
+        rgba(5,7,18,.30) 75%,
         #070914 100%
     );
 }
 
-/* NORMAL NEXORA BACKGROUND */
+.hero-content {
+    text-align: center;
+    padding: 130px 20px 30px;
+    max-width: 900px;
+    animation: heroEnter 1s ease both;
+}
+
+@keyframes heroEnter {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-tag {
+    display: inline-flex;
+    padding: 10px 18px;
+    border: 1px solid rgba(128,160,255,.35);
+    border-radius: 30px;
+    color: #b8caff;
+    background: rgba(50,70,140,.18);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(48px,7vw,82px);
+    font-weight: 900;
+    letter-spacing: -3px;
+    line-height: 1.05;
+    text-shadow: 0 4px 35px rgba(0,0,0,.7);
+}
+
+.hero h1 span {
+    background: linear-gradient(100deg,#70c4ff,#b47aff,#70c4ff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: logoGradient 4s linear infinite;
+}
+
+.hero p {
+    margin: 24px auto 0;
+    max-width: 620px;
+    color: #d0d5e5;
+    font-size: 17px;
+    line-height: 1.8;
+    text-shadow: 0 2px 15px rgba(0,0,0,.8);
+}
+
+/* CONTENT BACKGROUND */
 
 .main-content {
     position: relative;
+    padding: 90px 8% 100px;
     background:
-        radial-gradient(ellipse at 15% 15%, rgba(52,112,255,.13), transparent 35%),
-        radial-gradient(ellipse at 85% 40%, rgba(145,65,255,.11), transparent 38%),
-        radial-gradient(ellipse at 50% 95%, rgba(35,145,255,.08), transparent 40%),
+        radial-gradient(ellipse at 15% 15%,rgba(48,85,190,.13),transparent 40%),
+        radial-gradient(ellipse at 85% 30%,rgba(128,55,200,.13),transparent 40%),
         #070914;
 }
 
@@ -219,87 +219,77 @@ a {
     pointer-events: none;
     opacity: .13;
     background-image:
-        linear-gradient(rgba(130,160,255,.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(130,160,255,.07) 1px, transparent 1px);
+        linear-gradient(rgba(120,145,255,.12) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(120,145,255,.12) 1px,transparent 1px);
     background-size: 55px 55px;
-    mask-image: linear-gradient(to bottom, black, transparent 85%);
+    mask-image: linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent);
 }
 
-/* PRODUCTS */
-
-.products-section {
-    position: relative;
-    z-index: 2;
-    padding: 55px 8% 115px;
-    max-width: 1450px;
+.content-inner {
+    max-width: 1250px;
     margin: auto;
+    position: relative;
+    z-index: 1;
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 55px;
+}
+
+.section-heading .eyebrow {
+    color: #8dbaff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
 }
 
 .section-heading h2 {
-    font-size: clamp(30px,4vw,42px);
-    font-weight: 850;
-    margin-bottom: 13px;
+    font-size: clamp(32px,5vw,48px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
 }
 
 .section-heading p {
+    margin-top: 15px;
     color: var(--muted);
-    font-size: 14px;
+    line-height: 1.7;
 }
 
 /* SEARCH */
 
-.search-wrapper {
-    max-width: 650px;
+.search-wrap {
+    max-width: 600px;
     margin: 0 auto 55px;
+    position: relative;
 }
 
-.search-box {
+.search-wrap input {
     width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 17px 21px;
-    background: rgba(17,23,44,.85);
-    border: 1px solid rgba(130,155,255,.2);
-    border-radius: 14px;
-    box-shadow: 0 10px 40px rgba(0,0,0,.2);
+    padding: 19px 24px 19px 55px;
+    border-radius: 15px;
+    outline: none;
+    border: 1px solid rgba(130,150,255,.2);
+    background: rgba(17,22,44,.8);
+    color: white;
+    font-size: 15px;
+    font-family: inherit;
     transition: .3s;
 }
 
-.search-box:focus-within {
-    border-color: rgba(112,180,255,.8);
-    box-shadow: 0 0 25px rgba(75,139,255,.17);
+.search-wrap input:focus {
+    border-color: #8b83ff;
+    box-shadow: 0 0 25px rgba(112,130,255,.15);
 }
 
 .search-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8b9bc4;
     font-size: 20px;
-    color: #85baff;
-}
-
-.search-box input {
-    width: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: white;
-    font-family: inherit;
-    font-size: 14px;
-}
-
-.search-box input::placeholder {
-    color: #77819d;
-}
-
-.search-hint {
-    text-align: center;
-    color: #727d99;
-    font-size: 11px;
-    margin-top: 13px;
 }
 
 /* PRODUCT GRID */
@@ -307,177 +297,159 @@ a {
 .product-grid {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 30px;
-    max-width: 1050px;
-    margin: auto;
+    gap: 35px;
+    align-items: stretch;
 }
 
-/* PREMIUM ANIMATED PRODUCT CARDS */
+/* ANIMATED CARD BORDER */
 
 .product-card {
+    --border-a: #70c4ff;
+    --border-b: #a56bff;
+    --border-c: #65e2ff;
+
     position: relative;
-    min-height: 410px;
-    padding: 38px;
-    border-radius: 22px;
-    background: rgba(13,18,37,.94);
-    border: 1px solid rgba(133,151,255,.2);
-    overflow: hidden;
+    isolation: isolate;
+    padding: 42px;
+    min-height: 475px;
+    border-radius: 27px;
+    background: linear-gradient(135deg,#141b35,#0d1226 65%,#11172d);
     display: flex;
     flex-direction: column;
-    isolation: isolate;
-    transition:
-        transform .45s cubic-bezier(.2,.8,.2,1),
-        box-shadow .45s ease,
-        border-color .45s ease;
+    overflow: hidden;
+    transition: transform .4s ease, box-shadow .4s ease;
+    box-shadow: 0 15px 50px rgba(0,0,0,.2);
 }
-
-/* ANIMATED BORDER */
 
 .product-card::before {
     content: "";
     position: absolute;
-    inset: -150%;
+    inset: -2px;
+    border-radius: inherit;
     z-index: -2;
-    opacity: .0;
     background: conic-gradient(
-        from 0deg,
+        from var(--angle),
         transparent 0deg,
-        #55c5ff 65deg,
-        #8b70ff 130deg,
-        #d17aff 190deg,
-        transparent 260deg,
+        var(--border-a) 55deg,
+        var(--border-b) 115deg,
+        var(--border-c) 175deg,
+        transparent 230deg,
         transparent 360deg
     );
-    animation: borderRotate 5s linear infinite;
-    transition: opacity .4s ease;
+    animation: borderRotate 4s linear infinite;
 }
 
 .product-card::after {
     content: "";
     position: absolute;
-    inset: 1px;
+    inset: 1.5px;
+    border-radius: 25px;
+    background: linear-gradient(135deg,#141b35,#0b1021 70%,#11172d);
     z-index: -1;
-    border-radius: 21px;
-    background:
-        radial-gradient(circle at 90% 5%,rgba(93,100,255,.12),transparent 40%),
-        linear-gradient(145deg,#141b33,#090d1d);
+}
+
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
 }
 
 @keyframes borderRotate {
-    to { transform: rotate(360deg); }
+    to { --angle: 360deg; }
+}
+
+/* STATUS COLORS APPLY TO OUTER CARD FRAME */
+
+.product-card.status-available {
+    --border-a: #70c4ff;
+    --border-b: #a56bff;
+    --border-c: #65e2ff;
+}
+
+.product-card.status-updating {
+    --border-a: #ff9b43;
+    --border-b: #ffd36b;
+    --border-c: #ff762e;
+}
+
+.product-card.status-unavailable {
+    --border-a: #ff4d65;
+    --border-b: #b82045;
+    --border-c: #ff7777;
 }
 
 .product-card:hover {
-    transform: translateY(-12px) scale(1.015);
-    border-color: transparent;
-    box-shadow:
-        0 25px 65px rgba(57,106,255,.2),
-        0 0 35px rgba(147,88,255,.18);
+    transform: translateY(-10px) scale(1.012);
 }
 
-.product-card:hover::before {
-    opacity: 1;
+.product-card.status-available:hover {
+    box-shadow: 0 20px 65px rgba(87,158,255,.2);
 }
 
-/* CARD LIGHT EFFECT */
-
-.card-glow {
-    position: absolute;
-    width: 250px;
-    height: 250px;
-    top: -130px;
-    right: -100px;
-    background: #765cff;
-    filter: blur(110px);
-    opacity: .22;
-    transition: .5s;
-    pointer-events: none;
+.product-card.status-updating:hover {
+    box-shadow: 0 20px 65px rgba(255,153,55,.18);
 }
 
-.product-card:hover .card-glow {
-    opacity: .7;
-    transform: scale(1.5);
+.product-card.status-unavailable:hover {
+    box-shadow: 0 20px 65px rgba(255,55,80,.18);
 }
 
-.card-shine {
-    position: absolute;
-    top: 0;
-    left: -120%;
-    width: 70%;
-    height: 100%;
-    pointer-events: none;
-    background: linear-gradient(
-        110deg,
-        transparent,
-        rgba(255,255,255,.045),
-        transparent
-    );
-    transform: skewX(-20deg);
-    transition: left .8s ease;
-}
-
-.product-card:hover .card-shine {
-    left: 150%;
-}
-
-/* ICON */
-
-.product-icon {
-    width: 70px;
-    height: 70px;
+.card-icon {
+    width: 82px;
+    height: 82px;
+    border-radius: 23px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 19px;
-    background: linear-gradient(135deg,rgba(91,174,255,.2),rgba(153,91,255,.2));
-    border: 1px solid rgba(137,160,255,.25);
-    font-size: 30px;
-    margin-bottom: 27px;
+    font-size: 37px;
+    background: linear-gradient(145deg,rgba(110,140,255,.2),rgba(160,90,255,.12));
+    border: 1px solid rgba(150,160,255,.2);
+    box-shadow: 0 0 30px rgba(90,120,255,.12);
     transition: .4s;
-    box-shadow: 0 5px 25px rgba(80,100,255,.1);
+    margin-bottom: 32px;
 }
 
-.product-card:hover .product-icon {
-    transform: translateY(-6px) rotate(-6deg) scale(1.06);
-    box-shadow: 0 0 30px rgba(112,165,255,.3);
+.product-card:hover .card-icon {
+    transform: translateY(-5px) rotate(-5deg);
+    box-shadow: 0 0 35px rgba(110,145,255,.3);
 }
 
-.product-card h3 {
-    font-size: 25px;
-    font-weight: 800;
-    margin-bottom: 14px;
-    position: relative;
+.card-title {
+    font-size: clamp(24px,3vw,31px);
+    font-weight: 850;
+    letter-spacing: -.8px;
+    margin-bottom: 17px;
 }
 
-.product-card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 30px;
-    position: relative;
+.card-description {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #a8b1c8;
+    max-width: 520px;
 }
 
-/* STATUS + BUTTON */
-
-.product-bottom {
+.card-bottom {
     margin-top: auto;
+    padding-top: 45px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     gap: 15px;
-    position: relative;
     flex-wrap: wrap;
 }
+
+/* STATUS LABEL */
 
 .product-status {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 1.1px;
-    padding: 9px 12px;
+    gap: 9px;
+    padding: 11px 15px;
     border-radius: 30px;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 1px;
+    border: 1px solid;
     white-space: nowrap;
 }
 
@@ -485,166 +457,139 @@ a {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    flex-shrink: 0;
+    animation: dotPulse 1.6s ease-in-out infinite;
 }
 
-.status-available {
-    color: #7fffc1;
-    background: rgba(35,205,130,.1);
-    border: 1px solid rgba(35,205,130,.25);
+.status-available .product-status {
+    color: #83e9c2;
+    background: rgba(42,190,135,.1);
+    border-color: rgba(70,220,165,.2);
 }
 
 .status-available .status-dot {
-    background: #45e99a;
-    box-shadow: 0 0 10px #45e99a;
-    animation: statusPulse 1.8s infinite;
+    background: #58e6b1;
+    box-shadow: 0 0 10px #58e6b1;
 }
 
-.status-updating {
-    color: #ffcf79;
-    background: rgba(255,177,65,.1);
-    border: 1px solid rgba(255,177,65,.25);
+.status-updating .product-status {
+    color: #ffd18a;
+    background: rgba(255,163,62,.1);
+    border-color: rgba(255,180,80,.22);
 }
 
 .status-updating .status-dot {
-    background: #ffbd59;
-    box-shadow: 0 0 10px #ffbd59;
-    animation: statusPulse 1.8s infinite;
+    background: #ffb34e;
+    box-shadow: 0 0 10px #ffb34e;
 }
 
-@keyframes statusPulse {
-    50% {
-        opacity: .4;
-        transform: scale(.75);
-    }
+.status-unavailable .product-status {
+    color: #ff9aa8;
+    background: rgba(255,65,90,.1);
+    border-color: rgba(255,65,90,.22);
 }
 
-.product-button {
-    padding: 12px 19px;
-    border-radius: 9px;
-    background: linear-gradient(110deg,#5c9fff,#9b64ff);
+.status-unavailable .status-dot {
+    background: #ff526d;
+    box-shadow: 0 0 10px #ff526d;
+}
+
+@keyframes dotPulse {
+    50% { opacity: .45; transform: scale(.75); }
+}
+
+/* BUTTON */
+
+.card-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 23px;
+    border-radius: 12px;
     color: white;
-    font-size: 12px;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 850;
+    background: linear-gradient(110deg,#5d9dff,#9d5bff);
+    box-shadow: 0 7px 25px rgba(100,105,255,.2);
     transition: .3s;
-    border: 1px solid rgba(255,255,255,.1);
-    box-shadow: 0 5px 20px rgba(98,105,255,.16);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
 }
 
-.product-button:hover {
+.card-button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 0 25px rgba(124,126,255,.45);
+    box-shadow: 0 10px 30px rgba(110,120,255,.4);
 }
 
-.no-results {
-    display: none;
-    text-align: center;
-    color: var(--muted);
-    padding: 35px 15px;
-    grid-column: 1 / -1;
-    border: 1px dashed rgba(130,155,255,.25);
-    border-radius: 15px;
-    background: rgba(17,23,44,.5);
-}
-
-.no-results strong {
-    display: block;
-    color: white;
-    margin-bottom: 8px;
-    font-size: 17px;
+.card-button.disabled {
+    background: rgba(120,130,160,.17);
+    color: #8992aa;
+    box-shadow: none;
+    cursor: not-allowed;
 }
 
 /* DISCORD */
 
 .discord-section {
-    position: relative;
-    z-index: 1;
-    padding: 20px 8% 70px;
-}
-
-.discord-box {
-    max-width: 1200px;
-    margin: auto;
-    padding: 65px 30px;
-    text-align: center;
-    border-radius: 22px;
+    margin-top: 100px;
+    padding: 55px 35px;
+    border-radius: 25px;
+    border: 1px solid rgba(130,140,255,.2);
     background:
-        radial-gradient(ellipse at 20% 20%,rgba(75,130,255,.2),transparent 50%),
-        radial-gradient(ellipse at 80% 80%,rgba(155,80,255,.2),transparent 50%),
-        #101329;
-    border: 1px solid rgba(145,130,255,.2);
-    box-shadow: 0 0 60px rgba(90,80,200,.1);
+        radial-gradient(ellipse at 10% 20%,rgba(80,115,255,.2),transparent 55%),
+        radial-gradient(ellipse at 90% 80%,rgba(150,70,255,.2),transparent 55%),
+        #10152b;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
 }
 
-.discord-box h2 {
-    font-size: clamp(27px,4vw,39px);
-    margin-bottom: 15px;
+.discord-section h2 {
+    font-size: clamp(27px,4vw,38px);
+    font-weight: 900;
 }
 
-.discord-box p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 28px;
+.discord-section p {
+    margin: 15px auto 25px;
+    color: #aab4ca;
+    line-height: 1.7;
 }
 
 .discord-button {
-    display: inline-block;
-    padding: 14px 25px;
-    border-radius: 9px;
-    background: linear-gradient(110deg,#647dff,#a45bff);
+    display: inline-flex;
+    padding: 15px 25px;
+    border-radius: 12px;
+    background: linear-gradient(110deg,#5d7cff,#a64fff);
     color: white;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 850;
+    box-shadow: 0 0 25px rgba(110,100,255,.25);
     transition: .3s;
 }
 
 .discord-button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 0 25px rgba(135,100,255,.35);
+    box-shadow: 0 0 35px rgba(110,100,255,.4);
 }
 
 /* FOOTER */
 
 footer {
-    position: relative;
-    z-index: 1;
     padding: 35px 8%;
-    border-top: 1px solid rgba(255,255,255,.07);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    color: #777f98;
-    font-size: 12px;
-    background: #070914;
-}
-
-.footer-logo {
-    font-size: 18px;
-    font-weight: 900;
-    color: #a9baff;
-    letter-spacing: 1px;
-}
-
-/* REVEAL */
-
-.reveal {
-    opacity: 0;
-    transform: translateY(25px);
-    transition: .7s ease;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+    text-align: center;
+    color: #69738d;
+    background: #060812;
+    border-top: 1px solid rgba(255,255,255,.06);
+    font-size: 13px;
 }
 
 /* RESPONSIVE */
 
-@media (max-width: 850px) {
+@media(max-width:850px) {
     .navbar {
         padding: 0 5%;
+        height: 80px;
     }
 
     .nav-links {
@@ -655,42 +600,8 @@ footer {
         font-size: 12px;
     }
 
-    .products-section {
-        padding-left: 5%;
-        padding-right: 5%;
-    }
-}
-
-@media (max-width: 650px) {
-    .navbar {
-        height: auto;
-        min-height: 75px;
-        padding: 16px 5%;
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .nav-links {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 13px 18px;
-    }
-
-    .nav-links a {
-        font-size: 11px;
-    }
-
-    .discord-nav {
-        padding: 8px 12px;
-    }
-
-    .hero {
-        padding-top: 175px;
-        min-height: 460px;
-    }
-
-    .hero h1 {
-        letter-spacing: -2px;
+    .nav-community {
+        padding: 11px 14px;
     }
 
     .product-grid {
@@ -698,20 +609,94 @@ footer {
     }
 
     .product-card {
-        min-height: 360px;
-        padding: 28px;
+        min-height: 410px;
     }
 
-    footer {
-        flex-direction: column;
-        text-align: center;
+    .hero {
+        height: 680px;
+        min-height: 580px;
+    }
+
+    .main-content {
+        padding-left: 6%;
+        padding-right: 6%;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media(max-width:560px) {
+    .navbar {
+        height: auto;
+        min-height: 76px;
+        padding: 17px 5%;
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        width: 100%;
+        gap: 0;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .nav-community {
+        padding: 8px 10px;
+    }
+
+    .hero {
+        height: 620px;
+        min-height: 540px;
+    }
+
+    .hero-content {
+        padding-top: 160px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .main-content {
+        padding: 65px 5% 75px;
+    }
+
+    .product-card {
+        padding: 27px;
+        min-height: 420px;
+    }
+
+    .card-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .card-button {
+        width: 100%;
+    }
+
+    .discord-section {
+        padding: 40px 22px;
+        margin-top: 70px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
     *, *::before, *::after {
         animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
     }
 }
@@ -720,186 +705,149 @@ footer {
 
 <body>
 
-<!-- VIDEO OHNE TON -->
-<nav class="navbar">
+<header class="navbar">
     <a href="index.html" class="logo">NEXORA</a>
 
-    <div class="nav-links">
+    <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="index.html#about">Über uns</a>
         <a href="categories.html" class="active">Produkte</a>
         <a href="index.html#roadmap">Roadmap</a>
         <a href="index.html#discord">Discord</a>
-        <a href="DEIN-DISCORD-LINK" class="discord-nav" target="_blank" rel="noopener">Community</a>
-    </div>
-</nav>
+        <a href="DEIN-DISCORD-LINK" class="nav-community">Community</a>
+    </nav>
+</header>
 
 <section class="hero">
+
+    <!-- Weicher Hintergrund, damit das Video nicht abgeschnitten wirkt -->
+    <video class="hero-video-blur" autoplay muted loop playsinline>
+        <source src="1000010455_stumm.mp4" type="video/mp4">
+    </video>
+
+    <!-- Das eigentliche Video bleibt vollständig sichtbar -->
     <video class="hero-video" autoplay muted loop playsinline preload="auto">
         <source src="1000010455_stumm.mp4" type="video/mp4">
     </video>
 
-    <div class="hero-content reveal">
-        <div class="hero-tag"><span></span> NEXORA MARKETPLACE</div>
+    <div class="hero-overlay"></div>
 
-        <h1>
-            Unsere <span class="gradient-text">Produkte.</span>
-        </h1>
-
+    <div class="hero-content">
+        <div class="hero-tag">NEXORA MARKETPLACE</div>
+        <h1>Unsere <span>Produkte</span></h1>
         <p>
-            Entdecke hochwertige digitale Ressourcen und Erweiterungen.
-            Finde genau das, was dein Projekt auf das nächste Level bringt.
+            Entdecke hochwertige digitale Ressourcen, individuelle Systeme
+            und exklusive Erweiterungen für deine Projekte.
         </p>
     </div>
-
-    <div class="hero-fade"></div>
 </section>
 
-<div class="main-content">
+<main class="main-content">
+<div class="content-inner">
 
-<section class="products-section">
-
-    <div class="section-heading reveal">
-        <h2>Entdecke unsere <span class="gradient-text">Kategorien</span></h2>
-        <p>Wähle eine Kategorie und entdecke unsere verfügbaren Produkte.</p>
+    <div class="section-heading">
+        <div class="eyebrow">EXPLORE NEXORA</div>
+        <h2>Finde deine nächste Erweiterung.</h2>
+        <p>Wähle eine Kategorie und entdecke unsere digitalen Ressourcen.</p>
     </div>
 
-    <!-- SEARCH -->
-    <div class="search-wrapper reveal">
-        <div class="search-box">
-            <span class="search-icon">⌕</span>
-            <input
-                type="search"
-                id="productSearch"
-                placeholder="Suche nach Kategorien..."
-                autocomplete="off"
-            >
-        </div>
-        <div class="search-hint">Suche zum Beispiel nach FiveM oder Scripts</div>
+    <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="productSearch" placeholder="Kategorien durchsuchen ...">
     </div>
 
-    <!-- PRODUCT CARDS -->
     <div class="product-grid" id="productGrid">
 
-        <!-- CUSTOM FIVEM SCRIPTS -->
-        <div class="product-card reveal" data-search="custom fivem scripts fivem resources scripts">
-            <div class="card-glow"></div>
-            <div class="card-shine"></div>
+        <!-- VERFÜGBAR: BLAU / VIOLETT -->
+        <article class="product-card status-available" data-search="custom fivem scripts fivem scripts">
+            <div class="card-icon">🎮</div>
 
-            <div class="product-icon">🎮</div>
+            <h3 class="card-title">Custom FiveM Scripts</h3>
 
-            <h3>Custom FiveM Scripts</h3>
-
-            <p>
+            <p class="card-description">
                 Entdecke ausgewählte FiveM Scripts, einzigartige Systeme
                 und hochwertige Erweiterungen für deinen Server.
             </p>
 
-            <div class="product-bottom">
-                <span class="product-status status-available">
+            <div class="card-bottom">
+                <span class="product-status">
                     <span class="status-dot"></span>
                     HOST VERFÜGBAR
                 </span>
 
-                <a href="fivem.html" class="product-button">ENTDECKEN →</a>
+                <a href="fivem.html" class="card-button">
+                    ENTDECKEN <span>→</span>
+                </a>
             </div>
-        </div>
+        </article>
 
-        <!-- MORE CATEGORIES -->
-        <div class="product-card reveal" data-search="more categories weitere kategorien bald verfügbar updating">
-            <div class="card-glow"></div>
-            <div class="card-shine"></div>
+        <!-- UPDATING: ORANGE / GOLD -->
+        <article class="product-card status-updating" data-search="more categories weitere kategorien coming soon">
+            <div class="card-icon">✨</div>
 
-            <div class="product-icon">✨</div>
+            <h3 class="card-title">More Categories</h3>
 
-            <h3>More Categories</h3>
-
-            <p>
-                Weitere Kategorien und digitale Ressourcen sind bereits
-                in Arbeit. Freue dich auf kommende Erweiterungen.
+            <p class="card-description">
+                Weitere Kategorien und digitale Ressourcen sind bereits in
+                Arbeit. Freue dich auf kommende Erweiterungen.
             </p>
 
-            <div class="product-bottom">
-                <span class="product-status status-updating">
+            <div class="card-bottom">
+                <span class="product-status">
                     <span class="status-dot"></span>
                     UPDATING
                 </span>
 
-                <span class="product-button">COMING SOON</span>
+                <span class="card-button disabled">
+                    COMING SOON
+                </span>
             </div>
-        </div>
-
-        <div class="no-results" id="noResults">
-            <strong>Keine Kategorie gefunden</strong>
-            Versuch es mit einem anderen Suchbegriff.
-        </div>
+        </article>
 
     </div>
-</section>
 
-<!-- DISCORD -->
-<section class="discord-section" id="discord">
-    <div class="discord-box reveal">
-        <h2>Werde Teil der <span class="gradient-text">NEXORA Community.</span></h2>
-
+    <section class="discord-section">
+        <h2>Werde Teil von NEXORA.</h2>
         <p>
-            Bleib auf dem Laufenden, entdecke Updates und tausche dich
-            mit anderen Mitgliedern unserer Community aus.
+            Bleibe auf dem neuesten Stand, entdecke Updates und tausche dich
+            mit unserer Community aus.
         </p>
-
-        <a href="DEIN-DISCORD-LINK" target="_blank" rel="noopener" class="discord-button">
-            UNSEREM DISCORD BEITRETEN →
+        <a href="DEIN-DISCORD-LINK" class="discord-button">
+            ZUM DISCORD <span>→</span>
         </a>
-    </div>
-</section>
-
-<footer>
-    <div class="footer-logo">NEXORA</div>
-    <div>© 2026 NEXORA. All rights reserved.</div>
-    <div>Built for the future.</div>
-</footer>
+    </section>
 
 </div>
+</main>
+
+<footer>
+    © 2026 NEXORA. All rights reserved.
+</footer>
 
 <script>
-/* LIVE SEARCH */
-
+/* LIVE CATEGORY SEARCH */
 const searchInput = document.getElementById("productSearch");
 const productCards = document.querySelectorAll(".product-card");
-const noResults = document.getElementById("noResults");
 
-searchInput.addEventListener("input", function() {
-    const searchTerm = this.value.toLowerCase().trim();
-    let visibleCount = 0;
+searchInput.addEventListener("input", function () {
+    const search = this.value.toLowerCase().trim();
 
     productCards.forEach(card => {
-        const searchData = card.dataset.search.toLowerCase();
-        const matches = searchData.includes(searchTerm);
+        const content = (
+            card.innerText + " " + card.dataset.search
+        ).toLowerCase();
 
-        card.style.display = matches ? "flex" : "none";
-
-        if (matches) visibleCount++;
+        card.style.display = content.includes(search) ? "flex" : "none";
     });
-
-    noResults.style.display = visibleCount === 0 ? "block" : "none";
 });
 
-/* SCROLL REVEAL */
-
-const revealElements = document.querySelectorAll(".reveal");
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-        }
+/* VIDEO AUTOPLAY SUPPORT */
+document.querySelectorAll("video").forEach(video => {
+    video.muted = true;
+    video.play().catch(() => {
+        // Manche Browser starten Videos erst nach einer Nutzerinteraktion.
     });
-}, {
-    threshold: 0.12
 });
-
-revealElements.forEach(element => observer.observe(element));
 </script>
 
 </body>
