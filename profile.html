@@ -39,6 +39,53 @@ h1{font-size:clamp(34px,6vw,52px);margin:12px 0 10px}
 .notice{min-height:20px;margin-top:12px;color:#9ec5ff;font-size:12px;line-height:1.5}
 .download-empty{margin-top:17px;padding:18px;border:1px dashed #719bff55;border-radius:12px;color:var(--muted);font-size:12px;line-height:1.7}
 @media(max-width:760px){.profile-grid{grid-template-columns:1fr}nav{padding:16px 5%}main{margin-top:42px}.panel{padding:22px}}
+
+/* ACCOUNT EXPERIENCE */
+main{position:relative}
+main:before{content:"";position:absolute;z-index:-1;top:80px;left:-180px;width:420px;height:420px;border-radius:50%;background:#477dff16;filter:blur(90px);pointer-events:none}
+.profile-grid{align-items:stretch;gap:22px}
+.panel{position:relative;isolation:isolate;overflow:hidden;padding:30px;border:1px solid #718fff35;border-radius:22px;background:linear-gradient(145deg,rgba(22,31,57,.96),rgba(10,15,32,.97));box-shadow:0 20px 60px #0005;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.panel:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:radial-gradient(circle at 0 0,#579bff20,transparent 42%),radial-gradient(circle at 100% 100%,#a36aff14,transparent 42%);pointer-events:none}
+.panel:hover{transform:translateY(-5px);border-color:#789dff75;box-shadow:0 26px 70px #0007,0 0 30px #477dff12}
+.identity{position:relative;gap:18px;margin-bottom:25px;padding-bottom:22px;border-bottom:1px solid #ffffff12}
+.avatar{position:relative;flex:0 0 72px;width:72px;height:72px;border:2px solid transparent;background:linear-gradient(135deg,#388cff,#9652ff) padding-box,linear-gradient(135deg,#70c4ff,#b47aff,#65e2ff) border-box;box-shadow:0 0 0 5px #579bff10,0 0 28px #579bff38;transition:transform .35s ease,box-shadow .35s ease}
+.avatar:after{content:"";position:absolute;inset:-7px;border:1px solid #8e9dff45;border-radius:50%;animation:avatarOrbit 7s linear infinite;pointer-events:none}
+.panel:hover .avatar{transform:scale(1.06) rotate(-4deg);box-shadow:0 0 0 6px #579bff15,0 0 38px #9b70ff70}
+.avatar img{border-radius:50%}
+@keyframes avatarOrbit{to{transform:rotate(360deg)}}
+.identity h2{font-size:21px;letter-spacing:-.5px}
+.identity p{font-size:13px}
+.identity:after{content:"ONLINE";position:absolute;right:0;top:2px;padding:6px 9px;border-radius:20px;border:1px solid #35d9a14a;background:#20c88c14;color:#70e8bb;font-size:9px;font-weight:900;letter-spacing:1px}
+.panel h3{font-size:18px;letter-spacing:-.35px;margin-bottom:15px}
+.data-row{padding:14px 0;transition:padding .2s ease}
+.data-row:hover{padding-left:7px}
+.data-row small{font-size:10px;letter-spacing:.7px;text-transform:uppercase}
+.data-row strong{font-size:14px}
+.action{position:relative;overflow:hidden;min-height:47px;margin-top:12px;border-radius:12px;font-size:12px;letter-spacing:.15px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,filter .25s ease}
+.action:before{content:"";position:absolute;top:-80%;left:-35%;width:25%;height:260%;transform:rotate(25deg);background:#ffffff30;transition:left .55s ease}
+.action:hover{transform:translateY(-3px);box-shadow:0 12px 28px #477dff30;filter:brightness(1.08)}
+.action:hover:before{left:125%}
+.action:active{transform:translateY(-1px) scale(.99)}
+.action.secondary{background:linear-gradient(135deg,#18223d,#11182b);border-color:#718fff30}
+.action.danger{background:linear-gradient(110deg,#3b1b32,#241629);border-color:#bd64844d}
+.notice{min-height:20px}
+.download-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:18px}
+.download-count{flex:0 0 auto;padding:7px 10px;border:1px solid #789bff35;border-radius:10px;background:#579bff12;color:#b9d1ff;font-size:10px;font-weight:800}
+.download-tools{display:flex;gap:10px;margin:20px 0 18px}
+.download-search{position:relative;flex:1}
+.download-search svg{position:absolute;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);fill:#8292b4}
+.download-search input{width:100%;height:46px;padding:0 14px 0 42px;border:1px solid #718fff30;border-radius:12px;outline:none;background:#080f20a8;color:#f5f7ff;font:500 12px Inter,sans-serif;transition:border-color .2s ease,box-shadow .2s ease}
+.download-search input::placeholder{color:#71809f}
+.download-search input:focus{border-color:#7d91ff;box-shadow:0 0 0 3px #579bff18}
+.download-filter{padding:0 13px;border:1px solid #718fff30;border-radius:12px;background:#111a2d;color:#b9c6e1;font:700 11px Inter,sans-serif}
+.download-empty{display:flex;align-items:center;gap:17px;margin-top:0;padding:24px;border:1px dashed #718fff48;border-radius:16px;background:linear-gradient(135deg,#101a32a8,#11142680);transition:border-color .25s ease,background .25s ease}
+.empty-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,#579bff25,#a36aff25);border:1px solid #8e9dff35;color:#a9c8ff;font-size:24px}
+.download-empty strong{display:block;margin-bottom:5px;color:#e5eaff;font-size:13px}
+.download-empty p{color:var(--muted);font-size:12px;line-height:1.7}
+.download-empty.no-results{border-color:#ffb86b70;background:#ffb86b08}
+.download-empty.no-results .empty-icon{color:#ffd18a}
+@media(max-width:760px){.panel{padding:23px}.download-heading{flex-wrap:wrap}.download-tools{flex-direction:column}.download-filter{height:42px}.identity:after{position:static;margin-left:auto;align-self:flex-start}.download-empty{align-items:flex-start;padding:18px}.avatar{flex-basis:64px;width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){.avatar:after{animation:none}.panel,.action,.avatar{transition:none}}
 </style>
 </head>
 <body>
@@ -61,10 +108,23 @@ h1{font-size:clamp(34px,6vw,52px);margin:12px 0 10px}
 <button class="action danger" id="signOut">Abmelden</button>
 <p class="notice" id="profileNotice"></p>
 </section>
-<section class="panel">
-<h3>Meine Downloads</h3>
-<p class="muted">Hier werden später deine freigeschalteten NEXORA-Produkte und Downloads angezeigt.</p>
-<div class="download-empty">Noch keine Downloads vorhanden.<br>Deine verfügbaren Produkte erscheinen hier, sobald sie deinem Konto zugewiesen wurden.</div>
+<section class="panel downloads-panel">
+<div class="download-heading">
+  <div><h3>Meine Downloads</h3><p class="muted">Alle deine freigeschalteten NEXORA-Produkte an einem Ort.</p></div>
+  <span class="download-count" id="downloadCount">0 PRODUKTE</span>
+</div>
+<div class="download-tools">
+  <label class="download-search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.65 13.39l4.23 4.23 1.42-1.42-4.23-4.23A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+    <input id="downloadSearch" type="search" placeholder="Downloads durchsuchen …" autocomplete="off" aria-label="Downloads durchsuchen">
+  </label>
+  <button class="download-filter" type="button" id="downloadFilter" aria-label="Downloadstatus">Alle Produkte</button>
+</div>
+<div class="download-empty" id="downloadEmpty">
+  <div class="empty-icon" aria-hidden="true">⇩</div>
+  <div><strong>Noch keine Downloads vorhanden</strong><p>Deine freigeschalteten Produkte und Download-Links erscheinen hier automatisch, sobald sie deinem Konto zugewiesen wurden.</p></div>
+</div>
+<p class="notice" id="downloadNotice" aria-live="polite"></p>
 </section>
 </div>
 </div>
@@ -119,6 +179,26 @@ document.getElementById("signOut").addEventListener("click",async()=>{
  await supabase.auth.signOut();location.href=SITE_URL;
 });
 await loadProfile();
+
+const downloadSearch=document.getElementById("downloadSearch");
+const downloadEmpty=document.getElementById("downloadEmpty");
+const downloadNotice=document.getElementById("downloadNotice");
+const updateDownloadSearch=()=>{
+ const query=downloadSearch.value.trim();
+ const empty=downloadEmpty;
+ empty.classList.toggle("no-results",query.length>0);
+ empty.querySelector("strong").textContent=query?"Keine passenden Downloads gefunden":"Noch keine Downloads vorhanden";
+ empty.querySelector("p").textContent=query
+  ?"Es gibt aktuell keine freigeschalteten Downloads, die zu „"+query+"“ passen."
+  :"Deine freigeschalteten Produkte und Download-Links erscheinen hier automatisch, sobald sie deinem Konto zugewiesen wurden.";
+ downloadNotice.textContent=query?"Suche in deinen verfügbaren Downloads.":"";
+};
+downloadSearch.addEventListener("input",updateDownloadSearch);
+document.getElementById("downloadFilter").addEventListener("click",()=>{
+ downloadSearch.value="";
+ updateDownloadSearch();
+ downloadSearch.focus();
+});
 </script>
 </body>
 </html>
