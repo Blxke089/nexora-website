@@ -28,8 +28,15 @@ style.textContent = `
 .nx-auth-field{display:block;margin:13px 0;color:#c5d0e7;font-size:12px;font-weight:700}
 .nx-auth-field input{display:block;width:100%;margin-top:7px;padding:13px 14px;border:1px solid #ffffff22;border-radius:10px;background:#080e1d;color:white;outline:none}
 .nx-auth-field input:focus{border-color:#579bff;box-shadow:0 0 0 3px #579bff20}
-.nx-auth-submit,.nx-auth-discord{width:100%;border:0;border-radius:10px;padding:14px;margin-top:12px;color:#fff;font-weight:800;cursor:pointer;background:linear-gradient(110deg,#388cff,#824aff);box-shadow:0 0 22px #477dff35}
-.nx-auth-discord{background:#5865f2}
+.nx-auth-submit,.nx-auth-discord{display:grid;place-items:center;width:54px;height:54px;margin:12px auto 0;padding:0;border:1px solid #8795ff55;border-radius:18px;color:#fff;cursor:pointer;background:linear-gradient(145deg,#6875f5,#4654d9);box-shadow:0 8px 24px #5865f244,inset 0 1px #ffffff35;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.nx-auth-discord svg{width:29px;height:29px;fill:currentColor}
+.nx-auth-discord:hover{transform:translateY(-3px) scale(1.05);filter:brightness(1.12);box-shadow:0 13px 30px #5865f266,0 0 24px #7785ff55}
+.nx-auth-discord:active{transform:scale(.97)}
+.nx-auth-discord:focus-visible{outline:2px solid #aeb8ff;outline-offset:4px}
+.nx-auth-social-label{display:flex;align-items:center;gap:12px;margin:19px 0 3px;color:#8998b8;font-size:11px;font-weight:700;letter-spacing:.5px}
+.nx-auth-social-label:before,.nx-auth-social-label:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ffffff26)}
+.nx-auth-social-label:after{background:linear-gradient(90deg,#ffffff26,transparent)}
+.nx-auth-social{display:flex;flex-direction:column;align-items:center;gap:2px}
 .nx-auth-forgot{display:block;width:max-content;margin:5px 0 12px auto;padding:5px 0;color:#9ec5ff;font:600 12px Inter,Arial,sans-serif;cursor:pointer;background:none;border:0;transition:color .2s ease,text-shadow .2s ease}
 .nx-auth-forgot:hover{color:#d5c5ff;text-shadow:0 0 14px #9b75ff99}
 .nx-auth-forgot:focus-visible{outline:2px solid #9ec5ff;outline-offset:4px;border-radius:4px}
@@ -59,8 +66,12 @@ overlay.innerHTML = `
       <button id="nxForgot" class="nx-auth-forgot" type="button">Passwort vergessen?</button>
       <button class="nx-auth-submit" id="nxAuthSubmit" type="submit">Anmelden</button>
     </form>
-    <div class="nx-auth-divider">ODER</div>
-    <button class="nx-auth-discord" id="nxDiscordLogin" type="button">Mit Discord fortfahren</button>
+    <div class="nx-auth-social">
+      <div class="nx-auth-social-label">Anmelden mit:</div>
+      <button class="nx-auth-discord" id="nxDiscordLogin" type="button" aria-label="Mit Discord anmelden" title="Mit Discord anmelden">
+        <svg viewBox="0 0 127.14 96.36" role="img" aria-hidden="true"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.84 97.68 97.68 0 0 0-29.1 0A72.37 72.37 0 0 0 45.65 0a105.89 105.89 0 0 0-26.25 8.09C2.78 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.2 16.15 77.7 77.7 0 0 0 6.9-11.18 68.42 68.42 0 0 1-10.87-5.18c.91-.66 1.8-1.34 2.66-2.04 20.96 9.82 43.7 9.82 64.41 0 .87.7 1.76 1.38 2.67 2.04a68.68 68.68 0 0 1-10.89 5.19 77 77 0 0 0 6.9 11.17 105.1 105.1 0 0 0 32.21-16.15c2.64-27.38-4.52-51.1-19.03-72.14ZM42.45 65.65c-6.27 0-11.43-5.75-11.43-12.8s5.05-12.8 11.43-12.8 11.54 5.8 11.43 12.8c0 7.05-5.05 12.8-11.43 12.8Zm42.24 0c-6.27 0-11.43-5.75-11.43-12.8s5.05-12.8 11.43-12.8 11.54 5.8 11.43 12.8c0 7.05-5.05 12.8-11.43 12.8Z"/></svg>
+      </button>
+    </div>
     <p class="nx-auth-message" id="nxAuthMessage" role="status"></p>
     <p class="nx-auth-legal">Mit der Registrierung stimmst du der Nutzung deines Kontos für NEXORA zu.</p>
   </div>`;
