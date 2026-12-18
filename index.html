@@ -966,6 +966,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 ::selection{background:rgba(105,145,255,.35);color:#fff}
 @media(hover:none){a:hover,button:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* NEXORA VISUAL POLISH */
+:root{color-scheme:dark}
+html{scroll-padding-top:90px}
+body{ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+nav{transition:background .25s ease,border-color .25s ease}
+.nav-links a{position:relative;padding:7px 0}
+.nav-links a:not(.discord-btn):after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;border-radius:4px;background:linear-gradient(90deg,#65d8ff,#a36aff);transition:right .25s ease}
+.nav-links a:not(.discord-btn):hover:after{right:0}
+.primary,.discord-btn{position:relative;isolation:isolate;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.primary:after,.discord-btn:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 25%,#ffffff24 48%,transparent 70%);transform:translateX(-130%);transition:transform .65s ease}
+.primary:hover:after,.discord-btn:hover:after{transform:translateX(130%)}
+.feature,.project,.dashboard-window,.about-stat{will-change:transform;backface-visibility:hidden}
+.feature,.project{box-shadow:0 12px 35px #0002,inset 0 1px #ffffff08}
+.feature:hover,.project:hover{box-shadow:0 18px 48px #477dff30,inset 0 1px #ffffff15}
+.hero-image{transform:scale(1.015);will-change:transform}
+::selection{background:#806bff66;color:white}
+@media(max-width:700px){.hero-image{transform:none}.feature,.project{will-change:auto}}
 </style>
 </head>
 
