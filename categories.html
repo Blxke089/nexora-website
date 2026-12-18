@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA | Kategorien</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080a13;color:#f7f8ff;font-family:'DM Sans',sans-serif;min-height:100vh}
+a{text-decoration:none;color:inherit}
+.container{width:min(1100px,calc(100% - 36px));margin:auto}
+
+header{
+ height:76px;border-bottom:1px solid #ffffff18;
+ background:#0b0e1bee;position:sticky;top:0;z-index:5;
+ backdrop-filter:blur(15px)
+}
+nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font:900 24px Outfit;letter-spacing:2px}
+.logo span{color:#5797ff}
+.links{display:flex;gap:25px;font-size:13px;color:#b8bfd1}
+.links a:hover{color:white}
+.discord{background:#5865f2;padding:11px 17px;border-radius:10px;font-weight:800;font-size:12px;transition:.2s}
+.discord:hover{background:#7482ff;transform:translateY(-3px);box-shadow:0 0 22px #5865f266}
+
+main{padding:75px 0 100px}
+.label{font-size:11px;letter-spacing:3px;color:#85aaff;font-weight:900}
+h1{font:800 clamp(38px,6vw,58px) Outfit;margin:15px 0}
+.gradient{background:linear-gradient(90deg,#fff,#78aaff,#a58aff);background-clip:text;color:transparent}
+.intro{color:#a8afc5;line-height:1.8;max-width:600px;font-size:14px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:45px}
+.card{
+ min-height:235px;padding:26px;
+ background:linear-gradient(145deg,#151d32,#101321);
+ border:1px solid #34446377;border-radius:15px;
+ transition:.25s;position:relative;overflow:hidden
+}
+.card:hover{transform:translateY(-8px);border-color:#5797ff;box-shadow:0 15px 40px #2764c533}
+.icon{
+ width:52px;height:52px;display:grid;place-items:center;
+ border-radius:12px;background:#3985ff20;font-size:25px;margin-bottom:23px
+}
+.card h2{font:700 21px Outfit;margin-bottom:9px}
+.card p{color:#a8afc5;font-size:12px;line-height:1.8}
+.arrow{position:absolute;right:25px;top:25px;color:#83b5ff;font-size:22px}
+.back{
+ display:inline-block;margin-top:35px;padding:12px 17px;
+ border:1px solid #ffffff22;border-radius:9px;font-size:12px;transition:.2s
+}
+.back:hover{border-color:#5797ff;transform:translateY(-3px)}
+
+footer{border-top:1px solid #ffffff15;padding:25px;color:#8f97ac;font-size:11px}
+
+@media(max-width:700px){
+ .grid{grid-template-columns:1fr}
+ .links{gap:12px;font-size:11px}
+ .discord{padding:9px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <nav class="container">
+  <a href="index.html" class="logo">NEX<span>ORA</span></a>
+  <div class="links">
+   <a href="index.html">Home</a>
+   <a href="categories.html">Kategorien</a>
+   <a href="index.html#developer">Meet the Dev</a>
+  </div>
+  <a class="discord" href="https://discord.gg/DEIN-LINK" target="_blank" rel="noopener noreferrer">Discord</a>
+ </nav>
+</header>
+
+<main class="container">
+ <div class="label">EXPLORE NEXORA</div>
+ <h1>Entdecke unsere <span class="gradient">Kategorien.</span></h1>
+ <p class="intro">
+  Willkommen im NEXORA-Kategorienbereich.
+  Hier findest du unsere verschiedenen Themenbereiche
+  und digitalen Ressourcen. Weitere Kategorien werden
+  mit der Zeit ergänzt.
+ </p>
+
+ <div class="grid">
+  <a class="card" href="#">
+   <span class="arrow">↗</span>
+   <div class="icon">🚘</div>
+   <h2>FiveM</h2>
+   <p>Scripts, Fahrzeuge, Maps, MLOs, EUP und weitere FiveM-Ressourcen.</p>
+  </a>
+
+  <a class="card" href="#">
+   <span class="arrow">↗</span>
+   <div class="icon">🧊</div>
+   <h2>Roblox</h2>
+   <p>Roblox Scripts, Models, Maps, UI und kreative digitale Assets.</p>
+  </a>
+
+  <a class="card" href="#">
+   <span class="arrow">↗</span>
+   <div class="icon">✦</div>
+   <h2>Weitere Kategorien</h2>
+   <p>Neue Bereiche und individuelle Kategorien für zukünftige Projekte.</p>
+  </a>
+ </div>
+
+ <a href="index.html" class="back">← Zurück zur Startseite</a>
+</main>
+
+<footer>
+ <div class="container">© 2026 NEXORA. All rights reserved.</div>
+</footer>
+</body>
+</html>
