@@ -148,17 +148,19 @@ document.getElementById("nxDiscordLogin").addEventListener("click", async () => 
 
 const nav = document.querySelector("nav .nav-links") || document.querySelector("nav");
 if (nav) {
-  const accountButton = document.createElement("a");
+  const accountButton = nav.querySelector(".nx-account-btn") || document.createElement("a");
   accountButton.href = "profile.html";
   accountButton.className = "nx-account-btn";
-  accountButton.innerHTML = '<span class="nx-account-fallback" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.2-7.5 5v2h15v-2c0-2.8-3.3-5-7.5-5Z"/></svg></span>';
+  if (!accountButton.querySelector("img")) {
+    accountButton.innerHTML = '<span class="nx-account-fallback" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.2-7.5 5v2h15v-2c0-2.8-3.3-5-7.5-5Z"/></svg></span>';
+  }
   accountButton.setAttribute("aria-label", "Anmelden");
   accountButton.title = "Anmelden";
   accountButton.addEventListener("click", async e => {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) { e.preventDefault(); openModal(); }
   });
-  nav.appendChild(accountButton);
+  if (!accountButton.isConnected) nav.appendChild(accountButton);
   const updateAccountButton = session => {
     if (!session) {
       accountButton.href = "#";
