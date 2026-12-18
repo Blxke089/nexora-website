@@ -86,6 +86,64 @@ main:before{content:"";position:absolute;z-index:-1;top:80px;left:-180px;width:4
 .download-empty.no-results .empty-icon{color:#ffd18a}
 @media(max-width:760px){.panel{padding:23px}.download-heading{flex-wrap:wrap}.download-tools{flex-direction:column}.download-filter{height:42px}.identity:after{position:static;margin-left:auto;align-self:flex-start}.download-empty{align-items:flex-start;padding:18px}.avatar{flex-basis:64px;width:64px;height:64px}}
 @media(prefers-reduced-motion:reduce){.avatar:after{animation:none}.panel,.action,.avatar{transition:none}}
+
+/* NEXORA // ACCOUNT CONTROL CENTER */
+:root{--glass:rgba(15,23,45,.76);--line:rgba(142,169,255,.18);--cyan:#68ddff;--mint:#68efc0}
+body{background:radial-gradient(ellipse at 12% 8%,#244b9a35,transparent 36%),radial-gradient(ellipse at 88% 28%,#7137a52b,transparent 34%),#070a16}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(150,180,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(150,180,255,.06) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+nav{padding:17px max(5%,calc((100% - 1180px)/2));background:rgba(5,8,19,.78);border-bottom:1px solid var(--line)}
+.nav-back{padding:10px 15px;border:1px solid var(--line);border-radius:12px;background:#111a30a8;transition:.25s}
+.nav-back:hover{color:white;border-color:#78a8ff;transform:translateX(3px);box-shadow:0 0 24px #579bff20}
+main{width:min(100% - 40px,1180px);margin:56px auto 100px}
+main:before{top:80px;left:-200px;width:500px;height:500px;background:#477dff20}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #a68aff45;border-radius:30px;background:#a36aff12;color:#c7aaff;font-size:10px;letter-spacing:2px}
+.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:#a98aff;box-shadow:0 0 12px #a98aff}
+h1{font-size:clamp(38px,6vw,58px);letter-spacing:-2.2px;margin:15px 0 8px;background:linear-gradient(100deg,#fff 15%,#b8d7ff 55%,#c7a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{font-size:14px;max-width:680px;margin-bottom:30px}
+.profile-grid{grid-template-columns:minmax(320px,.9fr) minmax(0,1.25fr);gap:22px}
+.panel{padding:30px;border:1px solid var(--line);border-radius:25px;background:linear-gradient(145deg,rgba(19,29,55,.91),rgba(8,13,28,.94));box-shadow:0 24px 80px #0006,inset 0 1px #ffffff0b;backdrop-filter:blur(20px)}
+.panel:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,#ffffff08,transparent 32%,transparent 72%,#8c69ff08)}
+.panel:hover{transform:translateY(-6px);border-color:#85aaff65;box-shadow:0 30px 90px #0008,0 0 38px #477dff17,inset 0 1px #ffffff15}
+.identity{padding:2px 0 24px;margin-bottom:23px}
+.avatar{flex-basis:82px;width:82px;height:82px;font-size:28px;box-shadow:0 0 0 7px #579bff0d,0 0 36px #579bff55}
+.avatar:after{inset:-9px;border:1px dashed #91aaff6b;animation:avatarOrbit 12s linear infinite}
+.identity h2{font-size:23px}
+.identity p{font-size:13px}
+.identity:after{content:"ACCOUNT AKTIV";padding:7px 10px;border:1px solid #35d9a14a;background:#20c88c14;color:#70e8bb}
+.account-kicker{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:#90a4ca;font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.account-kicker span:last-child{color:#7186ad;font-weight:600;letter-spacing:.5px}
+.data-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0}
+.data-row small{font-size:9px;letter-spacing:1.2px}
+.data-row strong{text-align:right;font-size:13px}
+.discord-status{display:inline-flex;align-items:center;gap:8px;color:#70efbd}
+.discord-status .check{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#24ce8c20;border:1px solid #54e6ad65;color:#78f3c4;font-size:13px}
+.discord-status .discord-name{color:#dce7ff}
+#connectDiscord{margin-top:18px}
+.action{min-height:49px;border-radius:14px}
+.action.secondary{background:linear-gradient(135deg,#192642,#11182b)}
+.action.danger{margin-top:10px;background:linear-gradient(110deg,#301a30,#201525);border-color:#b45d8255}
+.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.account-actions .action{margin:0}
+.account-footnote{display:flex;align-items:center;gap:9px;margin-top:20px;padding:13px 14px;border:1px solid #6c91df20;border-radius:13px;background:#0b1429a8;color:#899bbd;font-size:10px;line-height:1.6}
+.account-footnote span{font-size:16px;color:#86c9ff}
+.downloads-panel{min-height:100%;padding:30px}
+.download-heading{align-items:center;margin-bottom:22px}
+.download-heading h3{font-size:21px;margin-bottom:7px}
+.download-count{padding:8px 11px;border-radius:11px;color:#c5d8ff;background:#477dff18;border-color:#7ca7ff3a;letter-spacing:.5px}
+.download-tools{margin:22px 0 20px}
+.download-search input{height:50px;border-radius:14px;background:#080f20c9}
+.download-filter{border-radius:13px;padding:0 16px;cursor:pointer;transition:.2s}
+.download-filter:hover{border-color:#81a7ff;color:white;background:#1a2949}
+.download-empty{min-height:145px;padding:24px;border:1px dashed #789bff45;border-radius:18px;background:radial-gradient(circle at 0 0,#579bff12,transparent 60%),#0c1428a8}
+.empty-icon{flex-basis:58px;width:58px;height:58px;border-radius:18px;font-size:28px;box-shadow:inset 0 1px #ffffff18,0 8px 25px #0003}
+.download-empty strong{font-size:14px}
+.download-empty p{font-size:12px}
+.download-hint{display:flex;align-items:center;gap:12px;margin-top:20px;padding:15px;border-radius:15px;background:#101a31a6;border:1px solid #789bff20;color:#91a4c6;font-size:11px;line-height:1.6}
+.download-hint b{color:#c9d8f6}
+.download-hint-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:11px;background:#579bff18;color:#91c8ff;font-size:17px}
+@media(max-width:850px){.profile-grid{grid-template-columns:1fr}.downloads-panel{min-height:0}}
+@media(max-width:560px){main{width:min(100% - 26px,1180px);margin:35px auto 65px}h1{letter-spacing:-1.5px}.intro{font-size:13px;margin-bottom:23px}.panel,.downloads-panel{padding:22px;border-radius:20px}.identity{gap:14px}.identity:after{position:absolute;right:0;top:0;font-size:8px}.avatar{flex-basis:66px;width:66px;height:66px}.identity h2{font-size:19px}.account-actions{grid-template-columns:1fr}.data-row{align-items:flex-start}.data-row strong{max-width:58%}.download-heading{align-items:flex-start}.download-tools{gap:9px}.download-empty{padding:17px;gap:12px}.empty-icon{flex-basis:46px;width:46px;height:46px}.nav-back{font-size:11px;padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -99,13 +157,16 @@ main:before{content:"";position:absolute;z-index:-1;top:80px;left:-180px;width:4
 <div class="profile-grid">
 <section class="panel">
 <div class="identity"><div class="avatar" id="avatar">N</div><div><h2 id="displayName">NEXORA Member</h2><p id="emailAddress"></p></div></div>
-<h3>Kontoinformationen</h3>
+<div class="account-kicker"><span>Account overview</span><span>SECURE PROFILE</span></div><h3>Kontoinformationen</h3>
 <div class="data-row"><small>Benutzername</small><strong id="username">–</strong></div>
 <div class="data-row"><small>Registriert seit</small><strong id="createdAt">–</strong></div>
 <div class="data-row"><small>Discord-Status</small><strong id="discordStatus">Nicht verbunden</strong></div>
-<button class="action" id="connectDiscord">Discord verbinden</button>
-<button class="action secondary" id="editUsername">Benutzernamen festlegen</button>
-<button class="action danger" id="signOut">Abmelden</button>
+<button class="action" id="connectDiscord">Discord verbinden ↗</button>
+<div class="account-actions">
+<button class="action secondary" id="editUsername">✎ Benutzername</button>
+<button class="action danger" id="signOut">↗ Abmelden</button>
+</div>
+<div class="account-footnote"><span>✦</span><div><b>NEXORA Account Protection</b><br>Deine Kontodaten werden sicher über Supabase verwaltet.</div></div>
 <p class="notice" id="profileNotice"></p>
 </section>
 <section class="panel downloads-panel">
@@ -125,6 +186,7 @@ main:before{content:"";position:absolute;z-index:-1;top:80px;left:-180px;width:4
   <div><strong>Noch keine Downloads vorhanden</strong><p>Deine freigeschalteten Produkte und Download-Links erscheinen hier automatisch, sobald sie deinem Konto zugewiesen wurden.</p></div>
 </div>
 <p class="notice" id="downloadNotice" aria-live="polite"></p>
+<div class="download-hint"><div class="download-hint-icon">✧</div><div><b>Deine nächste Erweiterung wartet.</b><br>Sobald du ein Produkt freigeschaltet hast, findest du hier Updates und Downloads.</div></div>
 </section>
 </div>
 </div>
@@ -154,8 +216,16 @@ async function loadProfile(){
  document.getElementById("emailAddress").textContent=user.email||"Mit Discord angemeldet";
  document.getElementById("username").textContent=username;
  document.getElementById("createdAt").textContent=new Date(user.created_at).toLocaleDateString("de-DE");
- document.getElementById("discordStatus").textContent=discordIdentity?("Verbunden"+(discordName?" · "+discordName:"")):"Nicht verbunden";
- document.getElementById("connectDiscord").textContent=discordIdentity?"Discord ist verbunden":"Discord verbinden";
+ const discordStatus=document.getElementById("discordStatus");
+ const connectDiscordButton=document.getElementById("connectDiscord");
+ if(discordIdentity){
+   discordStatus.innerHTML='<span class="discord-status"><span class="check" aria-hidden="true">✓</span><span>Verbunden'+(discordName?' · <span class="discord-name">'+discordName.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))+'</span>':'')+'</span></span>';
+   connectDiscordButton.hidden=true;
+ }else{
+   discordStatus.textContent="Nicht verbunden";
+   connectDiscordButton.hidden=false;
+   connectDiscordButton.textContent="Discord verbinden ↗";
+ }
  if(avatarUrl) document.getElementById("avatar").innerHTML='<img src="'+avatarUrl.replace(/"/g,"&quot;")+'" alt="Profilbild">';
  else document.getElementById("avatar").textContent=(username[0]||"N").toUpperCase();
  loading.hidden=true;content.hidden=false;
