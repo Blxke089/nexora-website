@@ -18,7 +18,8 @@ style.textContent = `
 .nx-auth-overlay.open{display:flex}
 .nx-auth-box{width:min(100%,440px);position:relative;padding:32px;border:1px solid #719bff55;border-radius:22px;background:linear-gradient(145deg,#141e38,#090e1e);box-shadow:0 25px 90px #000b,0 0 45px #477dff25;color:#f5f7ff;font-family:Inter,Arial,sans-serif}
 .nx-auth-close{position:absolute;top:14px;right:17px;border:0;background:transparent;color:#aab6d1;font-size:26px;cursor:pointer}
-.nx-auth-brand{text-align:center;font-size:25px;font-weight:900;letter-spacing:1px;background:linear-gradient(100deg,#70c4ff,#b47aff,#65e2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx-auth-brand{text-align:center;font-size:25px;font-weight:900;letter-spacing:1px;background:linear-gradient(100deg,#70c4ff,#b47aff,#65e2ff,#70c4ff);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:logoGradient 4s linear infinite;filter:drop-shadow(0 0 7px #579bff45)}
+@keyframes logoGradient{to{background-position:250% center}}
 .nx-auth-box h2{text-align:center;margin:10px 0 7px;font-size:24px}
 .nx-auth-sub{text-align:center;color:#aab6d1;font-size:13px;margin-bottom:23px}
 .nx-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
