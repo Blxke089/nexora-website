@@ -149,7 +149,7 @@ nav {
     height: 100%;
     min-width: 100%;
     min-height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center center;
     opacity: 1;
     visibility: visible;
@@ -978,7 +978,7 @@ footer strong {
 <!-- HERO MIT VIDEO -->
 <header class="hero" id="home">
 
-    <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture aria-hidden="true">
+    <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true">
         <source src="./1000010451_stumm.mp4" type="video/mp4">
     </video>
 
@@ -1019,25 +1019,49 @@ footer strong {
     };
 
     let fallbackUsed = false;
+    let playbackWatchdog;
 
+    const confirmPlayback = () => {
+        if (!video.paused && video.readyState >= 2) {
+            clearTimeout(playbackWatchdog);
+        }
+    };
+
+    video.addEventListener("playing", confirmPlayback);
     video.addEventListener("canplay", startVideo);
     video.addEventListener("loadeddata", startVideo);
+
+    // Desktop browsers can occasionally stall on the larger MP4 without
+    // firing an error. Switch to the smaller encoded clip if playback never starts.
+    const useFallback = () => {
+        if (fallbackUsed) return;
+        fallbackUsed = true;
+        clearTimeout(playbackWatchdog);
+        video.pause();
+        video.removeAttribute("src");
+        video.querySelectorAll("source").forEach(source => source.remove());
+        video.src = "./1000010455_stumm.mp4";
+        video.load();
+        startVideo();
+    };
 
     video.addEventListener("error", () => {
         console.error("NEXORA homepage video failed:", video.currentSrc);
 
         // The smaller product-page clip is a fallback for browsers
         // that cannot decode or load the original homepage MP4.
-        if (!fallbackUsed) {
-            fallbackUsed = true;
-            video.pause();
-            video.removeAttribute("src");
-            video.querySelectorAll("source").forEach(source => source.remove());
-            video.src = "./1000010455_stumm.mp4";
-            video.load();
-            video.play().catch(() => {});
-        }
+        useFallback();
     });
+
+    video.addEventListener("stalled", () => {
+        playbackWatchdog = setTimeout(() => {
+            if (video.paused || video.readyState < 2) useFallback();
+        }, 5000);
+    });
+
+    playbackWatchdog = setTimeout(() => {
+        if (video.paused || video.readyState < 2) useFallback();
+    }, 9000);
 
     if (video.readyState >= 2) startVideo();
     else video.load();
