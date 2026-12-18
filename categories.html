@@ -92,6 +92,45 @@ a {
     color: white;
 }
 
+/* Profile button is styled in this page too, so it remains visible
+   even before the auth module finishes loading. */
+.navbar .nav-links > .nx-account-btn {
+    display: inline-flex;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    padding: 0;
+    margin-left: 2px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    color: #fff;
+    background: linear-gradient(135deg,#263d70,#49316f);
+    border: 1px solid rgba(138,155,197,.45);
+    box-shadow: 0 0 10px rgba(71,125,255,.2);
+}
+.navbar .nx-account-btn .nx-account-fallback {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+}
+.navbar .nx-account-btn svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+    fill: currentColor;
+}
+.navbar .nx-account-btn img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
 
 /* HERO VIDEO */
 
@@ -663,6 +702,11 @@ footer {
         overflow: hidden;
         align-items: center;
         justify-content: center;
+    }
+
+    .navbar .nav-links > .nx-account-btn svg {
+        width: 18px;
+        height: 18px;
     }
 
     .navbar .nav-links > .nx-account-btn img,
