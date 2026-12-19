@@ -327,8 +327,24 @@ async function loadProfile(){
    connectDiscordButton.hidden=false;
    connectDiscordButton.textContent="Discord verbinden ↗";
  }
- if(avatarUrl) document.getElementById("avatar").innerHTML='<img src="'+avatarUrl.replace(/"/g,"&quot;")+'" alt="Profilbild">';
- else document.getElementById("avatar").textContent=(username[0]||"N").toUpperCase();
+ const avatar=document.getElementById("avatar");
+ avatar.replaceChildren();
+ let safeAvatarUrl=null;
+ if(typeof avatarUrl==="string"){
+   try{
+     const parsedAvatarUrl=new URL(avatarUrl);
+     if(parsedAvatarUrl.protocol==="https:" && (parsedAvatarUrl.hostname==="cdn.discordapp.com" || parsedAvatarUrl.hostname==="media.discordapp.net" || parsedAvatarUrl.hostname==="images-ext-1.discordapp.net" || parsedAvatarUrl.hostname==="images-ext-2.discordapp.net")) safeAvatarUrl=parsedAvatarUrl.href;
+   }catch(_){}
+ }
+ if(safeAvatarUrl){
+   const image=document.createElement("img");
+   image.src=safeAvatarUrl;
+   image.alt="Profilbild";
+   image.referrerPolicy="no-referrer";
+   avatar.appendChild(image);
+ }else{
+   avatar.textContent=(username[0]||"N").toUpperCase();
+ }
  loading.hidden=true;content.hidden=false;
 }
 document.getElementById("connectDiscord").addEventListener("click",async()=>{
