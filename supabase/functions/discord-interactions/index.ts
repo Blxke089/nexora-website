@@ -4,14 +4,8 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
 function hexToBytes(hex: string, expectedLength: number) {
-  if (hex.length !== expectedLength * 2 || !new RegExp(`^[0-9a-f]{${expectedLength * 2}}import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
-
-, "i").test(hex)) {
-    throw new Error("Invalid hexadecimal value");
-  }
+  const pattern = new RegExp("^[0-9a-f]{" + (expectedLength * 2) + "}$", "i");
+  if (!pattern.test(hex)) throw new Error("Invalid hexadecimal value");
   return new Uint8Array(hex.match(/.{2}/g)!.map((byte) => parseInt(byte, 16)));
 }
 
