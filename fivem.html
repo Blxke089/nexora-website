@@ -544,7 +544,7 @@ function renderProducts() {
     card.className="product-card reveal visible";
     card.id="product-"+p.id;
     card.dataset.productId=p.id;
-    card.innerHTML='<div class="product-inner"><div class="product-image"><div class="image-glow"></div><img src="'+escapeHtml(p.image_url)+'" alt="'+escapeHtml(p.name)+'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span class="product-badge">'+escapeHtml(p.category)+'</span><span class="product-status">VERFÜGBAR</span></div><div class="product-content"><span class="product-category">'+escapeHtml(p.category)+'</span><h3>'+escapeHtml(p.name)+'</h3><p>'+escapeHtml(p.description)+'</p><div class="product-divider"></div><div class="product-bottom"><strong class="product-info">'+euro(p.price)+'</strong><span class="product-button">NEXORA SHOP</span></div></div></div>';
+    card.innerHTML='<div class="product-inner"><div class="product-image"><div class="image-glow"></div><img src="'+escapeHtml(p.image_url)+'" alt="'+escapeHtml(p.name)+'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span class="product-badge">'+escapeHtml(p.category)+'</span><span class="product-status">VERFÜGBAR</span></div><div class="product-content"><span class="product-category">'+escapeHtml(p.category)+'</span><h3>'+escapeHtml(p.name)+'</h3><p>'+escapeHtml(p.description)+'</p><div class="product-divider"></div><div class="product-bottom"><strong class="product-info">'+(Number(p.price)===0?'FREE':euro(p.price))+'</strong><button type="button" class="product-button" data-open-product="'+escapeHtml(p.id)+'">DETAILS ANSEHEN →</button></div></div></div>';
     productGrid.appendChild(card);
   });
   resultCount.innerHTML="<strong>"+visible.length+"</strong> von "+products.length+" Produkten gefunden";
@@ -585,6 +585,37 @@ fetch(PRODUCTS_API,{headers:{"Accept":"application/json"}})
    renderProducts();
  })
  .catch(()=>{emptyState.classList.add("show");emptyState.querySelector("h3").textContent="Shop gerade nicht erreichbar";emptyState.querySelector("p").textContent="Bitte versuche es später erneut.";resultCount.innerHTML="<strong>–</strong> Produkte";});
+
+const productModalStyle=document.createElement("style");
+productModalStyle.textContent=`
+.nx-product-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:22px;background:#030511d9;backdrop-filter:blur(14px)}
+.nx-product-modal.open{display:flex}.nx-product-dialog{width:min(980px,100%);max-height:90vh;overflow:auto;border:1px solid #8e78ff55;border-radius:22px;background:linear-gradient(145deg,#151b32,#090d1c);box-shadow:0 25px 100px #000b;padding:clamp(18px,3vw,32px);position:relative}
+.nx-product-close{position:sticky;float:right;top:0;border:1px solid #ffffff24;background:#ffffff12;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}
+.nx-product-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;clear:both}.nx-product-hero{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:15px;background:#0b1021}
+.nx-product-thumbs{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.nx-product-thumbs img{width:76px;height:58px;object-fit:cover;border-radius:9px;border:1px solid #ffffff24;cursor:pointer}
+.nx-product-dialog h2{font-size:clamp(25px,4vw,36px);margin:12px 0}.nx-product-muted{color:#aab5d0;line-height:1.7}.nx-product-price{font-size:27px;font-weight:900;color:#b9a2ff;margin:18px 0}
+.nx-product-panel{border:1px solid #ffffff18;background:#ffffff08;border-radius:15px;padding:17px;margin-top:16px}.nx-product-panel h3{margin-bottom:10px}.nx-product-panel li{color:#c6cce0;margin:7px 0 7px 18px}.nx-product-action{display:inline-flex;margin-top:16px;padding:13px 20px;border-radius:11px;background:linear-gradient(110deg,#5d9dff,#9d5bff);font-weight:800;color:#fff;text-decoration:none}
+@media(max-width:700px){.nx-product-layout{grid-template-columns:1fr}.nx-product-modal{padding:10px}.nx-product-dialog{max-height:94vh}}
+`;
+document.head.appendChild(productModalStyle);
+const productModal=document.createElement("div");
+productModal.className="nx-product-modal";
+productModal.innerHTML='<div class="nx-product-dialog" role="dialog" aria-modal="true" aria-label="Produktdetails"><button class="nx-product-close" type="button">Schließen ✕</button><div id="nxProductDetail"></div></div>';
+document.body.appendChild(productModal);
+const detailRoot=productModal.querySelector("#nxProductDetail");
+function openProductDetails(id){
+ const p=products.find(item=>item.id===id); if(!p)return;
+ const gallery=[p.image_url,...(Array.isArray(p.gallery)?p.gallery:[])].filter(Boolean);
+ const features=Array.isArray(p.features)?p.features:[];
+ const requirements=Array.isArray(p.requirements)?p.requirements:[];
+ const action=Number(p.price)===0&&p.download_url?'<a class="nx-product-action" href="'+escapeHtml(p.download_url)+'" target="_blank" rel="noopener">KOSTENLOS HERUNTERLADEN →</a>':Number(p.price)>0&&p.payment_url?'<a class="nx-product-action" href="'+escapeHtml(p.payment_url)+'" target="_blank" rel="noopener">JETZT KAUFEN →</a>':'<span class="nx-product-muted">Download bzw. Kauf wird in Kürze verfügbar sein.</span>';
+ detailRoot.innerHTML='<div class="nx-product-layout"><div><img class="nx-product-hero" id="nxProductHero" src="'+escapeHtml(gallery[0]||'')+'" alt="'+escapeHtml(p.name)+'"><div class="nx-product-thumbs">'+gallery.map(url=>'<img src="'+escapeHtml(url)+'" alt="Produktbild" data-gallery-image="'+escapeHtml(url)+'">').join('')+'</div></div><div><span class="product-category">'+escapeHtml(p.category)+'</span><h2>'+escapeHtml(p.name)+'</h2><p class="nx-product-muted">'+escapeHtml(p.description||'')+'</p><div class="nx-product-price">'+(Number(p.price)===0?'FREE':euro(p.price))+'</div>'+action+(p.version?'<p class="nx-product-muted">Version: '+escapeHtml(p.version)+'</p>':'')+'<section class="nx-product-panel"><h3>Beschreibung</h3><p class="nx-product-muted">'+escapeHtml(p.long_description||p.description||'Weitere Informationen folgen.')+'</p></section>'+(features.length?'<section class="nx-product-panel"><h3>Features</h3><ul>'+features.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul></section>':'')+(requirements.length?'<section class="nx-product-panel"><h3>Voraussetzungen</h3><ul>'+requirements.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul></section>':'')+'</div></div>';
+ productModal.classList.add("open");document.body.style.overflow="hidden";
+}
+productGrid.addEventListener("click",event=>{const button=event.target.closest("[data-open-product]");if(button)openProductDetails(button.dataset.openProduct);});
+productModal.addEventListener("click",event=>{if(event.target===productModal||event.target.closest(".nx-product-close")){productModal.classList.remove("open");document.body.style.overflow="";}const thumb=event.target.closest("[data-gallery-image]");if(thumb){const hero=document.getElementById("nxProductHero");if(hero)hero.src=thumb.dataset.galleryImage;}});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&productModal.classList.contains("open")){productModal.classList.remove("open");document.body.style.overflow="";}});
+
 /* Scroll reveal for the page sections */
 const observer = new IntersectionObserver(entries => entries.forEach(entry => {if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(element=>observer.observe(element));</script>
