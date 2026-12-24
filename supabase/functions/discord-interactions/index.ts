@@ -43,12 +43,12 @@ async function syncPublishedCatalog(db: any) {
 
   const lines = (products || []).map((p: any, index: number) => {
     const url = `https://blxke089.github.io/nexora-website/fivem.html?product=${encodeURIComponent(p.id)}`;
-    return `**${index + 1}. ${p.name}**\\nKategorie: ${p.category} · Preis: ${euro(Number(p.price))}\\nID: \`${p.id}\`\\n[Produkt öffnen](${url})`;
+    return `**${index + 1}. ${p.name}**\nKategorie: ${p.category} · Preis: ${euro(Number(p.price))}\nID: \`${p.id}\`\n[Produkt öffnen](${url})`;
   });
-  let description = lines.join("\\n\\n");
+  let description = lines.join("\n\n");
   if (!description) description = "Aktuell sind keine veröffentlichten Produkte vorhanden.";
   if (description.length > 3900) {
-    description = description.slice(0, 3850) + "\\n\\n… Die Liste ist zu lang für eine einzelne Discord-Nachricht. Bitte verwende den Website-Shop für alle Produkte.";
+    description = description.slice(0, 3850) + "\n\n… Die Liste ist zu lang für eine einzelne Discord-Nachricht. Bitte verwende den Website-Shop für alle Produkte.";
   }
 
   const payload = {
