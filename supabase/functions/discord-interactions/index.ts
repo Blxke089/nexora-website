@@ -42,7 +42,7 @@ async function syncPublishedCatalog(db: any) {
   if (error) throw error;
 
   const lines = (products || []).map((p: any, index: number) => {
-    const url = `https://blxke089.github.io/nexora-website/fivem.html?product=${encodeURIComponent(p.id)}`;
+    const url = `https://blxke089.github.io/nexora-website/product.html?id=${encodeURIComponent(p.id)}`;
     return `**${index + 1}. ${p.name}**\nKategorie: ${p.category} · Preis: ${euro(Number(p.price))}\nID: \`${p.id}\`\n[Produkt öffnen](${url})`;
   });
   let description = lines.join("\n\n");
