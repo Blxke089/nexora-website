@@ -14,6 +14,21 @@ const product = {
       { type: 3, name: "description", description: "Produktbeschreibung", required: true, max_length: 900 },
       { type: 11, name: "image", description: "Produktbild (PNG, JPG oder WEBP)", required: true }
     ]},
+    { type: 1, name: "edit", description: "Produktdetails bearbeiten", options: [
+      { type: 3, name: "id", description: "Produkt auswählen", required: true, autocomplete: true },
+      { type: 3, name: "name", description: "Neuer Produktname", required: false, max_length: 90 },
+      { type: 3, name: "category", description: "Neue Kategorie", required: false, max_length: 50, autocomplete: true },
+      { type: 10, name: "price", description: "Preis in EUR", required: false, min_value: 0, max_value: 100000 },
+      { type: 3, name: "description", description: "Kurzbeschreibung", required: false, max_length: 900 },
+      { type: 3, name: "long_description", description: "Ausführliche Beschreibung", required: false, max_length: 1000 },
+      { type: 3, name: "image_url", description: "Hauptbild-URL (HTTPS)", required: false, max_length: 500 },
+      { type: 3, name: "gallery_urls", description: "Weitere Bild-URLs, eine pro Zeile", required: false, max_length: 1000 },
+      { type: 3, name: "features", description: "Features, durch Kommas getrennt", required: false, max_length: 1000 },
+      { type: 3, name: "requirements", description: "Voraussetzungen, durch Kommas getrennt", required: false, max_length: 1000 },
+      { type: 3, name: "version", description: "Produktversion", required: false, max_length: 30 },
+      { type: 3, name: "download_url", description: "Download-URL (HTTPS)", required: false, max_length: 500 },
+      { type: 3, name: "payment_url", description: "Kauf-URL (HTTPS)", required: false, max_length: 500 }
+    ]},
     { type: 1, name: "list", description: "Produkte und Status anzeigen" },
     ...["publish", "unpublish"].map((name) => ({ type: 1, name, description: name === "publish" ? "Produkt veröffentlichen" : "Produkt aus dem Shop nehmen", options: [{ type: 3, name: "id", description: "Produkt auswählen", required: true, autocomplete: true }] })),
     { type: 1, name: "delete", description: "Produkt anhand von Name, ID oder Kategorie löschen", options: [
