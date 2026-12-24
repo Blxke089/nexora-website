@@ -28,6 +28,69 @@ const response = (data: unknown) => json(data);
 const ephemeral = 64;
 const option = (options: any[] = [], name: string): any => options.find((item) => item.name === name);
 const euro = (value: number) => value.toFixed(2).replace(".", ",") + " €";
+const CATALOG_CHANNEL_ID = "1585604419590815848";
+
+async function syncPublishedCatalog(db: any) {
+  const botToken = Deno.env.get("DISCORD_BOT_TOKEN") || "";
+  if (!botToken) throw new Error("DISCORD_BOT_TOKEN fehlt als Supabase Secret.");
+
+  const { data: products, error } = await db.from("products")
+    .select("id,name,category,price")
+    .eq("status", "published")
+    .order("created_at", { ascending: false })
+    .limit(500);
+  if (error) throw error;
+
+  const lines = (products || []).map((p: any, index: number) => {
+    const url = `https://blxke089.github.io/nexora-website/fivem.html?product=${encodeURIComponent(p.id)}`;
+    return `**${index + 1}. ${p.name}**\\nKategorie: ${p.category} · Preis: ${euro(Number(p.price))}\\nID: \`${p.id}\`\\n[Produkt öffnen](${url})`;
+  });
+  let description = lines.join("\\n\\n");
+  if (!description) description = "Aktuell sind keine veröffentlichten Produkte vorhanden.";
+  if (description.length > 3900) {
+    description = description.slice(0, 3850) + "\\n\\n… Die Liste ist zu lang für eine einzelne Discord-Nachricht. Bitte verwende den Website-Shop für alle Produkte.";
+  }
+
+  const payload = {
+    embeds: [{
+      color: 0x916bff,
+      title: "📦 NEXORA – VERÖFFENTLICHTE PRODUKTE",
+      description,
+      footer: { text: `${products?.length || 0} veröffentlichte Produkte · Automatisch synchronisiert` },
+      timestamp: new Date().toISOString()
+    }]
+  };
+
+  const { data: state, error: stateError } = await db.from("shop_catalog_state")
+    .select("discord_message_id").eq("id", "main").maybeSingle();
+  if (stateError) throw stateError;
+
+  if (state?.discord_message_id) {
+    const edit = await fetch(`https://discord.com/api/v10/channels/${CATALOG_CHANNEL_ID}/messages/${state.discord_message_id}`, {
+      method: "PATCH",
+      headers: { Authorization: `Bot ${botToken}`, "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (edit.ok) {
+      await db.from("shop_catalog_state").upsert({ id: "main", discord_message_id: state.discord_message_id, updated_at: new Date().toISOString() });
+      return;
+    }
+    if (edit.status !== 404) throw new Error(`Katalog konnte nicht aktualisiert werden: Discord HTTP ${edit.status} ${(await edit.text()).slice(0, 300)}`);
+  }
+
+  const created = await fetch(`https://discord.com/api/v10/channels/${CATALOG_CHANNEL_ID}/messages`, {
+    method: "POST",
+    headers: { Authorization: `Bot ${botToken}`, "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  if (!created.ok) throw new Error(`Katalog konnte nicht erstellt werden: Discord HTTP ${created.status} ${(await created.text()).slice(0, 300)}`);
+  const message = await created.json();
+  const { error: saveError } = await db.from("shop_catalog_state").upsert({
+    id: "main", discord_message_id: message.id, updated_at: new Date().toISOString()
+  });
+  if (saveError) throw saveError;
+}
+
 
 Deno.serve(async (request) => {
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -205,6 +268,7 @@ Deno.serve(async (request) => {
           const match = matches[0];
           const { error } = await db.from("products").delete().eq("id", match.id);
           if (error) throw error;
+          await syncPublishedCatalog(db);
           return response({ type: 4, data: { content: `🗑️ **${match.name}** aus **${match.category}** wurde gelöscht.\\nProduct ID: ${match.id}`, flags: ephemeral } });
         }
         const id = String(option(sub.options || [], "id")?.value || "");
@@ -213,6 +277,7 @@ Deno.serve(async (request) => {
         const patch = { status, updated_at: new Date().toISOString(), ...(status === "published" ? { published_at: new Date().toISOString() } : {}) };
         const { data, error } = await db.from("products").update(patch).eq("id", id).select("name").single();
         if (error) throw error;
+        await syncPublishedCatalog(db);
         return response({ type: 4, data: { content: status === "published" ? `✅ **${data.name}** veröffentlicht.` : `⏸️ **${data.name}** aus dem Shop genommen.`, flags: ephemeral } });
       }
     }
@@ -236,6 +301,7 @@ Deno.serve(async (request) => {
       if (action === "confirm" && /^[0-9a-f-]{36}$/i.test(id)) {
         const { data, error } = await db.from("products").update({ status: "published", published_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", id).eq("status", "draft").select("id,name,category,price,image_url,created_by_discord_id").single();
         if (error) throw error;
+        await syncPublishedCatalog(db);
         const productUrl = `https://blxke089.github.io/nexora-website/fivem.html?product=${encodeURIComponent(data.id)}`;
         const botToken = Deno.env.get("DISCORD_BOT_TOKEN") || "";
         const logChannelId = "1420442216135921785";
