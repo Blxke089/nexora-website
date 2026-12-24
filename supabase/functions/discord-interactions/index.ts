@@ -130,6 +130,20 @@ Deno.serve(async (request) => {
     if (interaction.type === 4 && interaction.data?.name === "product") {
       const subcommand = (interaction.data.options || []).find((item: any) => item.type === 1);
       const focused = (subcommand?.options || []).find((item: any) => item.focused === true);
+      if (subcommand?.name === "edit" && focused?.name === "id") {
+        const query = String(focused.value || "").trim().toLowerCase();
+        const { data, error } = await db.from("products").select("id,name,category").order("created_at", { ascending: false }).limit(500);
+        if (error) return response({ type: 8, data: { choices: [] } });
+        const matches = (data || []).filter((p: any) => !query || String(p.name).toLowerCase().includes(query) || String(p.id).toLowerCase().includes(query)).slice(0, 25);
+        return response({ type: 8, data: { choices: matches.map((p: any) => ({ name: `${String(p.name).slice(0, 70)} · ${String(p.id).slice(0, 8)}`, value: p.id })) } });
+      }
+      if (subcommand?.name === "edit" && focused?.name === "category") {
+        const query = String(focused.value || "").trim().toLowerCase();
+        const { data, error } = await db.from("shop_categories").select("name").order("name", { ascending: true }).limit(500);
+        if (error) return response({ type: 8, data: { choices: [] } });
+        const matches = (data || []).map((item: any) => String(item.name)).filter((name: string) => !query || name.toLowerCase().includes(query)).slice(0, 25);
+        return response({ type: 8, data: { choices: matches.map((name: string) => ({ name: name.slice(0, 100), value: name })) } });
+      }
       if (subcommand?.name === "delete" && focused && ["name", "id", "category"].includes(focused.name)) {
         const query = String(focused.value || "").trim().toLowerCase();
         const { data, error } = await db.from("products")
@@ -253,6 +267,59 @@ Deno.serve(async (request) => {
 
     if (interaction.type === 2 && interaction.data?.name === "product") {
       const sub = interaction.data.options?.[0];
+      if (sub?.name === "edit") {
+        const opts = sub.options || [];
+        const id = String(option(opts, "id")?.value || "");
+        if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) throw new Error("Ungültige Produkt-ID.");
+        const patch: Record<string, unknown> = { updated_at: new Date().toISOString() };
+        const textFields = ["name", "description", "long_description", "version", "download_url", "payment_url", "image_url", "gallery_urls", "features", "requirements", "category"];
+        for (const field of textFields) {
+          const value = option(opts, field)?.value;
+          if (value === undefined) continue;
+          const text = String(value).trim();
+          if (field === "name" && (text.length < 2 || text.length > 90)) throw new Error("Der Produktname muss 2 bis 90 Zeichen lang sein.");
+          if (field === "category") {
+            const { data: cat, error } = await db.from("shop_categories").select("name").eq("name", text).maybeSingle();
+            if (error) throw error;
+            if (!cat) throw new Error("Die ausgewählte Kategorie existiert nicht.");
+            patch.category = text;
+          } else if (field === "image_url" || field === "download_url" || field === "payment_url") {
+            if (text) {
+              let parsed: URL;
+              try { parsed = new URL(text); } catch { throw new Error(`Ungültige URL bei ${field}.`); }
+              if (parsed.protocol !== "https:") throw new Error("Alle Links müssen HTTPS verwenden.");
+            }
+            if (field === "image_url") patch.image_url = text || null;
+            else patch[field] = text || null;
+          } else if (field === "gallery_urls") {
+            const urls = text.split(/\n|,/).map((v: string) => v.trim()).filter(Boolean);
+            if (urls.length > 12) throw new Error("Maximal 12 Galerie-Bilder möglich.");
+            for (const value of urls) {
+              let parsed: URL;
+              try { parsed = new URL(value); } catch { throw new Error("Eine Galerie-Bild-URL ist ungültig."); }
+              if (parsed.protocol !== "https:") throw new Error("Galerie-Bilder müssen HTTPS verwenden.");
+            }
+            patch.gallery = urls;
+          } else if (field === "features" || field === "requirements") {
+            patch[field] = text ? text.split(",").map((v: string) => v.trim()).filter(Boolean).slice(0, 20) : [];
+          } else {
+            patch[field] = text;
+          }
+        }
+        const price = option(opts, "price")?.value;
+        if (price !== undefined) {
+          const value = Number(price);
+          if (!Number.isFinite(value) || value < 0 || value > 100000) throw new Error("Ungültiger Preis.");
+          patch.price = value;
+        }
+        delete patch.gallery_urls;
+        if (Object.keys(patch).length === 1) throw new Error("Bitte gib mindestens ein Feld zum Ändern an.");
+        const { data, error } = await db.from("products").update(patch).eq("id", id).select("id,name,category,status").single();
+        if (error) throw error;
+        if (!data) throw new Error("Produkt nicht gefunden.");
+        if (data.status === "published") await syncPublishedCatalog(db);
+        return response({ type: 4, data: { content: `✅ Produkt **${data.name}** wurde aktualisiert. Kategorie: **${data.category}**. Änderungen sind im Shop sichtbar, sobald die Seite neu geladen wird.`, flags: ephemeral } });
+      }
       if (sub?.name === "add") {
         const opts = sub.options || [];
         const name = String(option(opts, "name")?.value || "").trim();
