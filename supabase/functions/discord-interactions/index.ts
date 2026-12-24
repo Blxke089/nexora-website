@@ -76,10 +76,9 @@ Deno.serve(async (request) => {
         }
         const field = focused.name;
         const matches = (data || []).filter((p: any) => {
-          if (!query) return true;
-          if (field === "id") return String(p.id).toLowerCase().includes(query) || String(p.name).toLowerCase().includes(query);
-          if (field === "category") return String(p.category).toLowerCase().includes(query);
-          return String(p.name).toLowerCase().includes(query);
+          if (field === "id") return !query || String(p.id).toLowerCase().includes(query);
+          if (field === "category") return !query || String(p.category).toLowerCase().includes(query);
+          return !query || String(p.name).toLowerCase().includes(query);
         }).slice(0, 25);
         return response({ type: 8, data: { choices: matches.map((p: any) => ({
           name: field === "id"
