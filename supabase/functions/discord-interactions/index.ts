@@ -147,20 +147,23 @@ Deno.serve(async (request) => {
         const botToken = Deno.env.get("DISCORD_BOT_TOKEN") || "";
         const logChannelId = "1420442216135921785";
         let logPosted = false;
-        if (botToken) {
+        let logProblem = "";
+        if (!botToken) {
+          logProblem = "DISCORD_BOT_TOKEN fehlt als Supabase Secret.";
+        } else {
           const logResponse = await fetch(`https://discord.com/api/v10/channels/${logChannelId}/messages`, {
             method: "POST",
             headers: { "Authorization": `Bot ${botToken}`, "Content-Type": "application/json" },
             body: JSON.stringify({
               allowed_mentions: { parse: [], users: [data.created_by_discord_id] },
+              content: `🛍️ **Neues Produkt veröffentlicht**\n**${data.name}** — ${data.category} — ${euro(Number(data.price))}\nEingestellt von: <@${data.created_by_discord_id}>\nProduktseite: ${productUrl}\nProduktbild: ${data.image_url}`,
               embeds: [{
                 color: 0x35d9a1,
-                title: "🛍️ Neues Produkt veröffentlicht",
-                description: `**${data.name}**\n${data.category} • ${euro(Number(data.price))}`,
+                title: data.name,
+                description: `**Kategorie:** ${data.category}\n**Preis:** ${euro(Number(data.price))}`,
                 image: { url: data.image_url },
                 fields: [
                   { name: "Produkt-ID", value: data.id },
-                  { name: "Eingestellt von", value: `<@${data.created_by_discord_id}>` },
                   { name: "Produktseite", value: `[Jetzt ansehen](${productUrl})` }
                 ],
                 footer: { text: "NEXORA Shop • Veröffentlichung" },
@@ -169,10 +172,14 @@ Deno.serve(async (request) => {
             })
           });
           logPosted = logResponse.ok;
-          if (!logResponse.ok) console.error("Shop log failed:", logResponse.status, await logResponse.text());
+          if (!logResponse.ok) {
+            const errorText = (await logResponse.text()).slice(0, 700);
+            logProblem = `Discord API HTTP ${logResponse.status}: ${errorText}`;
+            console.error("Shop log failed:", logProblem);
+          }
         }
         return response({ type: 7, data: {
-          content: `✅ **${data.name}** wurde veröffentlicht.\n**Eingestellt von:** <@${data.created_by_discord_id}>\n**Produkt-ID:** \`${data.id}\`\n**Direkt zum Produkt:** ${productUrl}${logPosted ? "\\n📣 Im Shop-Log gepostet." : "\\n⚠️ Shop-Log konnte nicht gepostet werden. Prüfe DISCORD_BOT_TOKEN und Channel-Rechte."}`,
+          content: `✅ **${data.name}** wurde veröffentlicht.\n**Eingestellt von:** <@${data.created_by_discord_id}>\n**Produkt-ID:** \`${data.id}\`\n**Direkt zum Produkt:** ${productUrl}${logPosted ? "\n📣 Im Shop-Log gepostet." : `\n⚠️ Shop-Log fehlgeschlagen: ${logProblem}` }`,
           embeds: [{ color: 0x35d9a1, title: data.name, description: `Produktlinie: **${data.category}**`, fields: [{ name: "Produkt-ID", value: data.id }, { name: "Eingestellt von", value: `<@${data.created_by_discord_id}>` }, { name: "Produktseite", value: `[Jetzt ansehen](${productUrl})` }], footer: { text: "NEXORA Shop • Erfolgreich veröffentlicht" } }],
           components: []
         } });
