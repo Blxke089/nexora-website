@@ -26,7 +26,26 @@ Deno.serve(async (request) => {
       .limit(100);
 
     if (error) throw error;
-    return new Response(JSON.stringify({ products: data || [] }), {
+
+    const { data: categoryRows, error: categoryError } = await db
+      .from("shop_categories")
+      .select("id,name,created_at")
+      .order("name", { ascending: true });
+    if (categoryError) throw categoryError;
+
+    const products = data || [];
+    const categories = (categoryRows || []).map((category: any) => {
+      const items = products.filter((product: any) => product.category === category.name);
+      return {
+        id: category.id,
+        name: category.name,
+        product_count: items.length,
+        preview_image: items[0]?.image_url || null,
+        preview_name: items[0]?.name || null
+      };
+    });
+
+    return new Response(JSON.stringify({ products, categories }), {
       status: 200,
       headers: { ...cors, "content-type": "application/json", "cache-control": "public, max-age=30" }
     });
