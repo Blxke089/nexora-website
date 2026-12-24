@@ -1154,6 +1154,63 @@ nav{transition:background .25s ease,border-color .25s ease}
  .hero-image,.hero-orbit,.hero-core,.hero-spark,.hero-eyebrow span,.scroll-mouse i{animation:none}
 }
 
+
+/* LANDING PAGE CLEANUP + EXTRA ATMOSPHERE */
+.hero::before{
+    background:
+        linear-gradient(180deg,#05081755 0%,#05081716 42%,#080a17 100%),
+        linear-gradient(90deg,#06091470,transparent 50%,#06091470),
+        radial-gradient(ellipse at 50% 45%,#1b4b8c30,transparent 52%),
+        radial-gradient(ellipse at center,transparent 8%,#05081790 100%);
+}
+.hero::after{
+    height:230px;
+    background:linear-gradient(transparent 0%,#080a17d9 70%,var(--bg) 100%);
+}
+.hero-image{
+    filter:saturate(.95) brightness(.66) contrast(1.08);
+}
+.hero-content{max-width:980px}
+.hero-tagline{
+    font-size:clamp(23px,3.7vw,38px);
+    font-weight:800;
+    letter-spacing:-1.3px;
+}
+.hero-caption{
+    max-width:540px;
+    margin:18px auto 0;
+    font-size:12px;
+    letter-spacing:1.2px;
+    text-transform:none;
+    color:#d0d9eb;
+}
+.hero-atmosphere{width:min(82vw,900px);opacity:.88}
+.hero-orbit-one{inset:8%;border-color:#86bfff30}
+.hero-orbit-two{inset:23%;border-color:#b78aff30}
+.hero-core{
+    width:55%;
+    background:radial-gradient(circle,#4e8dff30 0%,#9d5bff14 38%,transparent 72%);
+    filter:blur(20px);
+}
+.hero-eyebrow{
+    background:rgba(8,15,32,.72);
+    border-color:#8bbdff55;
+    box-shadow:0 0 45px #579bff25,inset 0 1px #ffffff18;
+}
+.about-text p{max-width:570px}
+.about-list{gap:12px}
+.about-list li{font-size:14px}
+.community{
+    background:
+      radial-gradient(ellipse at 50% 0%,#3679df30,transparent 55%),
+      linear-gradient(120deg,#0b1429,#17102a 60%,#0b1429);
+}
+@media(max-width:700px){
+ .hero-tagline{font-size:clamp(22px,6vw,30px)}
+ .hero-caption{font-size:11px;line-height:1.7}
+ .hero-atmosphere{width:125vw}
+}
+
 </style>
 <style>.legal-footer-links{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;width:100%;margin-top:16px;padding-top:16px;border-top:1px solid #ffffff14}.legal-footer-links a{color:#8e9db9;font-size:11px;text-decoration:none;transition:color .2s ease}.legal-footer-links a:hover{color:#c6d9ff}@media(max-width:600px){.legal-footer-links{gap:10px 14px}}</style>
 <style>
@@ -1264,45 +1321,16 @@ nav{transition:background .25s ease,border-color .25s ease}
     </div>
 
     <div class="hero-content">
-        <div class="hero-eyebrow"><span></span> DIGITAL MARKETPLACE · NEXT GENERATION</div>
+        <div class="hero-eyebrow"><span></span> SCRIPTS · TOOLS · DIGITALE PRODUKTE</div>
         <h1><span class="gradient">NEXORA</span></h1>
         <div class="hero-line"></div>
-        <p class="hero-tagline">Digitale Möglichkeiten. <span class="gradient">Neu gedacht.</span></p>
-        <div class="hero-caption">ENTDECKE. ERLEBE. ERWEITERE DEINE WELT.</div>
-        <a href="#about" class="hero-scroll-link"><span class="scroll-mouse"><i></i></span> SCROLL TO EXPLORE</a>
+        <p class="hero-tagline">Alles für dein nächstes <span class="gradient">Projekt.</span></p>
+        <div class="hero-caption">Scripts, Tools und mehr – an einem Ort.</div>
+        <a href="#about" class="hero-scroll-link"><span class="scroll-mouse"><i></i></span> MEHR ENTDECKEN</a>
     </div>
 </header>
 
 
-
-<!-- FEATURES -->
-<div class="features">
-
-    <div class="feature reveal">
-        <div class="feature-icon">♕</div>
-        <h3>Hochwertige Inhalte</h3>
-        <p>Geprüfte, moderne und zuverlässige digitale Ressourcen.</p>
-    </div>
-
-    <div class="feature reveal">
-        <div class="feature-icon">♧</div>
-        <h3>Starke Community</h3>
-        <p>Austausch, Support und gemeinsame Entwicklung neuer Ideen.</p>
-    </div>
-
-    <div class="feature reveal">
-        <div class="feature-icon">◈</div>
-        <h3>Vielfältige Kategorien</h3>
-        <p>Verschiedene digitale Bereiche gebündelt an einem Ort.</p>
-    </div>
-
-    <div class="feature reveal">
-        <div class="feature-icon">🚀</div>
-        <h3>Stetige Weiterentwicklung</h3>
-        <p>Regelmäßige Updates, neue Funktionen und langfristige Verbesserungen.</p>
-    </div>
-
-</div>
 
 <!-- ABOUT NEXORA -->
 <section id="about">
@@ -1313,37 +1341,25 @@ nav{transition:background .25s ease,border-color .25s ease}
             <span class="eyebrow">ÜBER NEXORA</span>
 
             <h2>
-                Mehr als nur ein
-                <span class="gradient">Marketplace.</span>
+                Willkommen bei
+                <span class="gradient">NEXORA.</span>
             </h2>
 
             <p>
-                NEXORA ist eine moderne Plattform, die digitale Projekte,
-                Ressourcen und kreative Lösungen an einem zentralen Ort vereint.
-                Unser Ziel ist es, eine zuverlässige, übersichtliche und
-                innovative Umgebung zu schaffen.
+                Hier findest du digitale Produkte für deine Projekte – von FiveM-Scripts
+                bis zu weiteren Tools und Erweiterungen. Wir bauen den Shop laufend aus
+                und ergänzen nach und nach neue Inhalte.
             </p>
 
             <p>
-                Dabei legen wir besonderen Wert auf ein hochwertiges Design,
-                eine intuitive Bedienung und eine klare Struktur. Besucher
-                sollen schnell finden, wonach sie suchen, und neue digitale
-                Möglichkeiten entdecken können.
-            </p>
-
-            <p>
-                NEXORA entwickelt sich kontinuierlich weiter. Neue Kategorien,
-                Verbesserungen und zusätzliche Funktionen sollen die Plattform
-                Schritt für Schritt erweitern. Dabei steht ein angenehmes
-                Nutzererlebnis immer im Mittelpunkt.
+                Uns ist wichtig, dass du dich schnell zurechtfindest, direkt siehst,
+                was ein Produkt kann, und alle wichtigen Infos auf einen Blick hast.
             </p>
 
             <ul class="about-list">
-                <li><span class="check">✓</span> Zentrale Anlaufstelle für digitale Produkte</li>
-                <li><span class="check">✓</span> Modernes, intuitives und responsives Design</li>
-                <li><span class="check">✓</span> Übersichtliche Präsentation digitaler Inhalte</li>
-                <li><span class="check">✓</span> Regelmäßige Updates und neue Features</li>
-                <li><span class="check">✓</span> Eine aktive und wachsende Community</li>
+                <li><span class="check">✓</span> Produkte übersichtlich an einem Ort</li>
+                <li><span class="check">✓</span> Klare Infos zu jedem Produkt</li>
+                <li><span class="check">✓</span> Neue Inhalte kommen nach und nach dazu</li>
             </ul>
 
         </div>
@@ -1456,16 +1472,15 @@ nav{transition:background .25s ease,border-color .25s ease}
 <section class="roadmap-section" id="roadmap">
 
     <div class="heading reveal">
-        <span>OUR ROADMAP</span>
+        <span class="eyebrow">WAS ALS NÄCHSTES KOMMT</span>
 
         <h2>
-            Die Zukunft von
+            Wir arbeiten an
             <span class="gradient">NEXORA.</span>
         </h2>
 
         <p>
-            Ein Überblick über aktuelle Entwicklungen,
-            laufende Updates und geplante Projekte.
+            Das ist geplant und daran arbeiten wir gerade.
         </p>
     </div>
 
@@ -1507,21 +1522,20 @@ nav{transition:background .25s ease,border-color .25s ease}
 
     <div class="community-content">
 
-        <span class="eyebrow">JOIN THE COMMUNITY</span>
+        <span class="eyebrow">DISCORD</span>
 
         <h2>
-            Become Part of
-            <span class="gradient">NEXORA.</span>
+            Fragen oder
+            <span class="gradient">Feedback?</span>
         </h2>
 
         <p>
-            Bleib auf dem Laufenden, entdecke neue Entwicklungen und werde Teil
-            einer Community, die digitale Ideen und Projekte verbindet.
-            Wir freuen uns darauf, dich bei NEXORA begrüßen zu dürfen.
+            Schau auf unserem Discord vorbei. Dort findest du Updates und kannst
+            dich melden, wenn du Hilfe brauchst oder eine Frage hast.
         </p>
 
         <a href="https://discord.gg/UwwzZckFVT" class="primary">
-            Unserem Discord beitreten →
+            Zum Discord →
         </a>
 
     </div>
