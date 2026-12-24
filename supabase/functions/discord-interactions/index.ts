@@ -100,7 +100,7 @@ Deno.serve(async (request) => {
       if (ownerId !== actor) return response({ type: 4, data: { content: "Diese Vorschau gehört einem anderen Admin.", flags: ephemeral } });
       if (action === "cancel") return response({ type: 7, data: { content: "Vorschau geschlossen. Der Entwurf bleibt gespeichert.", embeds: [], components: [] } });
       if (action === "confirm" && /^[0-9a-f-]{36}$/i.test(id)) {
-        const { data, error } = await db.from("products").update({ status: "published", published_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", id).eq("status", "draft").select("id,name,category,created_by_discord_id").single();
+        const { data, error } = await db.from("products").update({ status: "published", published_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", id).eq("status", "draft").select("id,name,category,price,image_url,created_by_discord_id").single();
         if (error) throw error;
         const productUrl = `https://blxke089.github.io/nexora-website/fivem.html?product=${encodeURIComponent(data.id)}`;
         const botToken = Deno.env.get("DISCORD_BOT_TOKEN") || "";
@@ -115,8 +115,8 @@ Deno.serve(async (request) => {
               embeds: [{
                 color: 0x35d9a1,
                 title: "🛍️ Neues Produkt veröffentlicht",
-                description: `**${data.name}**\n${data.category} • ${euro(Number((await db.from("products").select("price").eq("id", data.id).single()).data?.price || 0)}`,
-                thumbnail: { url: (await db.from("products").select("image_url").eq("id", data.id).single()).data?.image_url },
+                description: `**${data.name}**\n${data.category} • ${euro(Number(data.price))}`,
+                image: { url: data.image_url },
                 fields: [
                   { name: "Produkt-ID", value: data.id },
                   { name: "Eingestellt von", value: `<@${data.created_by_discord_id}>` },
