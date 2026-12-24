@@ -103,8 +103,35 @@ Deno.serve(async (request) => {
         const { data, error } = await db.from("products").update({ status: "published", published_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", id).eq("status", "draft").select("id,name,category,created_by_discord_id").single();
         if (error) throw error;
         const productUrl = `https://blxke089.github.io/nexora-website/fivem.html?product=${encodeURIComponent(data.id)}`;
+        const botToken = Deno.env.get("DISCORD_BOT_TOKEN") || "";
+        const logChannelId = "1420442216135921785";
+        let logPosted = false;
+        if (botToken) {
+          const logResponse = await fetch(`https://discord.com/api/v10/channels/${logChannelId}/messages`, {
+            method: "POST",
+            headers: { "Authorization": `Bot ${botToken}`, "Content-Type": "application/json" },
+            body: JSON.stringify({
+              allowed_mentions: { parse: [], users: [data.created_by_discord_id] },
+              embeds: [{
+                color: 0x35d9a1,
+                title: "🛍️ Neues Produkt veröffentlicht",
+                description: `**${data.name}**\n${data.category} • ${euro(Number((await db.from("products").select("price").eq("id", data.id).single()).data?.price || 0)}`,
+                thumbnail: { url: (await db.from("products").select("image_url").eq("id", data.id).single()).data?.image_url },
+                fields: [
+                  { name: "Produkt-ID", value: data.id },
+                  { name: "Eingestellt von", value: `<@${data.created_by_discord_id}>` },
+                  { name: "Produktseite", value: `[Jetzt ansehen](${productUrl})` }
+                ],
+                footer: { text: "NEXORA Shop • Veröffentlichung" },
+                timestamp: new Date().toISOString()
+              }]
+            })
+          });
+          logPosted = logResponse.ok;
+          if (!logResponse.ok) console.error("Shop log failed:", logResponse.status, await logResponse.text());
+        }
         return response({ type: 7, data: {
-          content: `✅ **${data.name}** wurde veröffentlicht.\n**Eingestellt von:** <@${data.created_by_discord_id}>\n**Produkt-ID:** \`${data.id}\`\n**Direkt zum Produkt:** ${productUrl}`,
+          content: `✅ **${data.name}** wurde veröffentlicht.\n**Eingestellt von:** <@${data.created_by_discord_id}>\n**Produkt-ID:** \`${data.id}\`\n**Direkt zum Produkt:** ${productUrl}${logPosted ? "\\n📣 Im Shop-Log gepostet." : "\\n⚠️ Shop-Log konnte nicht gepostet werden. Prüfe DISCORD_BOT_TOKEN und Channel-Rechte."}`,
           embeds: [{ color: 0x35d9a1, title: data.name, description: `Produktlinie: **${data.category}**`, fields: [{ name: "Produkt-ID", value: data.id }, { name: "Eingestellt von", value: `<@${data.created_by_discord_id}>` }, { name: "Produktseite", value: `[Jetzt ansehen](${productUrl})` }], footer: { text: "NEXORA Shop • Erfolgreich veröffentlicht" } }],
           components: []
         } });
