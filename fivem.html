@@ -310,6 +310,42 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .filter-select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #8fc5ff;outline-offset:3px}
 @media(max-width:700px){.product-card:hover{transform:none}}
 .product-direct-highlight{outline:2px solid #8fc5ff;outline-offset:6px;box-shadow:0 0 35px #579bff65,0 0 65px #a36aff35!important;animation:directProductPulse 1.8s ease-in-out 2}@keyframes directProductPulse{50%{transform:translateY(-4px);filter:brightness(1.18)}}
+
+/* COMPACT PRODUCT FILTER – streamlined marketplace toolbar */
+main#products{padding-top:28px}
+.compact-heading{margin-bottom:20px}
+.compact-heading h2{font-size:clamp(23px,3vw,30px);margin-top:7px}
+.compact-heading .label{font-size:9px;letter-spacing:2px}
+.filter-panel{padding:16px 18px;margin-bottom:25px;border-radius:15px}
+.filter-panel::before{left:15%;width:70%}
+.filter-heading{margin-bottom:11px}
+.filter-heading h3{font-size:14px}
+.filter-heading span{font-size:8px;letter-spacing:1px}
+.search-wrap{margin-bottom:12px}
+.search-input{padding:11px 14px 11px 40px;border-radius:9px;font-size:12px}
+.search-icon{left:14px;font-size:15px}
+.filter-label{margin-bottom:7px;font-size:9px}
+.quick-filters{gap:7px;margin-top:7px}
+.quick-filter{padding:7px 10px;font-size:9px;border-radius:7px}
+.filter-grid{grid-template-columns:repeat(2,minmax(0,240px));gap:10px;margin-top:12px}
+.filter-group label{margin-bottom:6px;font-size:9px}
+.filter-select{padding:10px 11px;font-size:11px;border-radius:8px}
+.filter-actions{margin-top:13px;gap:10px}
+.result-count{font-size:11px}
+.reset-button{padding:8px 11px;font-size:9px;border-radius:8px}
+.active-filters{margin-top:9px;gap:6px}
+.filter-tag{padding:5px 8px;font-size:9px}
+@media(max-width:600px){
+ main#products{padding-top:22px}
+ .filter-panel{padding:13px;margin-bottom:19px}
+ .filter-heading{align-items:center;flex-direction:row}
+ .filter-heading span{display:none}
+ .filter-grid{grid-template-columns:1fr 1fr;gap:8px}
+ .filter-select{padding:10px 7px;font-size:10px}
+ .filter-actions{align-items:flex-start}
+ .reset-button{white-space:nowrap}
+}
+
 </style>
 <style>.legal-footer-links{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;width:100%;margin-top:16px;padding-top:16px;border-top:1px solid #ffffff14}.legal-footer-links a{color:#8e9db9;font-size:11px;text-decoration:none;transition:color .2s ease}.legal-footer-links a:hover{color:#c6d9ff}@media(max-width:600px){.legal-footer-links{gap:10px 14px}}</style>
 <style>
@@ -428,28 +464,13 @@ body{padding-top:74px}
   </div>
 </nav>
 
-<header class="hero">
-    <div class="hero-content">
-        <span class="label">NEXORA FIVE M COLLECTION</span>
-        <h1>Custom <span class="gradient">FiveM Scripts.</span></h1>
-        <div class="hero-line"></div>
-        <p class="intro">
-            Entdecke unsere FiveM-Ressourcen. Filtere nach Framework,
-            Kategorie oder suche gezielt nach deinem nächsten Script.
-        </p>
-        <a href="#products" class="hero-button">Scripts entdecken ↓</a>
-    </div>
-</header>
-
 <main id="products">
 
-    <div class="section-heading reveal">
-        <span class="label">FIND YOUR NEXT RESOURCE</span>
-        <h2>FiveM <span class="gradient">Marketplace.</span></h2>
-        <p>Finde genau die Ressourcen, die zu deinem Server passen.</p>
+    <div class="section-heading reveal compact-heading">
+        <span class="label">NEXORA MARKETPLACE</span>
+        <h2>Produkte <span class="gradient">entdecken.</span></h2>
     </div>
-
-    <!-- FILTER SYSTEM -->
+<!-- FILTER SYSTEM -->
 
     <section class="filter-panel reveal">
 
