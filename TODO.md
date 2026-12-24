@@ -67,3 +67,18 @@
   - Pro Eintrag Datum, Versionsnummer, Titel und verständliche Beschreibung der Änderungen.
   - Größere Updates optisch hervorheben; kleinere Änderungen optional gruppieren.
   - Später möglichst einfach pflegbar, ohne jedes Mal das komplette Frontend ändern zu müssen.
+
+
+## Download-Pakete und schnellerer Support
+
+- [ ] **README in jedem Produkt-Download**
+  - Jedem herunterladbaren Produktpaket automatisch eine gut sichtbare `README.txt` oder `README.md` beilegen.
+  - Produktname und eindeutige NEXORA-Produkt-ID eintragen.
+  - Version, Kauf-/Download- bzw. Bestellreferenz soweit verfügbar und Installationshinweise aufführen.
+  - Kompatibilität, Voraussetzungen und wichtige Hinweise dokumentieren.
+  - Support-Link und kurze Anleitung ergänzen, welche Angaben bei einer Support-Anfrage benötigt werden.
+  - README beim Erstellen/Aktualisieren des Download-Pakets automatisch aus den Produktdaten generieren, damit die Produkt-ID immer stimmt.
+  - Keine geheimen Schlüssel, Tokens oder privaten Kundendaten in die README schreiben.
+- [ ] **Support schneller machen**
+  - Ticketformular soll Produkt-ID und Produktname erfassen können; bei eingeloggten Käufern möglichst automatisch zuordnen.
+  - Discord-Ticketbenachrichtigung soll Produkt-ID, Produktversion und Bestellreferenz anzeigen, sofern vorhanden.
