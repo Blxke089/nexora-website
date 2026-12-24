@@ -1019,7 +1019,7 @@ nav{transition:background .25s ease,border-color .25s ease}
 }
 .hero-image{
     transform:scale(1.045);
-    animation:heroImageDrift 24s ease-in-out infinite alternate;
+    animation:none;
     filter:saturate(.88) brightness(.76);
 }
 .hero::before{
@@ -1238,6 +1238,39 @@ footer{color:#7f8eaa}
  .community{padding:65px 20px}
 }
 
+
+/* PERFORMANCE + CLEAN HERO */
+.hero-image{
+    animation:none !important;
+    transform:none !important;
+    filter:brightness(.62) saturate(.82) !important;
+    will-change:auto !important;
+}
+.hero-atmosphere,.hero-orbit,.hero-core,.hero-spark{display:none !important}
+.hero::before{
+    background:
+      linear-gradient(180deg,rgba(5,8,23,.35),rgba(5,8,23,.18) 45%,#080a17 100%),
+      linear-gradient(90deg,rgba(6,9,20,.55),transparent 50%,rgba(6,9,20,.55));
+}
+.hero::after{height:150px}
+.hero-content{filter:none !important}
+.feature,.project,.dashboard-window,.about-stat{will-change:auto}
+.feature::after,.dash-glow{filter:none;opacity:.35}
+.dashboard-window,.feature,.project,.community{box-shadow:0 10px 28px rgba(0,0,0,.22)}
+nav{backdrop-filter:blur(10px)}
+.legal-menu-panel{backdrop-filter:blur(10px)}
+.nexora-notice{backdrop-filter:blur(10px)}
+@media(prefers-reduced-motion:no-preference){
+ .hero-content h1,.hero-content .hero-line,.hero-content .hero-eyebrow,
+ .hero-content .hero-tagline,.hero-content .hero-caption,.hero-content .hero-scroll-link{
+   animation-duration:.55s;
+ }
+}
+@media(max-width:700px){
+ .hero-image{background-position:center}
+ nav{backdrop-filter:blur(8px)}
+}
+
 </style>
 <style>.legal-footer-links{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;width:100%;margin-top:16px;padding-top:16px;border-top:1px solid #ffffff14}.legal-footer-links a{color:#8e9db9;font-size:11px;text-decoration:none;transition:color .2s ease}.legal-footer-links a:hover{color:#c6d9ff}@media(max-width:600px){.legal-footer-links{gap:10px 14px}}</style>
 <style>
@@ -1337,15 +1370,6 @@ footer{color:#7f8eaa}
 <header class="hero" id="home">
 
     <div class="hero-image" role="img" aria-label="Dunkler mystischer Wald mit violett-blauem Licht"></div>
-
-    <div class="hero-atmosphere" aria-hidden="true">
-        <div class="hero-orbit hero-orbit-one"></div>
-        <div class="hero-orbit hero-orbit-two"></div>
-        <div class="hero-core"></div>
-        <span class="hero-spark hero-spark-one"></span>
-        <span class="hero-spark hero-spark-two"></span>
-        <span class="hero-spark hero-spark-three"></span>
-    </div>
 
     <div class="hero-content">
         <div class="hero-eyebrow"><span></span> NEXORA MARKETPLACE</div>
