@@ -51,14 +51,27 @@ Deno.serve(async (request) => {
 
   try {
     if (interaction.type === 4 && interaction.data?.name === "category") {
-      const deleteSub = interaction.data.options?.find((item: any) => item.name === "delete");
-      const nameOption = deleteSub?.options?.find((item: any) => item.name === "name");
-      const query = String(nameOption?.value || "").trim().toLowerCase();
-      const { data, error } = await db.from("shop_categories").select("name").order("name", { ascending: true }).limit(500);
-      if (error) throw error;
-      const matches = (data || []).map((item: any) => String(item.name || "").trim()).filter(Boolean)
-        .filter((name: string) => name.toLowerCase().includes(query)).slice(0, 25);
-      return response({ type: 8, data: { choices: matches.map((name: string) => ({ name, value: name })) } });
+      const subcommand = (interaction.data.options || []).find((item: any) => item.type === 1 && item.name === "delete");
+      const focusedOption = (subcommand?.options || []).find((item: any) => item.focused === true);
+      const query = String(focusedOption?.value || "").trim().toLocaleLowerCase("de");
+      const { data, error } = await db
+        .from("shop_categories")
+        .select("name")
+        .order("name", { ascending: true })
+        .limit(500);
+      if (error) {
+        console.error("Category autocomplete query failed:", error);
+        return response({ type: 8, data: { choices: [] } });
+      }
+      const matches = (data || [])
+        .map((item: any) => String(item.name || "").trim())
+        .filter(Boolean)
+        .filter((name: string) => name.toLocaleLowerCase("de").includes(query))
+        .slice(0, 25);
+      return response({
+        type: 8,
+        data: { choices: matches.map((name: string) => ({ name: name.slice(0, 100), value: name })) }
+      });
     }
 
     if (interaction.type === 4 && interaction.data?.name === "product") {
