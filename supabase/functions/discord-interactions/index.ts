@@ -62,6 +62,27 @@ Deno.serve(async (request) => {
     }
 
     if (interaction.type === 4 && interaction.data?.name === "product") {
+      const actionSub = interaction.data.options?.[0];
+      if (["publish", "unpublish", "delete"].includes(actionSub?.name)) {
+        const idOption = actionSub?.options?.find((item: any) => item.name === "id");
+        const query = String(idOption?.value || "").trim().toLowerCase();
+        const { data, error } = await db.from("products")
+          .select("id,name,category,status")
+          .order("created_at", { ascending: false })
+          .limit(500);
+        if (error) throw error;
+        const matches = (data || []).filter((product: any) =>
+          String(product.name || "").toLowerCase().includes(query) ||
+          String(product.category || "").toLowerCase().includes(query)
+        ).slice(0, 25);
+        return response({ type: 8, data: { choices: matches.map((product: any) => ({
+          name: `${product.name} · ${product.category} · ${product.status}`.slice(0, 100),
+          value: product.id
+        })) } });
+      }
+    }
+
+    if (interaction.type === 4 && interaction.data?.name === "product") {
       const addSub = interaction.data.options?.find((item: any) => item.name === "add");
       const categoryOption = addSub?.options?.find((item: any) => item.name === "category");
       const query = String(categoryOption?.value || "").trim().toLowerCase();
