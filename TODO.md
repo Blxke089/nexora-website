@@ -82,3 +82,11 @@
 - [ ] **Support schneller machen**
   - Ticketformular soll Produkt-ID und Produktname erfassen können; bei eingeloggten Käufern möglichst automatisch zuordnen.
   - Discord-Ticketbenachrichtigung soll Produkt-ID, Produktversion und Bestellreferenz anzeigen, sofern vorhanden.
+
+## Download-Voraussetzungen (geplant)
+
+- [ ] Beim Klick auf „Download“ serverseitig prüfen, ob der Nutzer im NEXORA-Webkonto angemeldet ist und Mitglied im NEXORA-Discord-Server ist.
+- [ ] Fehlt die Website-Anmeldung, ein NEXORA-Modal anzeigen, das erklärt, dass ein Login erforderlich ist, mit direktem Link zum Anmelden.
+- [ ] Fehlt die Discord-Mitgliedschaft, im Modal einen klaren „Discord beitreten“-Button mit dem NEXORA-Einladungslink anzeigen.
+- [ ] Fehlen beide Voraussetzungen, beide Hinweise gemeinsam anzeigen.
+- [ ] Download erst freigeben, wenn beide Prüfungen erfolgreich sind; die Prüfung darf nicht nur im Frontend stattfinden.
