@@ -1,0 +1,112 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+
+function hexToBytes(hex: string) {
+  if (!/^[0-9a-f]{128}$/i.test(hex)) throw new Error("Invalid signature");
+  return new Uint8Array(hex.match(/.{2}/g)!.map((byte) => parseInt(byte, 16)));
+}
+
+async function verifyDiscordRequest(request: Request, rawBody: string) {
+  const signature = request.headers.get("x-signature-ed25519") || "";
+  const timestamp = request.headers.get("x-signature-timestamp") || "";
+  const publicKey = Deno.env.get("DISCORD_PUBLIC_KEY") || "";
+  if (!publicKey || !/^\d{10,}$/.test(timestamp)) return false;
+  const age = Math.abs(Date.now() / 1000 - Number(timestamp));
+  if (age > 300) return false;
+  try {
+    const key = await crypto.subtle.importKey("raw", hexToBytes(publicKey), { name: "Ed25519" }, false, ["verify"]);
+    return await crypto.subtle.verify({ name: "Ed25519" }, key, hexToBytes(signature), new TextEncoder().encode(timestamp + rawBody));
+  } catch {
+    return false;
+  }
+}
+
+const response = (data: unknown) => json(data);
+const ephemeral = 64;
+const option = (options: any[] = [], name: string): any => options.find((item) => item.name === name);
+const euro = (value: number) => value.toFixed(2).replace(".", ",") + " €";
+
+Deno.serve(async (request) => {
+  if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  const rawBody = await request.text();
+  if (!await verifyDiscordRequest(request, rawBody)) return json({ error: "Invalid request signature" }, 401);
+
+  let interaction: any;
+  try { interaction = JSON.parse(rawBody); } catch { return json({ error: "Invalid JSON" }, 400); }
+  if (interaction.type === 1) return response({ type: 1 });
+
+  const adminIds = new Set((Deno.env.get("NEXORA_ADMIN_DISCORD_IDS") || "").split(",").map((id) => id.trim()).filter(Boolean));
+  const actor = String(interaction.member?.user?.id || interaction.user?.id || "");
+  if (!actor || !adminIds.has(actor)) {
+    return response({ type: 4, data: { content: "⛔ Du bist nicht für die NEXORA-Shopverwaltung freigeschaltet.", flags: ephemeral } });
+  }
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("NEXORA_SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceKey) return response({ type: 4, data: { content: "Backend ist nicht konfiguriert.", flags: ephemeral } });
+  const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
+
+  try {
+    if (interaction.type === 2 && interaction.data?.name === "product") {
+      const sub = interaction.data.options?.[0];
+      if (sub?.name === "add") {
+        const opts = sub.options || [];
+        const name = String(option(opts, "name")?.value || "").trim();
+        const category = String(option(opts, "category")?.value || "").trim();
+        const description = String(option(opts, "description")?.value || "").trim();
+        const price = Number(option(opts, "price")?.value);
+        const image = interaction.data.resolved?.attachments?.[option(opts, "image")?.value];
+        let imageUrl: URL;
+        try { imageUrl = new URL(image?.url || ""); } catch { throw new Error("Bitte ein gültiges Produktbild anhängen."); }
+        if (name.length < 2 || name.length > 90 || category.length < 1 || category.length > 50 || description.length < 1 || description.length > 900 || !Number.isFinite(price) || price < 0 || price > 100000 || !["image/png", "image/jpeg", "image/webp"].includes(image.content_type) || image.size > 8 * 1024 * 1024 || imageUrl.protocol !== "https:" || !["cdn.discordapp.com", "media.discordapp.net"].includes(imageUrl.hostname)) {
+          throw new Error("Produktdaten ungültig. Bild: PNG/JPG/WEBP, maximal 8 MB.");
+        }
+        const { data, error } = await db.from("products").insert({ name, category, description, price, image_url: imageUrl.href, created_by_discord_id: actor, status: "draft" }).select("*").single();
+        if (error) throw error;
+        return response({ type: 4, data: {
+          flags: ephemeral,
+          content: "Bitte prüfe die Vorschau. Erst nach deiner Bestätigung wird das Produkt veröffentlicht.",
+          embeds: [{ color: 0x916bff, title: data.name, description: data.description, fields: [{ name: "Kategorie", value: data.category, inline: true }, { name: "Preis", value: euro(Number(data.price)), inline: true }, { name: "Status", value: "Entwurf – noch nicht im Shop", inline: true }, { name: "Produkt-ID", value: data.id }], image: { url: data.image_url }, footer: { text: "NEXORA Shop • Vorschau vor Veröffentlichung" } }],
+          components: [{ type: 1, components: [{ type: 2, style: 3, label: "Veröffentlichen", custom_id: `confirm:${data.id}:${actor}` }, { type: 2, style: 2, label: "Abbrechen", custom_id: `cancel:${data.id}:${actor}` }] }]
+        }});
+      }
+      if (sub?.name === "list") {
+        const { data, error } = await db.from("products").select("id,name,category,price,status").order("created_at", { ascending: false }).limit(20);
+        if (error) throw error;
+        const lines = (data || []).map((p) => `• **${p.name}** — ${p.status} — ${euro(Number(p.price))} — ${p.id}`);
+        return response({ type: 4, data: { content: lines.join("\n") || "Noch keine Produkte vorhanden.", flags: ephemeral } });
+      }
+      if (["publish", "unpublish", "delete"].includes(sub?.name)) {
+        const id = String(option(sub.options || [], "id")?.value || "");
+        if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) throw new Error("Ungültige Produkt-ID.");
+        if (sub.name === "delete") {
+          const { error } = await db.from("products").delete().eq("id", id);
+          if (error) throw error;
+          return response({ type: 4, data: { content: "🗑️ Produkt gelöscht.", flags: ephemeral } });
+        }
+        const status = sub.name === "publish" ? "published" : "unpublished";
+        const patch = { status, updated_at: new Date().toISOString(), ...(status === "published" ? { published_at: new Date().toISOString() } : {}) };
+        const { data, error } = await db.from("products").update(patch).eq("id", id).select("name").single();
+        if (error) throw error;
+        return response({ type: 4, data: { content: status === "published" ? `✅ **${data.name}** veröffentlicht.` : `⏸️ **${data.name}** aus dem Shop genommen.`, flags: ephemeral } });
+      }
+    }
+
+    if (interaction.type === 3) {
+      const [action, id, ownerId] = String(interaction.data?.custom_id || "").split(":");
+      if (ownerId !== actor) return response({ type: 4, data: { content: "Diese Vorschau gehört einem anderen Admin.", flags: ephemeral } });
+      if (action === "cancel") return response({ type: 7, data: { content: "Vorschau geschlossen. Der Entwurf bleibt gespeichert.", embeds: [], components: [] } });
+      if (action === "confirm" && /^[0-9a-f-]{36}$/i.test(id)) {
+        const { data, error } = await db.from("products").update({ status: "published", published_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", id).eq("status", "draft").select("name").single();
+        if (error) throw error;
+        return response({ type: 7, data: { content: `✅ **${data.name}** wurde veröffentlicht.`, embeds: [], components: [] } });
+      }
+    }
+    return response({ type: 4, data: { content: "Unbekannter Befehl.", flags: ephemeral } });
+  } catch (error) {
+    console.error("discord-interactions:", error);
+    return response({ type: 4, data: { content: `❌ ${error instanceof Error ? error.message : "Anfrage fehlgeschlagen"}`, flags: ephemeral } });
+  }
+});
