@@ -27,7 +27,7 @@ const category = {
       { type: 3, name: "name", description: "Name der neuen Kategorie", required: true, min_length: 2, max_length: 50 }
     ]},
     { type: 1, name: "delete", description: "Leeren Kategorie-Ordner löschen", options: [
-      { type: 3, name: "name", description: "Exakter Kategoriename", required: true, min_length: 2, max_length: 50 }
+      { type: 3, name: "name", description: "Kategorie aus der Liste auswählen", required: true, min_length: 2, max_length: 50, autocomplete: true }
     ]}
   ]
 };
