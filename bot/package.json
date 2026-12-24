@@ -1,0 +1,12 @@
+{
+  "name": "nexora-discord-shop-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Discord approval workflow for the NEXORA product catalog",
+  "scripts": { "start": "node index.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "discord.js": "^14.19.3"
+  }
+}
