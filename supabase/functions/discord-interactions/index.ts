@@ -50,6 +50,17 @@ Deno.serve(async (request) => {
   const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
 
   try {
+    if (interaction.type === 4 && interaction.data?.name === "category") {
+      const deleteSub = interaction.data.options?.find((item: any) => item.name === "delete");
+      const nameOption = deleteSub?.options?.find((item: any) => item.name === "name");
+      const query = String(nameOption?.value || "").trim().toLowerCase();
+      const { data, error } = await db.from("shop_categories").select("name").order("name", { ascending: true }).limit(500);
+      if (error) throw error;
+      const matches = (data || []).map((item: any) => String(item.name || "").trim()).filter(Boolean)
+        .filter((name: string) => name.toLowerCase().includes(query)).slice(0, 25);
+      return response({ type: 8, data: { choices: matches.map((name: string) => ({ name, value: name })) } });
+    }
+
     if (interaction.type === 4 && interaction.data?.name === "product") {
       const addSub = interaction.data.options?.find((item: any) => item.name === "add");
       const categoryOption = addSub?.options?.find((item: any) => item.name === "category");
@@ -79,12 +90,20 @@ Deno.serve(async (request) => {
       }
       if (sub?.name === "delete") {
         const name = String(option(sub.options || [], "name")?.value || "").trim();
+        const { data: categoryRow, error: categoryError } = await db.from("shop_categories").select("name").eq("name", name).maybeSingle();
+        if (categoryError) throw categoryError;
+        if (!categoryRow) throw new Error("Diese Kategorie existiert nicht mehr. Bitte wähle sie erneut aus.");
         const { count, error: countError } = await db.from("products").select("id", { count: "exact", head: true }).eq("category", name);
         if (countError) throw countError;
-        if ((count || 0) > 0) throw new Error("Diese Kategorie enthält noch Produkte. Verschiebe oder lösche diese zuerst.");
-        const { error } = await db.from("shop_categories").delete().eq("name", name);
-        if (error) throw error;
-        return response({ type: 4, data: { content: `🗑️ Kategorie **${name}** gelöscht.`, flags: ephemeral } });
+        if ((count || 0) > 0) throw new Error(`Diese Kategorie enthält noch ${count} Produkt(e). Sie kann erst gelöscht werden, wenn sie leer ist.`);
+        return response({ type: 4, data: {
+          flags: ephemeral,
+          content: `⚠️ **Kategorie wirklich löschen?**\\n\\nDu hast **${name}** ausgewählt. Dieser Ordner wird von der Website entfernt. Bitte bestätige bewusst.`,
+          components: [{ type: 1, components: [
+            { type: 2, style: 4, label: "Kategorie endgültig löschen", custom_id: `catdelconfirm:${encodeURIComponent(name)}:${actor}` },
+            { type: 2, style: 2, label: "Abbrechen", custom_id: `catdelcancel:${encodeURIComponent(name)}:${actor}` }
+          ] }]
+        }});
       }
     }
 
@@ -138,6 +157,18 @@ Deno.serve(async (request) => {
 
     if (interaction.type === 3) {
       const [action, id, ownerId] = String(interaction.data?.custom_id || "").split(":");
+      if (action === "catdelconfirm" || action === "catdelcancel") {
+        if (ownerId !== actor) return response({ type: 4, data: { content: "Diese Bestätigung gehört einem anderen Admin.", flags: ephemeral } });
+        const categoryName = decodeURIComponent(id || "");
+        if (action === "catdelcancel") return response({ type: 7, data: { content: "Löschen abgebrochen. Die Kategorie bleibt bestehen.", embeds: [], components: [] } });
+        const { count, error: countError } = await db.from("products").select("id", { count: "exact", head: true }).eq("category", categoryName);
+        if (countError) throw countError;
+        if ((count || 0) > 0) return response({ type: 7, data: { content: `Löschen abgebrochen: **${categoryName}** enthält inzwischen Produkte.`, embeds: [], components: [] } });
+        const { data: deleted, error } = await db.from("shop_categories").delete().eq("name", categoryName).select("name").maybeSingle();
+        if (error) throw error;
+        if (!deleted) throw new Error("Kategorie wurde nicht gefunden oder bereits gelöscht.");
+        return response({ type: 7, data: { content: `🗑️ Kategorie **${deleted.name}** wurde endgültig gelöscht. Die Website aktualisiert den Ordner automatisch.`, embeds: [], components: [] } });
+      }
       if (ownerId !== actor) return response({ type: 4, data: { content: "Diese Vorschau gehört einem anderen Admin.", flags: ephemeral } });
       if (action === "cancel") return response({ type: 7, data: { content: "Vorschau geschlossen. Der Entwurf bleibt gespeichert.", embeds: [], components: [] } });
       if (action === "confirm" && /^[0-9a-f-]{36}$/i.test(id)) {
