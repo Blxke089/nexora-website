@@ -15,7 +15,12 @@ const product = {
       { type: 11, name: "image", description: "Produktbild (PNG, JPG oder WEBP)", required: true }
     ]},
     { type: 1, name: "list", description: "Produkte und Status anzeigen" },
-    ...["publish", "unpublish", "delete"].map((name) => ({ type: 1, name, description: name === "publish" ? "Produkt veröffentlichen" : name === "unpublish" ? "Produkt aus dem Shop nehmen" : "Produkt endgültig löschen", options: [{ type: 3, name: "id", description: "Produkt anhand Name und Kategorie auswählen", required: true, autocomplete: true }] }))
+    ...["publish", "unpublish"].map((name) => ({ type: 1, name, description: name === "publish" ? "Produkt veröffentlichen" : "Produkt aus dem Shop nehmen", options: [{ type: 3, name: "id", description: "Produkt auswählen", required: true, autocomplete: true }] })),
+    { type: 1, name: "delete", description: "Produkt anhand von Name, ID oder Kategorie löschen", options: [
+      { type: 3, name: "name", description: "Produktname (optional)", required: false, max_length: 90, autocomplete: true },
+      { type: 3, name: "id", description: "Product ID (optional)", required: false, max_length: 36, autocomplete: true },
+      { type: 3, name: "category", description: "Kategorie (optional)", required: false, max_length: 50, autocomplete: true }
+    ] }
   ]
 };
 const category = {
@@ -27,7 +32,8 @@ const category = {
       { type: 3, name: "name", description: "Name der neuen Kategorie", required: true, min_length: 2, max_length: 50 }
     ]},
     { type: 1, name: "delete", description: "Leeren Kategorie-Ordner löschen", options: [
-      { type: 3, name: "name", description: "Kategorie aus der Liste auswählen", required: true, min_length: 2, max_length: 50, autocomplete: true }
+      { type: 3, name: "name", description: "Kategoriename oder Suchtext (optional)", required: false, max_length: 50 },
+      { type: 3, name: "category", description: "Kategorie aus der Liste auswählen (optional)", required: false, max_length: 50, autocomplete: true }
     ]}
   ]
 };
