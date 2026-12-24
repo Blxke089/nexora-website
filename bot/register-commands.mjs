@@ -9,7 +9,7 @@ const product = {
   options: [
     { type: 1, name: "add", description: "Produkt als Entwurf anlegen", options: [
       { type: 3, name: "name", description: "Produktname", required: true, max_length: 90 },
-      { type: 3, name: "category", description: "Kategorie", required: true, max_length: 50 },
+      { type: 3, name: "category", description: "Bestehende Kategorie auswählen oder neue eingeben", required: true, max_length: 50, autocomplete: true },
       { type: 10, name: "price", description: "Preis in EUR", required: true, min_value: 0, max_value: 100000 },
       { type: 3, name: "description", description: "Produktbeschreibung", required: true, max_length: 900 },
       { type: 11, name: "image", description: "Produktbild (PNG, JPG oder WEBP)", required: true }
