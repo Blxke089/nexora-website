@@ -18,8 +18,21 @@ const product = {
     ...["publish", "unpublish", "delete"].map((name) => ({ type: 1, name, description: name === "publish" ? "Produkt veröffentlichen" : name === "unpublish" ? "Produkt aus dem Shop nehmen" : "Produkt endgültig löschen", options: [{ type: 3, name: "id", description: "Produkt-ID (UUID)", required: true }] }))
   ]
 };
+const category = {
+  name: "category",
+  description: "NEXORA Kategorien / Produktordner verwalten",
+  options: [
+    { type: 1, name: "list", description: "Alle vorhandenen Kategorien anzeigen" },
+    { type: 1, name: "create", description: "Neuen Kategorie-Ordner erstellen", options: [
+      { type: 3, name: "name", description: "Name der neuen Kategorie", required: true, min_length: 2, max_length: 50 }
+    ]},
+    { type: 1, name: "delete", description: "Leeren Kategorie-Ordner löschen", options: [
+      { type: 3, name: "name", description: "Exakter Kategoriename", required: true, min_length: 2, max_length: 50 }
+    ]}
+  ]
+};
 const url = `https://discord.com/api/v10/applications/${clientId}/guilds/${guildId}/commands`;
-const response = await fetch(url, { method: "PUT", headers: { Authorization: `Bot ${token}`, "Content-Type": "application/json" }, body: JSON.stringify([product]) });
+const response = await fetch(url, { method: "PUT", headers: { Authorization: `Bot ${token}`, "Content-Type": "application/json" }, body: JSON.stringify([product, category]) });
 const body = await response.json();
 if (!response.ok) throw new Error(JSON.stringify(body));
 console.log("NEXORA /product Befehle wurden registriert.");
