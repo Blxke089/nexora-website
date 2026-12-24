@@ -34,6 +34,13 @@ const category = {
     { type: 1, name: "delete", description: "Leeren Kategorie-Ordner löschen", options: [
       { type: 3, name: "name", description: "Kategoriename oder Suchtext (optional)", required: false, max_length: 50 },
       { type: 3, name: "category", description: "Kategorie aus der Liste auswählen (optional)", required: false, max_length: 50, autocomplete: true }
+    ]},
+    { type: 1, name: "edit", description: "Kategorie-Ordner bearbeiten", options: [
+      { type: 3, name: "category", description: "Vorhandene Kategorie auswählen", required: true, max_length: 50, autocomplete: true },
+      { type: 3, name: "name", description: "Neuer Kategoriename", required: false, min_length: 2, max_length: 50 },
+      { type: 3, name: "description", description: "Kategorie-Beschreibung", required: false, max_length: 300 },
+      { type: 3, name: "image_url", description: "Bild-URL (HTTPS)", required: false, max_length: 500 },
+      { type: 4, name: "sort_order", description: "Sortierreihenfolge (kleiner = weiter oben)", required: false, min_value: 0, max_value: 10000 }
     ]}
   ]
 };
