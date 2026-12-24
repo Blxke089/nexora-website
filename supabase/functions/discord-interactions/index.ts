@@ -50,6 +50,20 @@ Deno.serve(async (request) => {
   const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
 
   try {
+    if (interaction.type === 4 && interaction.data?.name === "product") {
+      const addSub = interaction.data.options?.find((item: any) => item.name === "add");
+      const categoryOption = addSub?.options?.find((item: any) => item.name === "category");
+      const query = String(categoryOption?.value || "").trim().toLowerCase();
+      const { data, error } = await db.from("products").select("category").eq("status", "published").order("created_at", { ascending: false }).limit(500);
+      if (error) throw error;
+      const categories = [...new Set((data || []).map((item: any) => String(item.category || "").trim()).filter(Boolean))] as string[];
+      const matches = categories.filter((category) => category.toLowerCase().includes(query)).slice(0, 24);
+      if (query && !categories.some((category) => category.toLowerCase() === query) && !matches.some((category) => category.toLowerCase() === query)) {
+        matches.unshift(query);
+      }
+      return response({ type: 8, data: { choices: matches.slice(0, 25).map((category) => ({ name: categories.includes(category) ? category : `+ Neue Kategorie: ${category}`, value: category })) } });
+    }
+
     if (interaction.type === 2 && interaction.data?.name === "product") {
       const sub = interaction.data.options?.[0];
       if (sub?.name === "add") {
