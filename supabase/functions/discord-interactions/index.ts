@@ -82,7 +82,11 @@ Deno.serve(async (request) => {
           return String(p.name).toLowerCase().includes(query);
         }).slice(0, 25);
         return response({ type: 8, data: { choices: matches.map((p: any) => ({
-          name: `${p.name} · ${p.category} · ${p.status}`.slice(0, 100),
+          name: field === "id"
+            ? String(p.id)
+            : field === "category"
+              ? String(p.category).slice(0, 100)
+              : `${p.name} · ${p.category} · ${p.status}`.slice(0, 100),
           value: field === "id" ? p.id : field === "category" ? p.category : p.name
         })) } });
       }
