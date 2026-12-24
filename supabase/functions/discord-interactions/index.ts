@@ -116,10 +116,17 @@ Deno.serve(async (request) => {
         return response({ type: 4, data: { content: `✅ Kategorie **${data.name}** erstellt. Sie erscheint jetzt auf der Website und bei /product add.`, flags: ephemeral } });
       }
       if (sub?.name === "delete") {
-        const name = String(option(sub.options || [], "name")?.value || "").trim();
-        const { data: categoryRow, error: categoryError } = await db.from("shop_categories").select("name").eq("name", name).maybeSingle();
+        const nameQuery = String(option(sub.options || [], "name")?.value || "").trim().toLowerCase();
+        const selectedCategory = String(option(sub.options || [], "category")?.value || "").trim();
+        if (!nameQuery && !selectedCategory) throw new Error("Bitte gib mindestens Name oder Kategorie an.");
+        let query = db.from("shop_categories").select("name").order("name", { ascending: true }).limit(500);
+        if (selectedCategory) query = query.eq("name", selectedCategory);
+        const { data: rows, error: categoryError } = await query;
         if (categoryError) throw categoryError;
-        if (!categoryRow) throw new Error("Diese Kategorie existiert nicht mehr. Bitte wähle sie erneut aus.");
+        const matches = (rows || []).filter((row: any) => !nameQuery || String(row.name).toLowerCase().includes(nameQuery));
+        if (matches.length === 0) throw new Error("Keine passende Kategorie gefunden.");
+        if (matches.length > 1) throw new Error(`${matches.length} Kategorien gefunden. Bitte wähle eine Kategorie im Feld „Kategorie“ oder verfeinere den Namen.`);
+        const name = String(matches[0].name);
         const { count, error: countError } = await db.from("products").select("id", { count: "exact", head: true }).eq("category", name);
         if (countError) throw countError;
         if ((count || 0) > 0) throw new Error(`Diese Kategorie enthält noch ${count} Produkt(e). Sie kann erst gelöscht werden, wenn sie leer ist.`);
@@ -170,9 +177,26 @@ Deno.serve(async (request) => {
         const id = String(option(sub.options || [], "id")?.value || "");
         if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) throw new Error("Ungültige Produkt-ID.");
         if (sub.name === "delete") {
-          const { error } = await db.from("products").delete().eq("id", id);
+          const nameQuery = String(option(sub.options || [], "name")?.value || "").trim().toLowerCase();
+          const idQuery = String(option(sub.options || [], "id")?.value || "").trim().toLowerCase();
+          const categoryQuery = String(option(sub.options || [], "category")?.value || "").trim().toLowerCase();
+          if (!nameQuery && !idQuery && !categoryQuery) throw new Error("Bitte fülle mindestens eines der Felder Name, Product ID oder Kategorie aus.");
+          const { data: products, error: searchError } = await db.from("products")
+            .select("id,name,category,status")
+            .order("created_at", { ascending: false })
+            .limit(500);
+          if (searchError) throw searchError;
+          const matches = (products || []).filter((product: any) =>
+            (!nameQuery || String(product.name).toLowerCase().includes(nameQuery)) &&
+            (!idQuery || String(product.id).toLowerCase().includes(idQuery)) &&
+            (!categoryQuery || String(product.category).toLowerCase() === categoryQuery)
+          );
+          if (matches.length === 0) throw new Error("Kein Produkt passt zu diesen Angaben.");
+          if (matches.length > 1) throw new Error(`${matches.length} Produkte gefunden. Bitte gib einen genaueren Namen oder eine Product ID an.`);
+          const match = matches[0];
+          const { error } = await db.from("products").delete().eq("id", match.id);
           if (error) throw error;
-          return response({ type: 4, data: { content: "🗑️ Produkt gelöscht.", flags: ephemeral } });
+          return response({ type: 4, data: { content: `🗑️ **${match.name}** aus **${match.category}** wurde gelöscht.\\nProduct ID: ${match.id}`, flags: ephemeral } });
         }
         const status = sub.name === "publish" ? "published" : "unpublished";
         const patch = { status, updated_at: new Date().toISOString(), ...(status === "published" ? { published_at: new Date().toISOString() } : {}) };
