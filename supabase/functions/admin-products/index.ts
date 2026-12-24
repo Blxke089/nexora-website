@@ -16,7 +16,7 @@ Deno.serve(async (req) => {
     if (!actor || !allowedAdmins.has(actor)) return json({ error: "Admin not allowed" }, 403);
 
     const url = Deno.env.get("SUPABASE_URL");
-    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const serviceKey = Deno.env.get("NEXORA_SUPABASE_SERVICE_ROLE_KEY");
     if (!url || !serviceKey) return json({ error: "Backend is not configured" }, 500);
     const db = createClient(url, serviceKey, { auth: { persistSession: false } });
 
