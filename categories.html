@@ -865,6 +865,29 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 @media(prefers-reduced-motion:reduce){.nexora-notice{animation:none}}
 </style>
 
+<style id="nexora-shared-main-header">
+.nx-main-nav{position:fixed!important;top:0!important;left:0!important;z-index:1000!important;width:100%!important;padding:19px 7%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;background:#080a17c9!important;backdrop-filter:blur(20px)!important;border-bottom:1px solid #ffffff18!important;box-sizing:border-box!important}
+.nx-main-nav .nav-brand-group{display:flex;align-items:center;gap:12px;flex:0 0 auto;margin-right:auto;min-width:max-content}
+.nx-main-nav .logo{font-size:25px;font-weight:900;letter-spacing:1px;background:linear-gradient(100deg,#70c4ff,#b47aff,#65e2ff,#70c4ff);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:logoGradient 4s linear infinite;filter:drop-shadow(0 0 8px #579bff65);text-decoration:none}
+.nx-main-nav .logo span{color:transparent}
+.nx-main-nav .nav-links{display:flex;align-items:center;gap:29px;flex:0 1 auto;width:auto;margin:0;padding:0}
+.nx-main-nav .nav-links a{position:relative;padding:7px 0;color:#bdc8df;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;transition:.3s}
+.nx-main-nav .nav-links a:hover{color:#fff;text-shadow:0 0 15px #579bff}
+.nx-main-nav .nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;border-radius:4px;background:linear-gradient(90deg,#65d8ff,#a36aff);transition:right .25s ease}
+.nx-main-nav .nav-links a:hover:after{right:0}
+.nx-main-nav .legal-menu{position:relative;display:inline-flex;align-items:center;margin:0;z-index:30}
+.nx-main-nav .legal-menu summary{list-style:none;display:flex;align-items:center;gap:7px;cursor:pointer;color:#c5d1e8;font-size:12px;font-weight:700;padding:10px 12px;border:1px solid transparent;border-radius:10px;transition:.2s}
+.nx-main-nav .legal-menu summary::-webkit-details-marker{display:none}
+.nx-main-nav .legal-menu summary span{font-size:15px;color:#8fbaff;transition:transform .2s}
+.nx-main-nav .legal-menu[open] summary span{transform:rotate(180deg)}
+.nx-main-nav .legal-menu summary:hover,.nx-main-nav .legal-menu[open] summary{color:#fff;background:#ffffff0b;border-color:#829fff35}
+.nx-main-nav .legal-menu-panel{position:absolute;left:0;top:calc(100% + 10px);min-width:215px;padding:8px;border:1px solid #829fff35;border-radius:14px;background:rgba(10,16,33,.97);box-shadow:0 18px 45px #0009,inset 0 1px #ffffff12;backdrop-filter:blur(18px);display:grid;gap:3px}
+.nx-main-nav .legal-menu-panel a{display:block;padding:11px 12px;border-radius:9px;color:#b9c7e1;font-size:12px;font-weight:600}
+.nx-main-nav .legal-menu-panel a:hover{color:#fff;background:linear-gradient(100deg,#579bff20,#9a6bff20)}
+body{padding-top:74px}
+@media(max-width:700px){.nx-main-nav{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:8px 10px!important;padding:10px 4%!important}.nx-main-nav .nav-brand-group{gap:7px;min-width:0;margin:0}.nx-main-nav .logo{font-size:19px}.nx-main-nav .legal-menu summary{font-size:10px;padding:7px 8px;gap:4px}.nx-main-nav .legal-menu-panel{left:0;right:auto;min-width:190px}.nx-main-nav .nav-links{display:flex;flex:1 0 100%;width:100%;justify-content:space-between;gap:clamp(5px,2vw,12px);min-width:0}.nx-main-nav .nav-links a{font-size:clamp(9px,2.7vw,11px);white-space:nowrap}body{padding-top:90px}}
+@media(max-width:390px){.nx-main-nav .logo{font-size:17px}.nx-main-nav .legal-menu summary{font-size:9px;padding:6px}.nx-main-nav .nav-links{gap:5px}.nx-main-nav .nav-links a{font-size:9px}}
+</style>
 </head>
 
 <body>
@@ -878,17 +901,24 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     <a href="community-guidelines.html">Community Guidelines</a></div>
 </details></div>
 
-    <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="index.html#about">Über uns</a>
-        <a href="index.html#roadmap">Roadmap</a>
-        <a href="categories.html" class="active">Produkte</a>
-        <a href="profile.html" class="nx-account-btn" aria-label="Mein Profil" title="Mein Profil">
-            <span class="nx-account-fallback" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.2-7.5 5v2h15v-2c0-2.8-3.3-5-7.5-5Z"/></svg>
-            </span>
-        </a>
-    </nav>
+    <nav class="nx-main-nav">
+  <div class="nav-brand-group">
+    <a href="index.html#home" class="logo">NEX<span>ORA</span></a>
+    <details class="legal-menu">
+      <summary>Terms of Use <span aria-hidden="true">⌄</span></summary>
+      <div class="legal-menu-panel">
+        <a href="terms.html">Terms of Use</a>
+        <a href="community-guidelines.html">Community Guidelines</a>
+      </div>
+    </details>
+  </div>
+  <div class="nav-links">
+    <a href="index.html#home">Home</a>
+    <a href="index.html#about">Über uns</a>
+    <a href="index.html#roadmap">Roadmap</a>
+    <a href="categories.html">Produkte</a>
+  </div>
+</nav>
 </header>
 
 <section class="hero">
