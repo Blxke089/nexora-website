@@ -114,7 +114,7 @@ Deno.serve(async (request) => {
 
   try {
     if (interaction.type === 4 && interaction.data?.name === "category") {
-      const subcommand = (interaction.data.options || []).find((item: any) => item.name === "delete");
+      const subcommand = (interaction.data.options || []).find((item: any) => ["delete", "edit"].includes(item.name));
       const focused = (subcommand?.options || []).find((item: any) => item.focused);
       const query = String(focused?.value || "").trim().toLowerCase();
       const { data, error } = await db.from("shop_categories").select("name").order("name", { ascending: true }).limit(500);
@@ -188,6 +188,42 @@ Deno.serve(async (request) => {
         if (error?.code === "23505") throw new Error("Diese Kategorie existiert bereits.");
         if (error) throw error;
         return response({ type: 4, data: { content: `✅ Kategorie **${data.name}** erstellt. Sie erscheint jetzt auf der Website und bei /product add.`, flags: ephemeral } });
+      }
+      if (sub?.name === "edit") {
+        const opts = sub.options || [];
+        const currentName = String(option(opts, "category")?.value || "").trim();
+        if (!currentName) throw new Error("Bitte wähle eine Kategorie aus.");
+        const patch: Record<string, unknown> = { updated_at: new Date().toISOString() };
+        const newNameValue = option(opts, "name")?.value;
+        const descriptionValue = option(opts, "description")?.value;
+        const imageValue = option(opts, "image_url")?.value;
+        const sortValue = option(opts, "sort_order")?.value;
+        if (newNameValue !== undefined) {
+          const newName = String(newNameValue).trim();
+          if (newName.length < 2 || newName.length > 50) throw new Error("Der neue Kategoriename muss 2 bis 50 Zeichen lang sein.");
+          patch.name = newName;
+        }
+        if (descriptionValue !== undefined) patch.description = String(descriptionValue).trim();
+        if (imageValue !== undefined) {
+          const imageUrl = String(imageValue).trim();
+          if (imageUrl) {
+            let parsed: URL;
+            try { parsed = new URL(imageUrl); } catch { throw new Error("Bitte gib eine gültige Bild-URL an."); }
+            if (parsed.protocol !== "https:") throw new Error("Die Bild-URL muss mit https:// beginnen.");
+          }
+          patch.image_url = imageUrl || null;
+        }
+        if (sortValue !== undefined) patch.sort_order = Number(sortValue);
+        if (Object.keys(patch).length === 1) throw new Error("Bitte gib mindestens ein Feld zum Ändern an.");
+        const { data, error } = await db.from("shop_categories").update(patch).eq("name", currentName).select("name,description,image_url,sort_order").single();
+        if (error?.code === "23505") throw new Error("Eine Kategorie mit diesem Namen existiert bereits.");
+        if (error) throw error;
+        if (!data) throw new Error("Kategorie nicht gefunden.");
+        if (patch.name && patch.name !== currentName) {
+          const { error: productsError } = await db.from("products").update({ category: data.name, updated_at: new Date().toISOString() }).eq("category", currentName);
+          if (productsError) throw productsError;
+        }
+        return response({ type: 4, data: { content: `✅ Kategorie **${currentName}** wurde aktualisiert. Neuer Name: **${data.name}**. Die Website übernimmt Beschreibung, Bild und Sortierung beim nächsten Laden.`, flags: ephemeral } });
       }
       if (sub?.name === "delete") {
         const nameQuery = String(option(sub.options || [], "name")?.value || "").trim().toLowerCase();
