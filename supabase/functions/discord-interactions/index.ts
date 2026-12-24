@@ -123,14 +123,14 @@ Deno.serve(async (request) => {
     }
 
     if (interaction.type === 4 && interaction.data?.name === "category") {
-      const subcommand = (interaction.data.options || []).find((item: any) => ["delete", "edit"].includes(item.name));
+      const subcommand = (interaction.data.options || []).find((item: any) => item.type === 1);
       const focused = (subcommand?.options || []).find((item: any) => item.focused);
       const query = String(focused?.value || "").trim().toLowerCase();
       if (focused?.name === "top_category") {
         const { data, error } = await db.from("shop_top_categories").select("id,name").order("sort_order", { ascending: true }).limit(500);
         if (error) return response({ type: 8, data: { choices: [] } });
-        const matches = (data || []).filter((item: any) => !query || item.name.toLowerCase().includes(query)).slice(0, 25);
-        return response({ type: 8, data: { choices: matches.map((item: any) => ({ name: item.name.slice(0, 100), value: item.id })) } });
+        const matches = (data || []).filter((item: any) => !query || String(item.name).toLowerCase().includes(query)).slice(0, 25);
+        return response({ type: 8, data: { choices: matches.map((item: any) => ({ name: String(item.name).slice(0, 100), value: item.id })) } });
       }
       const { data, error } = await db.from("shop_categories").select("name").order("name", { ascending: true }).limit(500);
       if (error) {
@@ -140,18 +140,6 @@ Deno.serve(async (request) => {
       const matches = (data || []).map((item: any) => String(item.name || "").trim()).filter(Boolean)
         .filter((name: string) => !query || name.toLowerCase().includes(query)).slice(0, 25);
       return response({ type: 8, data: { choices: matches.map((name: string) => ({ name: name.slice(0, 100), value: name })) } });
-    }
-
-    if (interaction.type === 4 && interaction.data?.name === "category") {
-      const subcommand = (interaction.data.options || []).find((item: any) => item.type === 1);
-      const focused = (subcommand?.options || []).find((item: any) => item.focused);
-      if (focused?.name === "top_category") {
-        const query = String(focused.value || "").trim().toLowerCase();
-        const { data, error } = await db.from("shop_top_categories").select("id,name").order("sort_order", { ascending: true }).limit(500);
-        if (error) return response({ type: 8, data: { choices: [] } });
-        const matches = (data || []).filter((item: any) => !query || item.name.toLowerCase().includes(query)).slice(0, 25);
-        return response({ type: 8, data: { choices: matches.map((item: any) => ({ name: item.name.slice(0, 100), value: item.id })) } });
-      }
     }
 
     if (interaction.type === 4 && interaction.data?.name === "product") {
