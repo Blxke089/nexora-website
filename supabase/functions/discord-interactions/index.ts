@@ -244,6 +244,7 @@ Deno.serve(async (request) => {
       if (sub?.name === "list") {
         const { data, error } = await db.from("products").select("id,name,category,price,status").order("created_at", { ascending: false }).limit(20);
         if (error) throw error;
+        await syncPublishedCatalog(db);
         const lines = (data || []).map((p) => `• **${p.name}** — ${p.status} — ${euro(Number(p.price))} — ${p.id}`);
         return response({ type: 4, data: { content: lines.join("\n") || "Noch keine Produkte vorhanden.", flags: ephemeral } });
       }
