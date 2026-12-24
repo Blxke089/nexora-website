@@ -113,6 +113,15 @@ Deno.serve(async (request) => {
   const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
 
   try {
+    if (interaction.type === 4 && interaction.data?.name === "topcategory") {
+      const focused = (interaction.data.options || []).flatMap((item: any) => item.options || []).find((item: any) => item.focused);
+      const query = String(focused?.value || "").trim().toLowerCase();
+      const { data, error } = await db.from("shop_top_categories").select("id,name").order("sort_order", { ascending: true }).limit(500);
+      if (error) return response({ type: 8, data: { choices: [] } });
+      const matches = (data || []).filter((item: any) => !query || String(item.name).toLowerCase().includes(query)).slice(0, 25);
+      return response({ type: 8, data: { choices: matches.map((item: any) => ({ name: item.name.slice(0, 100), value: item.id })) } });
+    }
+
     if (interaction.type === 4 && interaction.data?.name === "category") {
       const subcommand = (interaction.data.options || []).find((item: any) => ["delete", "edit"].includes(item.name));
       const focused = (subcommand?.options || []).find((item: any) => item.focused);
@@ -125,6 +134,18 @@ Deno.serve(async (request) => {
       const matches = (data || []).map((item: any) => String(item.name || "").trim()).filter(Boolean)
         .filter((name: string) => !query || name.toLowerCase().includes(query)).slice(0, 25);
       return response({ type: 8, data: { choices: matches.map((name: string) => ({ name: name.slice(0, 100), value: name })) } });
+    }
+
+    if (interaction.type === 4 && interaction.data?.name === "category") {
+      const subcommand = (interaction.data.options || []).find((item: any) => item.type === 1);
+      const focused = (subcommand?.options || []).find((item: any) => item.focused);
+      if (focused?.name === "top_category") {
+        const query = String(focused.value || "").trim().toLowerCase();
+        const { data, error } = await db.from("shop_top_categories").select("id,name").order("sort_order", { ascending: true }).limit(500);
+        if (error) return response({ type: 8, data: { choices: [] } });
+        const matches = (data || []).filter((item: any) => !query || item.name.toLowerCase().includes(query)).slice(0, 25);
+        return response({ type: 8, data: { choices: matches.map((item: any) => ({ name: item.name.slice(0, 100), value: item.id })) } });
+      }
     }
 
     if (interaction.type === 4 && interaction.data?.name === "product") {
@@ -187,6 +208,57 @@ Deno.serve(async (request) => {
       return response({ type: 8, data: { choices: matches.map((name: string) => ({ name, value: name })) } });
     }
 
+    if (interaction.type === 2 && interaction.data?.name === "topcategory") {
+      const sub = interaction.data.options?.[0];
+      if (sub?.name === "list") {
+        const { data, error } = await db.from("shop_top_categories").select("id,name,description").order("sort_order", { ascending: true });
+        if (error) throw error;
+        const lines = (data || []).map((item: any) => `🗂️ **${item.name}** · ${item.id}`);
+        return response({ type: 4, data: { content: lines.join("\\n") || "Noch keine Hauptkategorien vorhanden.", flags: ephemeral } });
+      }
+      if (sub?.name === "create") {
+        const opts = sub.options || [];
+        const name = String(option(opts, "name")?.value || "").trim();
+        if (name.length < 2 || name.length > 50) throw new Error("Hauptkategorienamen müssen 2 bis 50 Zeichen lang sein.");
+        const patch: Record<string, unknown> = { name, description: String(option(opts, "description")?.value || "").trim(), sort_order: Number(option(opts, "sort_order")?.value || 0), created_by_discord_id: actor };
+        const image = String(option(opts, "image_url")?.value || "").trim();
+        if (image) { let parsed: URL; try { parsed = new URL(image); } catch { throw new Error("Ungültige Bild-URL."); } if (parsed.protocol !== "https:") throw new Error("Bild-URL muss HTTPS verwenden."); patch.image_url = image; }
+        const { data, error } = await db.from("shop_top_categories").insert(patch).select("id,name").single();
+        if (error?.code === "23505") throw new Error("Diese Hauptkategorie existiert bereits.");
+        if (error) throw error;
+        return response({ type: 4, data: { content: `✅ Hauptkategorie **${data.name}** erstellt. Jetzt kannst du mit /category create Unterordner zuordnen.`, flags: ephemeral } });
+      }
+      if (sub?.name === "edit") {
+        const opts = sub.options || [];
+        const id = String(option(opts, "category")?.value || "");
+        const patch: Record<string, unknown> = { updated_at: new Date().toISOString() };
+        for (const field of ["name", "description", "image_url", "sort_order"]) {
+          const value = option(opts, field)?.value;
+          if (value === undefined) continue;
+          if (field === "sort_order") patch[field] = Number(value);
+          else if (field === "image_url") {
+            const image = String(value).trim();
+            if (image) { let parsed: URL; try { parsed = new URL(image); } catch { throw new Error("Ungültige Bild-URL."); } if (parsed.protocol !== "https:") throw new Error("Bild-URL muss HTTPS verwenden."); }
+            patch.image_url = image || null;
+          } else patch[field] = String(value).trim();
+        }
+        if (Object.keys(patch).length === 1) throw new Error("Bitte gib mindestens ein Feld zum Ändern an.");
+        const { data, error } = await db.from("shop_top_categories").update(patch).eq("id", id).select("id,name").single();
+        if (error?.code === "23505") throw new Error("Eine Hauptkategorie mit diesem Namen existiert bereits.");
+        if (error) throw error;
+        return response({ type: 4, data: { content: `✅ Hauptkategorie **${data.name}** aktualisiert.`, flags: ephemeral } });
+      }
+      if (sub?.name === "delete") {
+        const id = String(option(sub.options || [], "category")?.value || "");
+        const { count, error } = await db.from("shop_categories").select("id", { count: "exact", head: true }).eq("top_category_id", id);
+        if (error) throw error;
+        if ((count || 0) > 0) throw new Error(`Diese Hauptkategorie enthält noch ${count} Unterordner. Verschiebe oder lösche sie zuerst.`);
+        const { data, error: deleteError } = await db.from("shop_top_categories").delete().eq("id", id).select("name").single();
+        if (deleteError) throw deleteError;
+        return response({ type: 4, data: { content: `🗑️ Hauptkategorie **${data.name}** gelöscht.`, flags: ephemeral } });
+      }
+    }
+
     if (interaction.type === 2 && interaction.data?.name === "category") {
       const sub = interaction.data.options?.[0];
       if (sub?.name === "list") {
@@ -197,11 +269,16 @@ Deno.serve(async (request) => {
       }
       if (sub?.name === "create") {
         const name = String(option(sub.options || [], "name")?.value || "").trim();
+        const topId = String(option(sub.options || [], "top_category")?.value || "");
         if (name.length < 2 || name.length > 50) throw new Error("Kategorienamen müssen 2 bis 50 Zeichen lang sein.");
-        const { data, error } = await db.from("shop_categories").insert({ name, created_by_discord_id: actor }).select("name").single();
+        if (!topId) throw new Error("Bitte wähle eine Hauptkategorie aus.");
+        const { data: parent, error: parentError } = await db.from("shop_top_categories").select("id,name").eq("id", topId).maybeSingle();
+        if (parentError) throw parentError;
+        if (!parent) throw new Error("Hauptkategorie nicht gefunden.");
+        const { data, error } = await db.from("shop_categories").insert({ name, top_category_id: topId, created_by_discord_id: actor }).select("name").single();
         if (error?.code === "23505") throw new Error("Diese Kategorie existiert bereits.");
         if (error) throw error;
-        return response({ type: 4, data: { content: `✅ Kategorie **${data.name}** erstellt. Sie erscheint jetzt auf der Website und bei /product add.`, flags: ephemeral } });
+        return response({ type: 4, data: { content: `✅ Kategorie **${data.name}** erstellt. Sie liegt jetzt unter **${parent.name}** und kann bei /product add ausgewählt werden.`, flags: ephemeral } });
       }
       if (sub?.name === "edit") {
         const opts = sub.options || [];
@@ -212,6 +289,7 @@ Deno.serve(async (request) => {
         const descriptionValue = option(opts, "description")?.value;
         const imageValue = option(opts, "image_url")?.value;
         const sortValue = option(opts, "sort_order")?.value;
+        const topCategoryValue = option(opts, "top_category")?.value;
         if (newNameValue !== undefined) {
           const newName = String(newNameValue).trim();
           if (newName.length < 2 || newName.length > 50) throw new Error("Der neue Kategoriename muss 2 bis 50 Zeichen lang sein.");
@@ -228,6 +306,12 @@ Deno.serve(async (request) => {
           patch.image_url = imageUrl || null;
         }
         if (sortValue !== undefined) patch.sort_order = Number(sortValue);
+        if (topCategoryValue !== undefined) {
+          const { data: parent, error: parentError } = await db.from("shop_top_categories").select("id").eq("id", String(topCategoryValue)).maybeSingle();
+          if (parentError) throw parentError;
+          if (!parent) throw new Error("Hauptkategorie nicht gefunden.");
+          patch.top_category_id = String(topCategoryValue);
+        }
         if (Object.keys(patch).length === 1) throw new Error("Bitte gib mindestens ein Feld zum Ändern an.");
         const { data, error } = await db.from("shop_categories").update(patch).eq("name", currentName).select("name,description,image_url,sort_order").single();
         if (error?.code === "23505") throw new Error("Eine Kategorie mit diesem Namen existiert bereits.");
