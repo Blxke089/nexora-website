@@ -65,29 +65,37 @@ Deno.serve(async (request) => {
     }
 
     if (interaction.type === 4 && interaction.data?.name === "product") {
-      const subcommand = (interaction.data.options || [])[0];
-      const focused = (subcommand?.options || []).find((item: any) => item.focused);
-      if (["publish", "unpublish", "delete"].includes(subcommand?.name) && focused) {
+      const subcommand = (interaction.data.options || []).find((item: any) => item.type === 1);
+      const focused = (subcommand?.options || []).find((item: any) => item.focused === true);
+      if (subcommand?.name === "delete" && focused && ["name", "id", "category"].includes(focused.name)) {
         const query = String(focused.value || "").trim().toLowerCase();
-        const { data, error } = await db.from("products").select("id,name,category,status").order("created_at", { ascending: false }).limit(500);
+        const { data, error } = await db.from("products")
+          .select("id,name,category,status")
+          .order("created_at", { ascending: false })
+          .limit(500);
         if (error) {
-          console.error("Product autocomplete failed:", error);
+          console.error("Product delete autocomplete failed:", error);
           return response({ type: 8, data: { choices: [] } });
         }
         const field = focused.name;
         const matches = (data || []).filter((p: any) => {
-          if (field === "id") return !query || String(p.id).toLowerCase().includes(query);
-          if (field === "category") return !query || String(p.category).toLowerCase().includes(query);
-          return !query || String(p.name).toLowerCase().includes(query);
+          const value = field === "id" ? String(p.id) :
+            field === "category" ? String(p.category) : String(p.name);
+          return !query || value.toLowerCase().includes(query);
         }).slice(0, 25);
-        return response({ type: 8, data: { choices: matches.map((p: any) => ({
-          name: field === "id"
-            ? String(p.id)
-            : field === "category"
-              ? String(p.category).slice(0, 100)
-              : `${p.name} · ${p.category} · ${p.status}`.slice(0, 100),
-          value: field === "id" ? p.id : field === "category" ? p.category : p.name
-        })) } });
+        return response({
+          type: 8,
+          data: {
+            choices: matches.map((p: any) => ({
+              name: field === "id"
+                ? String(p.id)
+                : field === "category"
+                  ? String(p.category).slice(0, 100)
+                  : String(p.name).slice(0, 100),
+              value: field === "id" ? p.id : field === "category" ? p.category : p.name
+            }))
+          }
+        });
       }
     }
 
