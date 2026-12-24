@@ -47,3 +47,23 @@
 - [ ] Produktdetailseite und gemeinsames Header-/Navigationslayout auf Desktop und Mobilgeräten live testen.
 - [ ] Produktkauf- und Downloadablauf fertigstellen und testen.
 - [ ] Discord-Shop-Bot und Supabase-Funktionen Ende-zu-Ende testen.
+
+
+## Weitere geplante Website-Funktionen
+
+- [ ] **NEXORA AI Assistant als schwebender Button**
+  - Runder, schwebender Button unten rechts auf den Website-Seiten.
+  - Beim Anklicken öffnet sich ein kompakter AI-Chat direkt auf der Website.
+  - Chat-Fenster im NEXORA-Design, mobilfreundlich und jederzeit schließbar.
+  - Später mit einer geeigneten KI-Schnittstelle verbinden; keine API-Schlüssel im Frontend hinterlegen.
+
+- [ ] **Support schnell erreichbar machen**
+  - Support-Einstieg auch im AI-Chat bzw. über den schwebenden Button anbieten.
+  - Nutzer bei Bedarf zum geplanten NEXORA-Ticketbereich weiterleiten.
+  - AI-Assistent darf keine Support-Tickets als erfolgreich erstellt ausgeben, bevor das Backend dies bestätigt.
+
+- [ ] **NEXORA Update-/Changelog-Bereich**
+  - Eigener Bereich für größere Website-, Shop- und System-Updates.
+  - Pro Eintrag Datum, Versionsnummer, Titel und verständliche Beschreibung der Änderungen.
+  - Größere Updates optisch hervorheben; kleinere Änderungen optional gruppieren.
+  - Später möglichst einfach pflegbar, ohne jedes Mal das komplette Frontend ändern zu müssen.
