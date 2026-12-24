@@ -922,55 +922,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
         <input type="text" id="productSearch" placeholder="Kategorien durchsuchen ...">
     </div>
 
-    <div class="product-grid" id="productGrid">
-
-        <!-- VERFÜGBAR: BLAU / VIOLETT -->
-        <article class="product-card status-available" data-search="custom fivem scripts fivem scripts">
-            <div class="card-icon">🎮</div>
-
-            <h3 class="card-title">Custom FiveM Scripts</h3>
-
-            <p class="card-description">
-                Entdecke ausgewählte FiveM Scripts, einzigartige Systeme
-                und hochwertige Erweiterungen für deinen Server.
-            </p>
-
-            <div class="card-bottom">
-                <span class="product-status">
-                    <span class="status-dot"></span>
-                    HOST VERFÜGBAR
-                </span>
-
-                <a href="fivem.html" class="card-button">
-                    ENTDECKEN <span>→</span>
-                </a>
-            </div>
-        </article>
-
-        <!-- UPDATING: ORANGE / GOLD -->
-        <article class="product-card status-updating" data-search="more categories weitere kategorien coming soon">
-            <div class="card-icon">✨</div>
-
-            <h3 class="card-title">More Categories</h3>
-
-            <p class="card-description">
-                Weitere Kategorien und digitale Ressourcen sind bereits in
-                Arbeit. Freue dich auf kommende Erweiterungen.
-            </p>
-
-            <div class="card-bottom">
-                <span class="product-status">
-                    <span class="status-dot"></span>
-                    UPDATING
-                </span>
-
-                <span class="card-button disabled">
-                    COMING SOON
-                </span>
-            </div>
-        </article>
-
-    </div>
+    <div class="product-grid" id="productGrid" aria-live="polite"></div>>
 
     <section class="discord-section">
         <h2>Werde Teil von NEXORA.</h2>
@@ -992,22 +944,44 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 </footer>
 
 <script>
-/* LIVE CATEGORY SEARCH */
+/* LIVE CATEGORIES FROM PUBLISHED SHOP PRODUCTS */
+const PRODUCTS_API = "https://mlreatvptjygwqzfhkjl.supabase.co/functions/v1/public-products";
 const searchInput = document.getElementById("productSearch");
-const productCards = document.querySelectorAll(".product-card");
-
-searchInput.addEventListener("input", function () {
-    const search = this.value.toLowerCase().trim();
-
-    productCards.forEach(card => {
-        const content = (
-            card.innerText + " " + card.dataset.search
-        ).toLowerCase();
-
-        card.style.display = content.includes(search) ? "flex" : "none";
-    });
+const productGrid = document.getElementById("productGrid");
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const categorySlug = value => encodeURIComponent(String(value || "").trim());
+function renderCategoryCards(products) {
+  const groups = new Map();
+  products.forEach(product => {
+    const name = String(product.category || "Weitere Produkte").trim();
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(product);
+  });
+  const categories = [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],"de"));
+  productGrid.innerHTML = "";
+  if (!categories.length) {
+    productGrid.innerHTML = '<div class="empty-state show"><div class="empty-icon">✦</div><h3>Demnächst mehr von NEXORA</h3><p>Aktuell sind noch keine veröffentlichten Produkte im Shop. Neue Produkte erscheinen hier automatisch, sobald sie im Discord-Shop freigegeben wurden.</p></div>';
+    return;
+  }
+  categories.forEach(([name, items]) => {
+    const card = document.createElement("article");
+    card.className = "product-card status-available";
+    card.dataset.search = (name + " " + items.map(p=>p.name+" "+p.description).join(" ")).toLowerCase();
+    card.innerHTML = '<div class="card-icon">✦</div><h3 class="card-title">'+escapeHtml(name)+'</h3><p class="card-description">'+items.length+' veröffentlichte '+(items.length===1?'Ressource':'Ressourcen')+' in dieser Produktlinie. Öffne die Kategorie, um alle Produkte zu entdecken.</p><div class="card-bottom"><span class="product-status"><span class="status-dot"></span> '+items.length+' PRODUKT'+(items.length===1?'':'E')+'</span><a href="fivem.html?category='+categorySlug(name)+'" class="card-button">PRODUKTE ANSEHEN <span>→</span></a></div>';
+    productGrid.appendChild(card);
+  });
+}
+let categories = [];
+searchInput.addEventListener("input", () => {
+  const term = searchInput.value.toLowerCase().trim();
+  productGrid.querySelectorAll(".product-card").forEach(card => {
+    card.style.display = card.dataset.search.includes(term) ? "flex" : "none";
+  });
 });
-</script>
+fetch(PRODUCTS_API, {headers:{"Accept":"application/json"}})
+  .then(response => { if(!response.ok) throw new Error("Shop konnte nicht geladen werden."); return response.json(); })
+  .then(data => { categories = data.products || []; renderCategoryCards(categories); })
+  .catch(() => { productGrid.innerHTML = '<div class="empty-state show"><div class="empty-icon">⚠</div><h3>Produkte gerade nicht erreichbar</h3><p>Bitte lade die Seite später erneut.</p></div>'; });</script>
 
 <script type="module" src="auth.js"></script>
 <script>
