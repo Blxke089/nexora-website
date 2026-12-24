@@ -2,38 +2,45 @@
 
 ## Support-System (geplant)
 
-- [ ] **Eigene Support-Seite auf der NEXORA-Website**
-  - Einheitliches NEXORA-Design und derselbe Header wie auf der Startseite.
-  - Support-Formular mit Betreff, Kategorie, Nachricht und optionalen Anhängen.
-  - Angemeldete Nutzer werden automatisch zugeordnet; Gäste können optional Kontaktangaben hinterlassen.
-  - Nach dem Absenden eine Ticketnummer und eine Bestätigung anzeigen.
+### Website: Support-Bereich wie ein eigener Shop-Bereich
+- [ ] **Eigenen Menüpunkt „Support“ in die einheitliche NEXORA-Headerleiste aufnehmen** – neben „Produkte“, auf allen relevanten Seiten.
+- [ ] Eigene Support-Übersichtsseite mit „Meine Tickets“, Ticket erstellen und Statusübersicht.
+- [ ] Eigenständige Ticket-Detailseite pro Ticket (z. B. `/ticket.html?id=...`) – am Aufbau des Referenz-Screenshots orientiert:
+  - Ticketnummer, Betreff, Kategorie/Abteilung, Erstellungsdatum, letzte Antwort und Status-Badge.
+  - Hinweis-/Statusbanner, z. B. „Ticket erstellt“, „Wartet auf dich“ oder „In Bearbeitung“.
+  - Bereich „Ursprüngliche Anfrage“ mit Name, Zeitstempel und Nachricht.
+  - Chronologischer Antwortverlauf mit Support-Mitarbeiter, Rolle/Name, Zeitstempel und Nachrichten.
+  - Antwort-Editor mit optionalen Anhängen und „Antwort senden“.
+  - Nutzer kann Ticket als gelöst markieren; Support kann es schließen oder wieder öffnen.
+- [ ] Ticket-Erstellungsformular mit Betreff, Kategorie, ausführlicher Problembeschreibung und optionalen Anhängen.
+- [ ] Angemeldete NEXORA-Nutzer automatisch zuordnen; nach dem Erstellen Ticketnummer und Bestätigung anzeigen.
+- [ ] Alle Support-Seiten verwenden den NEXORA-Look (Blau/Violett/Cyan) und exakt dieselbe Header-/Navigationsstruktur wie die Startseite; responsive für Desktop und Mobilgeräte.
 
-- [ ] **Discord-Anbindung**
-  - Neue Support-Anfragen automatisch in einen privaten Discord-Supportbereich bzw. Support-Kanal senden.
-  - Ticketdaten übersichtlich als Embed mit Ticketnummer, Nutzer, Kategorie, Betreff, Nachricht und Zeitstempel anzeigen.
-  - Keine vertraulichen Ticketinhalte in öffentliche Kanäle posten.
+### Discord: Benachrichtigung und Ticket-Bearbeitung
+- [ ] Bei jedem neuen Ticket automatisch eine Nachricht in einem privaten Discord-Support-Kanal posten.
+- [ ] Discord-Nachricht enthält Ticketnummer, Ersteller (NEXORA-Account/Discord-Verknüpfung), Betreff, Kategorie, vollständige Problembeschreibung, Erstellungszeit und aktuellen Status.
+- [ ] In der Discord-Nachricht zwei direkte Aktionen/Links bereitstellen:
+  - **„Ticket claimen“** – weist das Ticket dem klickenden Support-Mitarbeiter zu und aktualisiert den Status.
+  - **„Ticket öffnen“** – öffnet genau die Ticket-Detailseite auf der NEXORA-Website, damit das Team dort den Verlauf lesen und antworten kann.
+- [ ] Nach Claim wird in Discord sichtbar, wer das Ticket übernommen hat; doppelte Claims verhindern bzw. kontrolliert neu zuweisen.
+- [ ] Antworten, die Support-Mitarbeiter auf der Website schreiben, werden im Discord-Ticket-Thread/Kanal gemeldet.
+- [ ] Optional auch Antworten aus Discord als Ticket-Antwort speichern und auf der Website anzeigen.
 
-- [ ] **Discord-Ticketverwaltung als Terminal-/Command-Center**
-  - Slash-Commands zum Auflisten und Öffnen von Tickets.
-  - Tickets claimen und wieder freigeben.
-  - Status verwalten: Offen, In Bearbeitung, Wartet auf Nutzer, Gelöst / Geschlossen.
-  - Interne Notizen für das Team.
-  - Antworten an den Nutzer direkt über Discord senden und auf der Website im Ticketverlauf speichern.
-  - Ticket schließen und bei Bedarf wieder öffnen.
-  - Aktionen mit Bearbeiter und Zeitstempel protokollieren.
+### Support-Team: Ticket-Konsole
+- [ ] Discord-Slash-Commands zum Auflisten, Suchen und Öffnen von Tickets.
+- [ ] Tickets claimen, freigeben und einem anderen Mitarbeiter zuweisen.
+- [ ] Status verwalten: Offen, In Bearbeitung, Wartet auf Nutzer, Gelöst / Geschlossen.
+- [ ] Interne Notizen, die nur das Support-Team sehen kann.
+- [ ] Bearbeiter, Statuswechsel und Antworten mit Zeitstempel protokollieren.
 
-- [ ] **Backend und Sicherheit**
-  - Tickets und Nachrichten dauerhaft in Supabase speichern.
-  - Private Admin-/Support-Berechtigungen über Discord-Rollen bzw. erlaubte Discord-User-IDs prüfen.
-  - Supabase Service-Role-Key ausschließlich serverseitig als Secret verwenden.
-  - Serverseitige Validierung, Spam-Schutz und Rate-Limits.
-  - Nutzer dürfen nur ihre eigenen Tickets und Antworten sehen; Support-Team erhält Zugriff gemäß Berechtigung.
-  - Anhänge auf erlaubte Dateitypen und Größen begrenzen.
-
-- [ ] **Verknüpfung Website ↔ Discord**
-  - Neue Website-Tickets erscheinen automatisch im Discord-Supportbereich.
-  - Discord-Antworten und Statusänderungen werden im Website-Ticketverlauf sichtbar.
-  - Nutzer erhalten eine Bestätigung bzw. Statusmeldung, wenn auf ihr Ticket geantwortet oder es aktualisiert wird.
+### Backend und Sicherheit
+- [ ] Tickets und Nachrichten dauerhaft in Supabase speichern.
+- [ ] Support-Team-Zugriff über erlaubte Discord-Rollen bzw. Discord-User-IDs prüfen.
+- [ ] Supabase Service-Role-Key ausschließlich serverseitig als Secret verwenden.
+- [ ] Serverseitige Validierung, Spam-Schutz und Rate-Limits.
+- [ ] Nutzer dürfen nur eigene Tickets und Antworten sehen; Support-Team erhält Zugriff gemäß Berechtigung.
+- [ ] Anhänge auf erlaubte Dateitypen und Größen begrenzen.
+- [ ] Private Ticketdaten niemals in öffentliche Discord-Kanäle posten.
 
 ## Weitere Shop-Arbeiten
 
