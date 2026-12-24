@@ -3,8 +3,15 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
-function hexToBytes(hex: string) {
-  if (!/^[0-9a-f]{128}$/i.test(hex)) throw new Error("Invalid signature");
+function hexToBytes(hex: string, expectedLength: number) {
+  if (hex.length !== expectedLength * 2 || !new RegExp(`^[0-9a-f]{${expectedLength * 2}}import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+
+, "i").test(hex)) {
+    throw new Error("Invalid hexadecimal value");
+  }
   return new Uint8Array(hex.match(/.{2}/g)!.map((byte) => parseInt(byte, 16)));
 }
 
@@ -16,8 +23,8 @@ async function verifyDiscordRequest(request: Request, rawBody: string) {
   const age = Math.abs(Date.now() / 1000 - Number(timestamp));
   if (age > 300) return false;
   try {
-    const key = await crypto.subtle.importKey("raw", hexToBytes(publicKey), { name: "Ed25519" }, false, ["verify"]);
-    return await crypto.subtle.verify({ name: "Ed25519" }, key, hexToBytes(signature), new TextEncoder().encode(timestamp + rawBody));
+    const key = await crypto.subtle.importKey("raw", hexToBytes(publicKey, 32), { name: "Ed25519" }, false, ["verify"]);
+    return await crypto.subtle.verify({ name: "Ed25519" }, key, hexToBytes(signature, 64), new TextEncoder().encode(timestamp + rawBody));
   } catch {
     return false;
   }
