@@ -54,14 +54,38 @@ Deno.serve(async (request) => {
       const addSub = interaction.data.options?.find((item: any) => item.name === "add");
       const categoryOption = addSub?.options?.find((item: any) => item.name === "category");
       const query = String(categoryOption?.value || "").trim().toLowerCase();
-      const { data, error } = await db.from("products").select("category").eq("status", "published").order("created_at", { ascending: false }).limit(500);
+      const { data, error } = await db.from("shop_categories").select("name").order("name", { ascending: true }).limit(500);
       if (error) throw error;
-      const categories = [...new Set((data || []).map((item: any) => String(item.category || "").trim()).filter(Boolean))] as string[];
-      const matches = categories.filter((category) => category.toLowerCase().includes(query)).slice(0, 24);
-      if (query && !categories.some((category) => category.toLowerCase() === query) && !matches.some((category) => category.toLowerCase() === query)) {
-        matches.unshift(query);
+      const categories = (data || []).map((item: any) => String(item.name || "").trim()).filter(Boolean);
+      const matches = categories.filter((category) => category.toLowerCase().includes(query)).slice(0, 25);
+      return response({ type: 8, data: { choices: matches.map((category) => ({ name: category, value: category })) } });
+    }
+
+    if (interaction.type === 2 && interaction.data?.name === "category") {
+      const sub = interaction.data.options?.[0];
+      if (sub?.name === "list") {
+        const { data, error } = await db.from("shop_categories").select("name,created_at").order("name", { ascending: true });
+        if (error) throw error;
+        const lines = (data || []).map((item: any) => `📁 **${item.name}**`);
+        return response({ type: 4, data: { content: lines.join("\\n") || "Noch keine Kategorien vorhanden.", flags: ephemeral } });
       }
-      return response({ type: 8, data: { choices: matches.slice(0, 25).map((category) => ({ name: categories.includes(category) ? category : `+ Neue Kategorie: ${category}`, value: category })) } });
+      if (sub?.name === "create") {
+        const name = String(option(sub.options || [], "name")?.value || "").trim();
+        if (name.length < 2 || name.length > 50) throw new Error("Kategorienamen müssen 2 bis 50 Zeichen lang sein.");
+        const { data, error } = await db.from("shop_categories").insert({ name, created_by_discord_id: actor }).select("name").single();
+        if (error?.code === "23505") throw new Error("Diese Kategorie existiert bereits.");
+        if (error) throw error;
+        return response({ type: 4, data: { content: `✅ Kategorie **${data.name}** erstellt. Sie erscheint jetzt auf der Website und bei /product add.`, flags: ephemeral } });
+      }
+      if (sub?.name === "delete") {
+        const name = String(option(sub.options || [], "name")?.value || "").trim();
+        const { count, error: countError } = await db.from("products").select("id", { count: "exact", head: true }).eq("category", name);
+        if (countError) throw countError;
+        if ((count || 0) > 0) throw new Error("Diese Kategorie enthält noch Produkte. Verschiebe oder lösche diese zuerst.");
+        const { error } = await db.from("shop_categories").delete().eq("name", name);
+        if (error) throw error;
+        return response({ type: 4, data: { content: `🗑️ Kategorie **${name}** gelöscht.`, flags: ephemeral } });
+      }
     }
 
     if (interaction.type === 2 && interaction.data?.name === "product") {
@@ -78,6 +102,9 @@ Deno.serve(async (request) => {
         if (name.length < 2 || name.length > 90 || category.length < 1 || category.length > 50 || description.length < 1 || description.length > 900 || !Number.isFinite(price) || price < 0 || price > 100000 || !["image/png", "image/jpeg", "image/webp"].includes(image.content_type) || image.size > 8 * 1024 * 1024 || imageUrl.protocol !== "https:" || !["cdn.discordapp.com", "media.discordapp.net"].includes(imageUrl.hostname)) {
           throw new Error("Produktdaten ungültig. Bild: PNG/JPG/WEBP, maximal 8 MB.");
         }
+        const { data: categoryRow, error: categoryError } = await db.from("shop_categories").select("name").eq("name", category).maybeSingle();
+        if (categoryError) throw categoryError;
+        if (!categoryRow) throw new Error("Kategorie nicht gefunden. Erstelle sie zuerst mit /category create oder wähle eine vorhandene Kategorie aus.");
         const { data, error } = await db.from("products").insert({ name, category, description, price, image_url: imageUrl.href, created_by_discord_id: actor, status: "draft" }).select("*").single();
         if (error) throw error;
         return response({ type: 4, data: {
