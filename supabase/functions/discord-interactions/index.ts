@@ -126,6 +126,12 @@ Deno.serve(async (request) => {
       const subcommand = (interaction.data.options || []).find((item: any) => ["delete", "edit"].includes(item.name));
       const focused = (subcommand?.options || []).find((item: any) => item.focused);
       const query = String(focused?.value || "").trim().toLowerCase();
+      if (focused?.name === "top_category") {
+        const { data, error } = await db.from("shop_top_categories").select("id,name").order("sort_order", { ascending: true }).limit(500);
+        if (error) return response({ type: 8, data: { choices: [] } });
+        const matches = (data || []).filter((item: any) => !query || item.name.toLowerCase().includes(query)).slice(0, 25);
+        return response({ type: 8, data: { choices: matches.map((item: any) => ({ name: item.name.slice(0, 100), value: item.id })) } });
+      }
       const { data, error } = await db.from("shop_categories").select("name").order("name", { ascending: true }).limit(500);
       if (error) {
         console.error("Category autocomplete failed:", error);
