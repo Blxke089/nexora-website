@@ -174,8 +174,6 @@ Deno.serve(async (request) => {
         return response({ type: 4, data: { content: lines.join("\n") || "Noch keine Produkte vorhanden.", flags: ephemeral } });
       }
       if (["publish", "unpublish", "delete"].includes(sub?.name)) {
-        const id = String(option(sub.options || [], "id")?.value || "");
-        if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) throw new Error("Ungültige Produkt-ID.");
         if (sub.name === "delete") {
           const nameQuery = String(option(sub.options || [], "name")?.value || "").trim().toLowerCase();
           const idQuery = String(option(sub.options || [], "id")?.value || "").trim().toLowerCase();
@@ -198,6 +196,8 @@ Deno.serve(async (request) => {
           if (error) throw error;
           return response({ type: 4, data: { content: `🗑️ **${match.name}** aus **${match.category}** wurde gelöscht.\\nProduct ID: ${match.id}`, flags: ephemeral } });
         }
+        const id = String(option(sub.options || [], "id")?.value || "");
+        if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) throw new Error("Ungültige Produkt-ID.");
         const status = sub.name === "publish" ? "published" : "unpublished";
         const patch = { status, updated_at: new Date().toISOString(), ...(status === "published" ? { published_at: new Date().toISOString() } : {}) };
         const { data, error } = await db.from("products").update(patch).eq("id", id).select("name").single();
