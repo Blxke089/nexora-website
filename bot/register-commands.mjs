@@ -15,7 +15,7 @@ const product = {
       { type: 11, name: "image", description: "Produktbild (PNG, JPG oder WEBP)", required: true }
     ]},
     { type: 1, name: "list", description: "Produkte und Status anzeigen" },
-    ...["publish", "unpublish", "delete"].map((name) => ({ type: 1, name, description: name === "publish" ? "Produkt veröffentlichen" : name === "unpublish" ? "Produkt aus dem Shop nehmen" : "Produkt endgültig löschen", options: [{ type: 3, name: "id", description: "Produkt-ID (UUID)", required: true }] }))
+    ...["publish", "unpublish", "delete"].map((name) => ({ type: 1, name, description: name === "publish" ? "Produkt veröffentlichen" : name === "unpublish" ? "Produkt aus dem Shop nehmen" : "Produkt endgültig löschen", options: [{ type: 3, name: "id", description: "Produkt anhand Name und Kategorie auswählen", required: true, autocomplete: true }] }))
   ]
 };
 const category = {
