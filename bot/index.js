@@ -71,7 +71,7 @@ client.on("interactionCreate", async interaction => {
       const [verb, productId, ownerId] = interaction.customId.split(":");
       if (ownerId !== interaction.user.id) return interaction.reply({ content: "Diese Vorschau gehört einem anderen Admin.", ephemeral: true });
       if (verb === "cancel") {
-        await interaction.update({ content: "Entwurf verworfen. Es wurde nichts veröffentlicht.", embeds: [], components: [] });
+        await interaction.update({ content: "Vorschau geschlossen. Der Entwurf bleibt unveröffentlicht gespeichert.", embeds: [], components: [] });
         return;
       }
       if (verb === "confirm") {
@@ -104,7 +104,7 @@ client.on("interactionCreate", async interaction => {
       });
       const row = new ActionRowBuilder().addComponents(
         new ButtonBuilder().setCustomId(`confirm:${created.product.id}:${interaction.user.id}`).setLabel("Veröffentlichen").setStyle(ButtonStyle.Success),
-        new ButtonBuilder().setCustomId(`cancel:${created.product.id}:${interaction.user.id}`).setLabel("Entwurf behalten / abbrechen").setStyle(ButtonStyle.Secondary)
+        new ButtonBuilder().setCustomId(`cancel:${created.product.id}:${interaction.user.id}`).setLabel("Abbrechen").setStyle(ButtonStyle.Secondary)
       );
       await interaction.editReply({ content: "Bitte prüfe die Vorschau. Erst nach deiner Bestätigung wird das Produkt im Shop sichtbar.", embeds: [preview(created.product)], components: [row] });
     } else if (sub === "list") {
