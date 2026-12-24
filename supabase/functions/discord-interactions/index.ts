@@ -69,7 +69,7 @@ Deno.serve(async (request) => {
         return response({ type: 4, data: {
           flags: ephemeral,
           content: "Bitte prüfe die Vorschau. Erst nach deiner Bestätigung wird das Produkt veröffentlicht.",
-          embeds: [{ color: 0x916bff, title: data.name, description: data.description, fields: [{ name: "Kategorie", value: data.category, inline: true }, { name: "Preis", value: euro(Number(data.price)), inline: true }, { name: "Status", value: "Entwurf – noch nicht im Shop", inline: true }, { name: "Produkt-ID", value: data.id }], image: { url: data.image_url }, footer: { text: "NEXORA Shop • Vorschau vor Veröffentlichung" } }],
+          embeds: [{ color: 0x916bff, title: data.name, description: data.description, fields: [{ name: "Kategorie", value: data.category, inline: true }, { name: "Preis", value: euro(Number(data.price)), inline: true }, { name: "Status", value: "Entwurf – noch nicht im Shop", inline: true }, { name: "Eingestellt von", value: `<@${actor}>`, inline: true }, { name: "Produkt-ID", value: data.id }], image: { url: data.image_url }, footer: { text: "NEXORA Shop • Vorschau vor Veröffentlichung" } }],
           components: [{ type: 1, components: [{ type: 2, style: 3, label: "Veröffentlichen", custom_id: `confirm:${data.id}:${actor}` }, { type: 2, style: 2, label: "Abbrechen", custom_id: `cancel:${data.id}:${actor}` }] }]
         }});
       }
@@ -100,9 +100,14 @@ Deno.serve(async (request) => {
       if (ownerId !== actor) return response({ type: 4, data: { content: "Diese Vorschau gehört einem anderen Admin.", flags: ephemeral } });
       if (action === "cancel") return response({ type: 7, data: { content: "Vorschau geschlossen. Der Entwurf bleibt gespeichert.", embeds: [], components: [] } });
       if (action === "confirm" && /^[0-9a-f-]{36}$/i.test(id)) {
-        const { data, error } = await db.from("products").update({ status: "published", published_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", id).eq("status", "draft").select("name").single();
+        const { data, error } = await db.from("products").update({ status: "published", published_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", id).eq("status", "draft").select("id,name,category,created_by_discord_id").single();
         if (error) throw error;
-        return response({ type: 7, data: { content: `✅ **${data.name}** wurde veröffentlicht.`, embeds: [], components: [] } });
+        const productUrl = `https://blxke089.github.io/nexora-website/fivem.html?product=${encodeURIComponent(data.id)}`;
+        return response({ type: 7, data: {
+          content: `✅ **${data.name}** wurde veröffentlicht.\n**Eingestellt von:** <@${data.created_by_discord_id}>\n**Produkt-ID:** \`${data.id}\`\n**Direkt zum Produkt:** ${productUrl}`,
+          embeds: [{ color: 0x35d9a1, title: data.name, description: `Produktlinie: **${data.category}**`, fields: [{ name: "Produkt-ID", value: data.id }, { name: "Eingestellt von", value: `<@${data.created_by_discord_id}>` }, { name: "Produktseite", value: `[Jetzt ansehen](${productUrl})` }], footer: { text: "NEXORA Shop • Erfolgreich veröffentlicht" } }],
+          components: []
+        } });
       }
     }
     return response({ type: 4, data: { content: "Unbekannter Befehl.", flags: ephemeral } });
