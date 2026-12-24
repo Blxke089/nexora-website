@@ -952,10 +952,7 @@ const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&
 const categorySlug = value => encodeURIComponent(String(value || "").trim());
 function renderCategoryCards(categories) {
   productGrid.innerHTML = "";
-  if (!categories.length) {
-    productGrid.innerHTML = '<div class="empty-state show"><div class="empty-icon">✦</div><h3>Noch keine Kategorien vorhanden</h3><p>Neue Kategorie-Ordner kannst du direkt im Discord mit /category create anlegen. Sie erscheinen anschließend automatisch hier.</p></div>';
-    return;
-  }
+  if (!categories.length) return;
   categories.forEach(category => {
     const card = document.createElement("article");
     card.className = "product-card status-available";
