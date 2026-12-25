@@ -221,6 +221,23 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 
 
 .account-products{display:grid;gap:12px}.account-product{display:flex;align-items:center;gap:14px;padding:13px;border:1px solid #718fff26;border-radius:15px;background:linear-gradient(120deg,#101a32d9,#111426b8);transition:border-color .2s,transform .2s}.account-product:hover{transform:translateY(-2px);border-color:#81a7ff70}.account-product-image{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;overflow:hidden;border-radius:13px;background:linear-gradient(135deg,#579bff25,#a36aff25);color:#b9d1ff;font-size:23px}.account-product-image img{width:100%;height:100%;object-fit:cover}.account-product-info{display:grid;gap:4px;min-width:0;flex:1}.account-product-category{color:#8fbaff;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.account-product-info strong{font-size:13px}.account-product-info p{color:#aab6d1;font-size:11px;line-height:1.5;overflow-wrap:anywhere}.account-product-download{flex:0 0 auto;padding:11px 13px;border:1px solid #7ba7ff45;border-radius:10px;background:linear-gradient(110deg,#388cff,#824aff);color:#fff;font:800 11px Inter,sans-serif;cursor:pointer}.account-product-download:disabled{opacity:.55;cursor:wait}@media(max-width:560px){.account-product{align-items:flex-start;flex-wrap:wrap}.account-product-info{min-width:calc(100% - 78px)}.account-product-download{margin-left:72px}}
+
+/* ACCOUNT DASHBOARD REFINEMENT */
+.account-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.summary-card{display:flex;align-items:center;gap:14px;min-width:0;padding:17px 19px;border:1px solid rgba(142,169,255,.18);border-radius:18px;background:linear-gradient(135deg,rgba(20,32,61,.9),rgba(10,16,34,.92));box-shadow:0 12px 35px #0003}
+.summary-icon{display:grid;place-items:center;flex:0 0 43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#579bff25,#a36aff25);border:1px solid #8e9dff35;color:#a9c8ff;font-size:19px}
+.summary-card div{display:grid;gap:4px;min-width:0}
+.summary-card small{color:#8fa4cc;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.summary-card strong{color:#f3f6ff;font-size:16px;overflow-wrap:anywhere}
+.summary-card p{color:#8e9dbb;font-size:10px}
+.download-heading{align-items:flex-end}
+.download-heading .account-kicker{margin:0 0 9px}
+.download-heading h3{margin:0 0 7px}
+.download-heading .muted{max-width:470px}
+.account-product-date{display:block;color:#8495b7;font-size:10px;margin-top:3px}
+.account-product-download{white-space:nowrap}
+@media(max-width:760px){.account-summary{grid-template-columns:1fr;gap:9px}.summary-card{padding:14px 16px}.download-heading{align-items:flex-start}}
+
 </style>
 <link rel="canonical" href="https://blxke089.github.io/nexora-website/profile.html">
 <meta property="og:url" content="https://blxke089.github.io/nexora-website/profile.html">
@@ -254,7 +271,12 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 <main>
 <span class="eyebrow">NEXORA ACCOUNT</span>
 <h1>Mein Konto.</h1>
-<p class="intro">Verwalte hier deine Kontodaten, verbinde Discord und behalte deine Downloads im Blick.</p>
+<p class="intro">Dein persönlicher Bereich für Kontodaten, Discord-Verknüpfung und deine letzten Aktivitäten bei NEXORA.</p>
+<div class="account-summary" aria-label="Kontoübersicht">
+  <article class="summary-card"><span class="summary-icon">✦</span><div><small>KONTOSTATUS</small><strong>Aktiv</strong><p>Dein NEXORA-Konto</p></div></article>
+  <article class="summary-card"><span class="summary-icon">◈</span><div><small>DISCORD</small><strong id="summaryDiscord">Wird geprüft …</strong><p>Community-Verknüpfung</p></div></article>
+  <article class="summary-card"><span class="summary-icon">⇩</span><div><small>LETZTE DOWNLOADS</small><strong id="summaryDownloads">0</strong><p>Auf diesem Gerät erfasst</p></div></article>
+</div>
 <div id="profileLoading" class="panel">Dein Konto wird geladen …</div>
 <div id="profileContent" hidden>
 <div class="profile-grid">
@@ -274,21 +296,21 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 </section>
 <section class="panel downloads-panel">
 <div class="download-heading">
-  <div><h3>Meine Downloads</h3><p class="muted">Alle deine freigeschalteten NEXORA-Produkte an einem Ort.</p></div>
-  <span class="download-count" id="downloadCount">0 PRODUKTE</span>
+  <div><span class="account-kicker"><span>DEINE AKTIVITÄT</span><span>DOWNLOAD-VERLAUF</span></span><h3>Zuletzt heruntergeladen</h3><p class="muted">Hier erscheinen nur Produkte, deren Download du über dein Konto gestartet hast.</p></div>
+  <span class="download-count" id="downloadCount">0 DOWNLOADS</span>
 </div>
 <div class="download-tools">
   <label class="download-search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.65 13.39l4.23 4.23 1.42-1.42-4.23-4.23A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
-    <input id="downloadSearch" type="search" placeholder="Downloads durchsuchen …" autocomplete="off" aria-label="Downloads durchsuchen">
+    <input id="downloadSearch" type="search" placeholder="Letzte Downloads durchsuchen …" autocomplete="off" aria-label="Downloads durchsuchen">
   </label>
-  <button class="download-filter" type="button" id="downloadFilter" aria-label="Downloadstatus">Alle Produkte</button>
+  
 </div>
 <div id="accountProducts" class="account-products">
-  <div class="download-empty" id="downloadEmpty"><div class="empty-icon" aria-hidden="true">⇩</div><div><strong>Produkte werden geladen …</strong><p>Deine verfügbaren NEXORA-Produkte erscheinen hier.</p></div></div>
+  <div class="download-empty" id="downloadEmpty"><div class="empty-icon" aria-hidden="true">⇩</div><div><strong>Produkte werden geladen …</strong><p>Deine zuletzt heruntergeladenen Produkte werden hier angezeigt.</p></div></div>
 </div>
 <p class="notice" id="downloadNotice" aria-live="polite"></p>
-<div class="download-hint"><div class="download-hint-icon">✧</div><div><b>Deine NEXORA-Bibliothek.</b><br>Kostenlose Produkte kannst du nach erfolgreicher Login- und Discord-Prüfung direkt herunterladen. Käufe und Bestellhistorie ergänzen wir mit dem Zahlungssystem.</div></div>
+<div class="download-hint"><div class="download-hint-icon">✧</div><div><b>Dein Download-Verlauf.</b><br>Deine letzten Downloads werden auf diesem Gerät gespeichert. Weitere Kontofunktionen und Bestellübersicht ergänzen wir später.</div></div>
 </section>
 </div>
 </div>
@@ -320,6 +342,8 @@ async function loadProfile(){
  document.getElementById("createdAt").textContent=new Date(user.created_at).toLocaleDateString("de-DE");
  const discordStatus=document.getElementById("discordStatus");
  const connectDiscordButton=document.getElementById("connectDiscord");
+ const summaryDiscord=document.getElementById("summaryDiscord");
+ if(summaryDiscord)summaryDiscord.textContent=discordIdentity?"Verbunden":"Nicht verbunden";
  if(discordIdentity){
    discordStatus.innerHTML='<span class="discord-status"><span class="check" aria-hidden="true">✓</span><span>Verbunden'+(discordName?' · <span class="discord-name">'+discordName.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))+'</span>':'')+'</span></span>';
    connectDiscordButton.hidden=true;
@@ -375,17 +399,22 @@ const downloadCount=document.getElementById("downloadCount");
 const publicProductsUrl="https://mlreatvptjygwqzfhkjl.supabase.co/functions/v1/public-products";
 const downloadApi="https://mlreatvptjygwqzfhkjl.supabase.co/functions/v1/download-product";
 let accountProducts=[];
+const RECENT_KEY="nexora_recent_downloads_v1";
+const getRecentDownloads=()=>{try{const value=JSON.parse(localStorage.getItem(RECENT_KEY)||"[]");return Array.isArray(value)?value:[]}catch(_){return[]}};
+const saveRecentDownload=id=>{const current=getRecentDownloads().filter(item=>item.id!==id);current.unshift({id,at:new Date().toISOString()});localStorage.setItem(RECENT_KEY,JSON.stringify(current.slice(0,20)));};
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function renderAccountProducts(){
+ const recent=getRecentDownloads();
  const query=downloadSearch.value.trim().toLowerCase();
- const visible=accountProducts.filter(p=>Number(p.price)===0 && [p.name,p.category,p.description].some(v=>String(v||"").toLowerCase().includes(query)));
- downloadCount.textContent=visible.length+" PRODUKTE";
- document.getElementById("downloadFilter").textContent=query?"Suche aktiv":"Alle Produkte";
+ const recentProducts=recent.map(entry=>({entry,product:accountProducts.find(p=>p.id===entry.id)})).filter(item=>item.product && Number(item.product.price)===0);
+ const visible=recentProducts.filter(({product})=>[product.name,product.category,product.description].some(v=>String(v||"").toLowerCase().includes(query)));
+ downloadCount.textContent=visible.length+" DOWNLOADS";
+ const summary=document.getElementById("summaryDownloads");if(summary)summary.textContent=recentProducts.length;
  if(!visible.length){
-  productsRoot.innerHTML='<div class="download-empty"><div class="empty-icon">⇩</div><div><strong>'+(query?"Keine passenden Produkte":"Noch keine kostenlosen Produkte")+'</strong><p>'+(query?"Ändere deinen Suchbegriff.":"Sobald kostenlose Produkte veröffentlicht sind, erscheinen sie hier in deiner Bibliothek.")+'</p></div></div>';
+  productsRoot.innerHTML='<div class="download-empty"><div class="empty-icon">⇩</div><div><strong>'+(query?"Keine passenden Downloads":"Noch keine Downloads gestartet")+'</strong><p>'+(query?"Ändere deinen Suchbegriff.":"Wenn du ein kostenloses Produkt herunterlädst, findest du es anschließend hier – mit deinem persönlichen Downloadverlauf.")+'</p></div></div>';
   return;
  }
- productsRoot.innerHTML=visible.map(p=>'<article class="account-product"><div class="account-product-image">'+(p.image_url?'<img src="'+escapeHtml(p.image_url)+'" alt="">':'✦')+'</div><div class="account-product-info"><span class="account-product-category">'+escapeHtml(p.category||"NEXORA")+'</span><strong>'+escapeHtml(p.name)+'</strong><p>'+escapeHtml(p.description||"Kostenloses NEXORA-Produkt")+'</p></div><button class="account-product-download" type="button" data-download-product="'+escapeHtml(p.id)+'">Download ↓</button></article>').join("");
+ productsRoot.innerHTML=visible.map(({entry,product:p})=>'<article class="account-product"><div class="account-product-image">'+(p.image_url?'<img src="'+escapeHtml(p.image_url)+'" alt="">':'✦')+'</div><div class="account-product-info"><span class="account-product-category">'+escapeHtml(p.category||"NEXORA")+'</span><strong>'+escapeHtml(p.name)+'</strong><p>'+escapeHtml(p.description||"NEXORA-Produkt")+'</p><span class="account-product-date">Download gestartet · '+new Date(entry.at).toLocaleString("de-DE")+'</span></div><button class="account-product-download" type="button" data-download-product="'+escapeHtml(p.id)+'">Erneut laden ↓</button></article>').join("");
 }
 async function loadAccountProducts(){
  try{
@@ -399,11 +428,6 @@ async function loadAccountProducts(){
  }
 }
 downloadSearch.addEventListener("input",renderAccountProducts);
-document.getElementById("downloadFilter").addEventListener("click",()=>{
- downloadSearch.value="";
- renderAccountProducts();
- downloadSearch.focus();
-});
 productsRoot.addEventListener("click",async event=>{
  const button=event.target.closest("[data-download-product]");
  if(!button)return;
@@ -415,7 +439,7 @@ productsRoot.addEventListener("click",async event=>{
   const response=await fetch(downloadApi,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({product_id:productId})});
   const result=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(result.error||"Download nicht freigegeben.");
-  if(result.redirect_url){location.assign(result.redirect_url);return;}
+  if(result.redirect_url){saveRecentDownload(productId);renderAccountProducts();location.assign(result.redirect_url);return;}
   throw new Error("Für dieses Produkt ist noch kein externer Downloadlink hinterlegt.");
  }catch(error){
   downloadNotice.textContent=error.message||"Download fehlgeschlagen.";
