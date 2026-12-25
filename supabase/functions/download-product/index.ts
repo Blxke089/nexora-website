@@ -77,9 +77,21 @@ Deno.serve(async (req) => {
 
     let fileUrl: URL;
     try { fileUrl = new URL(product.download_url); } catch { return json({ error: "Der Produkt-Downloadlink ist ungültig." }, 500); }
+
+    // MEGA share links are opened directly in the user's browser after all access checks.
+    // The fragment containing the MEGA decryption key is preserved by URL.toString().
+    const isMegaLink = fileUrl.protocol === "https:" &&
+      (fileUrl.hostname === "mega.nz" || fileUrl.hostname === "www.mega.nz");
+    if (isMegaLink) {
+      if (!/^\/(file|folder)\//.test(fileUrl.pathname)) {
+        return json({ error: "Bitte verwende einen gültigen MEGA-Datei- oder Ordnerfreigabelink." }, 400);
+      }
+      return json({ redirect_url: fileUrl.toString(), redirect: true });
+    }
+
     const allowedHosts = new Set(["cdn.discordapp.com", "media.discordapp.net", new URL(supabaseUrl).hostname]);
     if (fileUrl.protocol !== "https:" || !allowedHosts.has(fileUrl.hostname)) {
-      return json({ error: "Der Download muss über Discord-CDN oder den NEXORA-Supabase-Speicher bereitgestellt werden." }, 500);
+      return json({ error: "Bitte verwende einen MEGA-Freigabelink oder einen unterstützten NEXORA-Downloadlink." }, 500);
     }
 
     const fileResponse = await fetch(fileUrl, { redirect: "manual" });
