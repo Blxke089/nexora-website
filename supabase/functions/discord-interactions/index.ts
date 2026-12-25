@@ -381,7 +381,7 @@ Deno.serve(async (request) => {
           } else if (field === "features" || field === "requirements") {
             patch[field] = text ? text.split(",").map((v: string) => v.trim()).filter(Boolean).slice(0, 20) : [];
           } else if (field === "installation_steps") {
-            patch[field] = text ? text.split(/\\n|\\r\\n/).map((v: string) => v.trim()).filter(Boolean).slice(0, 10) : [];
+            patch[field] = text ? text.split(/\r?\n/).map((v: string) => v.trim()).filter(Boolean).slice(0, 10) : [];
           } else {
             patch[field] = text;
           }
