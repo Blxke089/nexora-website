@@ -259,6 +259,24 @@ main{width:min(100% - 48px,1280px);margin:38px auto 110px}
 @media(max-width:900px){.account-hero{padding:38px 32px}.hero-art{transform:scale(.85)}.profile-grid{grid-template-columns:1fr}.extras-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){main{width:calc(100% - 26px);margin:24px auto 70px}.account-hero{grid-template-columns:1fr;padding:30px 23px;border-radius:22px}.account-hero h1{font-size:43px;letter-spacing:-2px}.hero-art{height:180px;width:100%;transform:scale(.78);margin-top:0}.account-subnav{top:58px}.account-summary{grid-template-columns:1fr}.extras-heading{align-items:flex-start;flex-direction:column}.extras-grid,.account-bottom-grid{grid-template-columns:1fr}.extra-card{min-height:205px}.bottom-panel{padding:18px}.panel,.downloads-panel{padding:20px}.account-extras{margin-top:42px}}
 @media(prefers-reduced-motion:reduce){.extra-card,.summary-card,.hero-actions a{transition:none}}
+
+/* REFINED ACCOUNT HEADER + PRACTICAL INFORMATION */
+.account-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:35px;align-items:center;min-height:290px;padding:38px 44px;margin-bottom:16px;border:1px solid #8298c52b;border-radius:20px;background:linear-gradient(112deg,#111b31 0%,#10172a 58%,#17182d 100%);box-shadow:0 18px 55px #0003;overflow:hidden}
+.account-hero:after{background:linear-gradient(90deg,transparent 65%,#8ca9e509)}
+.hero-breadcrumb{display:flex;gap:10px;align-items:center;margin-bottom:25px;color:#7183a5;font-size:9px;font-weight:800;letter-spacing:1.6px}.hero-breadcrumb a{color:#a7c7f5}.hero-breadcrumb span:last-child{color:#91a1bf}
+.hero-label{color:#8eadd9;font-size:9px;letter-spacing:2px;font-weight:800}
+.account-hero h1{margin:12px 0;font-size:clamp(38px,4.7vw,58px);letter-spacing:-2.7px;line-height:1.04;font-weight:800;color:#f4f6fb}.account-hero h1 span{color:#8bbcff}
+.account-hero p{max-width:570px;color:#aab6cb;font-size:13px;line-height:1.8}
+.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px;color:#8292b0;font-size:10px}.hero-meta span{display:inline-flex;align-items:center;gap:8px}.hero-meta i{width:6px;height:6px;border-radius:50%;background:#67d6aa}
+.hero-side{padding:21px 22px;border:1px solid #9aadd226;border-radius:15px;background:#0a1223a8;box-shadow:inset 0 1px #ffffff08}
+.hero-side-top{display:flex;align-items:center;justify-content:space-between;color:#8094b8;font-size:8px;font-weight:900;letter-spacing:1.7px}.hero-side-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid #8eafff35;border-radius:10px;color:#c5d9ff;font-size:12px;font-weight:900;letter-spacing:0;background:#729cff12}
+.hero-side-line{height:1px;margin:17px 0;background:linear-gradient(90deg,#85aaff50,transparent)}
+.hero-side strong{font-size:19px;line-height:1.45;letter-spacing:-.4px;color:#e8edf8}.hero-side p{margin-top:8px;font-size:10px;line-height:1.7;color:#8999b7}.hero-side>a{display:flex;justify-content:space-between;margin-top:17px;padding-top:13px;border-top:1px solid #ffffff12;color:#a9caff;font-size:10px;font-weight:800}.hero-side>a b{font-size:15px}
+.account-subnav{border-radius:12px;background:#090f1edb}.account-subnav a{font-size:10px}
+.account-extras{margin-top:48px}.extras-heading{margin-bottom:16px}.extras-heading h2{font-size:27px}.account-bottom-grid{grid-template-columns:1fr 1fr;gap:13px}.bottom-panel{min-height:170px;padding:21px;border-radius:16px;background:linear-gradient(135deg,#111b31,#0c1325);border-color:#8298c51e}.bottom-panel h3{font-size:14px}.bottom-panel p{max-width:520px;font-size:10px;line-height:1.8;color:#9eabc3}.bottom-icon{border-radius:11px}
+.info-pill{display:inline-flex;margin-top:13px;padding:7px 10px;border:1px solid #8ba9df30;border-radius:20px;color:#a8c7ef;font-size:8px;font-weight:800}.help-link{display:inline-flex;gap:18px;margin-top:13px;color:#a9caff;font-size:10px;font-weight:850}.help-link b{font-size:14px}
+@media(max-width:850px){.account-hero{grid-template-columns:1fr;gap:22px;padding:30px}.hero-side{max-width:100%}}
+@media(max-width:620px){.account-hero{padding:25px 21px;border-radius:17px}.account-hero h1{font-size:39px;letter-spacing:-1.8px}.hero-breadcrumb{margin-bottom:20px}.hero-meta{gap:12px;flex-direction:column}.account-bottom-grid{grid-template-columns:1fr}.bottom-panel{min-height:0;padding:18px}}
 </style>
 <link rel="canonical" href="https://blxke089.github.io/nexora-website/profile.html">
 <meta property="og:url" content="https://blxke089.github.io/nexora-website/profile.html">
@@ -291,14 +309,16 @@ main{width:min(100% - 48px,1280px);margin:38px auto 110px}
 </details></div><a class="nav-back" href="index.html">← Zurück zur Startseite</a></nav>
 <main>
 <section class="account-hero">
-  <div class="hero-copy"><span class="hero-label"><i></i> PERSONAL CONTROL CENTER</span>
-    <h1>Dein Bereich.<br><em>Dein NEXORA.</em></h1>
-    <p>Verwalte dein Konto, behalte deine Aktivitäten im Blick und finde alles Wichtige rund um deine NEXORA-Produkte an einem Ort.</p>
-    <div class="hero-actions"><a class="hero-primary" href="categories.html">Shop entdecken <span>↗</span></a><a class="hero-secondary" href="https://discord.gg/UwwzZckFVT" target="_blank" rel="noopener">Community öffnen <span>↗</span></a></div>
+  <div class="hero-copy">
+    <div class="hero-breadcrumb"><a href="index.html">NEXORA</a><span>/</span><span>ACCOUNT</span></div>
+    <span class="hero-label">PERSÖNLICHER BEREICH</span>
+    <h1>Willkommen zurück<span>.</span></h1>
+    <p>Hier findest du deine Kontodaten, deine Discord-Verknüpfung und die Downloads, die du zuletzt gestartet hast.</p>
+    <div class="hero-meta"><span><i></i> Persönliches Konto</span><span>Deine Einstellungen & Aktivitäten</span></div>
   </div>
-  <div class="hero-art" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-core"><span>N</span><small>NEXORA</small></div><b class="float-tag tag-account">✦ ACCOUNT</b><b class="float-tag tag-community">◈ COMMUNITY</b><b class="float-tag tag-download">↓ DOWNLOADS</b></div>
+  <div class="hero-side"><div class="hero-side-top"><span>ACCOUNT CENTER</span><span class="hero-side-mark">NX</span></div><div class="hero-side-line"></div><strong>Alles Wichtige.<br>Direkt im Überblick.</strong><p>Deine Kontoinformationen und dein Downloadverlauf an einem zentralen Ort.</p><a href="#account-details">Kontodaten ansehen <b>↓</b></a></div>
 </section>
-<nav class="account-subnav" aria-label="Kontobereiche"><a class="active" href="#overview">Übersicht</a><a href="#account-details">Mein Konto</a><a href="#recent-downloads">Downloads</a><a href="#account-extras">Mehr entdecken</a></nav>
+<nav class="account-subnav" aria-label="Kontobereiche"><a class="active" href="#overview">Übersicht</a><a href="#account-details">Kontodaten</a><a href="#recent-downloads">Zuletzt heruntergeladen</a><a href="#account-help">Hilfe & Sicherheit</a></nav>
 <div class="account-summary" id="overview" aria-label="Kontoübersicht">
   <article class="summary-card"><span class="summary-icon">✦</span><div><small>KONTOSTATUS</small><strong>Aktiv</strong><p>Dein NEXORA-Konto</p></div></article>
   <article class="summary-card"><span class="summary-icon">◈</span><div><small>DISCORD</small><strong id="summaryDiscord">Wird geprüft …</strong><p>Community-Verknüpfung</p></div></article>
@@ -339,16 +359,13 @@ main{width:min(100% - 48px,1280px);margin:38px auto 110px}
 <p class="notice" id="downloadNotice" aria-live="polite"></p>
 <div class="download-hint"><div class="download-hint-icon">✧</div><div><b>Dein Download-Verlauf.</b><br>Deine letzten Downloads werden auf diesem Gerät gespeichert. Weitere Kontofunktionen und Bestellübersicht ergänzen wir später.</div></div>
 </div>
-<section class="account-extras" id="account-extras">
-  <div class="extras-heading"><div><span class="section-eyebrow">NEXORA SERVICES</span><h2>Alles an einem Ort<span>.</span></h2><p>Die wichtigsten Anlaufstellen für dein nächstes Erlebnis.</p></div><span class="extras-live"><i></i> NEXORA ECOSYSTEM</span></div>
-  <div class="extras-grid">
-    <a class="extra-card extra-shop" href="categories.html"><span class="extra-icon">⌘</span><span class="extra-tag">DISCOVER</span><h3>Produkte entdecken</h3><p>Entdecke neue Tools, Ressourcen und digitale Produkte im NEXORA-Shop.</p><span class="extra-link">Zum Marketplace <b>↗</b></span></a>
-    <a class="extra-card extra-community" href="https://discord.gg/UwwzZckFVT" target="_blank" rel="noopener"><span class="extra-icon">◈</span><span class="extra-tag">COMMUNITY</span><h3>Deine Community</h3><p>Erhalte Hilfe, stelle Fragen und bleibe über Neuigkeiten auf dem Laufenden.</p><span class="extra-link">Discord öffnen <b>↗</b></span></a>
-    <a class="extra-card extra-support" href="https://discord.gg/UwwzZckFVT" target="_blank" rel="noopener"><span class="extra-icon">✳</span><span class="extra-tag">SUPPORT</span><h3>Wir helfen dir</h3><p>Du hast Fragen zu einem Produkt oder deinem Konto? Unser Team hilft dir weiter.</p><span class="extra-link">Support kontaktieren <b>↗</b></span></a>
-  </div>
+<section class="account-extras" id="account-help">
+  <div class="extras-heading"><div><span class="section-eyebrow">KONTOINFORMATIONEN</span><h2>Gut zu wissen<span>.</span></h2><p>Hinweise zu deinem Konto und den geschützten NEXORA-Downloads.</p></div></div>
   <div class="account-bottom-grid">
-    <article class="bottom-panel"><div class="bottom-icon">⌁</div><div><span class="section-eyebrow">ACCOUNT SECURITY</span><h3>Dein Konto bleibt geschützt.</h3><p>Deine Anmeldung und Kontodaten werden über Supabase verwaltet. Für geschützte Downloads prüfen wir zusätzlich deine Discord-Mitgliedschaft.</p><span class="security-pill"><i></i> Login-Schutz aktiv</span></div></article>
-    <article class="bottom-panel"><div class="bottom-icon">✧</div><div><span class="section-eyebrow">COMING TO NEXORA</span><h3>Hier entsteht noch mehr.</h3><p>Bestellungen, gekaufte Produkte, Rechnungen und ein persönliches Support-Center werden mit den nächsten Ausbaustufen ergänzt.</p><span class="coming-pill">Weitere Funktionen in Entwicklung</span></div></article>
+    <article class="bottom-panel"><div class="bottom-icon">⌁</div><div><span class="section-eyebrow">SICHERHEIT</span><h3>Dein Konto ist geschützt.</h3><p>Deine Anmeldung und Kontodaten werden über Supabase verwaltet. Vor einem geschützten Download prüfen wir zusätzlich, ob dein Discord-Konto verbunden ist und Zugriff auf den NEXORA-Server hat.</p><span class="security-pill"><i></i> Anmeldeprüfung aktiv</span></div></article>
+    <article class="bottom-panel"><div class="bottom-icon">↻</div><div><span class="section-eyebrow">DOWNLOADVERLAUF</span><h3>Deine letzten Downloads.</h3><p>Derzeit wird dein Verlauf lokal in diesem Browser gespeichert. Wenn du Browserdaten löschst oder das Gerät wechselst, kann dieser Verlauf verloren gehen.</p><span class="info-pill">Lokal auf diesem Gerät</span></div></article>
+    <article class="bottom-panel"><div class="bottom-icon">?</div><div><span class="section-eyebrow">HILFE & SUPPORT</span><h3>Du brauchst Unterstützung?</h3><p>Bei Fragen zu deinem Konto, einem Download oder einem Produkt erreichst du unser Team über den NEXORA-Discord.</p><a class="help-link" href="https://discord.gg/UwwzZckFVT" target="_blank" rel="noopener">Support kontaktieren <b>↗</b></a></div></article>
+    <article class="bottom-panel"><div class="bottom-icon">⚙</div><div><span class="section-eyebrow">KONTO PFLEGEN</span><h3>Halte deine Daten aktuell.</h3><p>Du kannst deinen Benutzernamen ändern und deinen Discord-Verbindungsstatus direkt oben in deinen Kontoinformationen prüfen.</p><a class="help-link" href="#account-details">Zu deinen Kontodaten <b>↑</b></a></div></article>
   </div>
 </section>
 </div>
