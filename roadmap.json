@@ -1,0 +1,125 @@
+{
+  "updated_at": "2026-12-25T00:41:08.183Z",
+  "items": [
+    {
+      "id": "platform",
+      "title": "NEXORA Plattform & Basis",
+      "description": "Website-Grundstruktur, Navigation, Hosting und zentrale Plattformbereiche.",
+      "icon": "🚀",
+      "status": "done",
+      "order": 10
+    },
+    {
+      "id": "accounts",
+      "title": "Benutzerkonten & Discord-Login",
+      "description": "Anmeldung, Profil-Grundlage und Discord-OAuth.",
+      "icon": "👤",
+      "status": "done",
+      "order": 20
+    },
+    {
+      "id": "catalog",
+      "title": "Shop-Kategorien & Produktkatalog",
+      "description": "Hauptkategorien, Unterkategorien und dynamischer Produktkatalog.",
+      "icon": "🗂️",
+      "status": "done",
+      "order": 30
+    },
+    {
+      "id": "shop-bot",
+      "title": "Discord-Shop-Bot",
+      "description": "Produkte und Kategorien über Discord erstellen, bearbeiten, veröffentlichen und verwalten.",
+      "icon": "🤖",
+      "status": "done",
+      "order": 40
+    },
+    {
+      "id": "product-pages",
+      "title": "Produktdetailseiten",
+      "description": "Einheitliche Produktseiten mit Galerie, Beschreibung, Features, Anforderungen und Installationshinweisen.",
+      "icon": "🛍️",
+      "status": "updating",
+      "order": 50
+    },
+    {
+      "id": "product-editor",
+      "title": "Produktverwaltung erweitern",
+      "description": "Alle Produktinformationen direkt beim Erstellen und Bearbeiten über den Discord-Bot pflegen.",
+      "icon": "🧩",
+      "status": "updating",
+      "order": 60
+    },
+    {
+      "id": "secure-downloads",
+      "title": "Geschützte Produktdownloads",
+      "description": "Login und Discord-Mitgliedschaft serverseitig prüfen und echte Produktdateien sicher ausliefern.",
+      "icon": "🔐",
+      "status": "updating",
+      "order": 70
+    },
+    {
+      "id": "file-upload",
+      "title": "Produktdateien & Upload",
+      "description": "Dateien bequem hochladen, Produkten zuordnen und Downloads zuverlässig bereitstellen.",
+      "icon": "📦",
+      "status": "planned",
+      "order": 80
+    },
+    {
+      "id": "readme-versions",
+      "title": "README & Produktversionen",
+      "description": "Automatische README-Dateien, Versionsnummern und Kompatibilitätsangaben je Produkt.",
+      "icon": "📄",
+      "status": "planned",
+      "order": 90
+    },
+    {
+      "id": "payments",
+      "title": "Zahlungen & Bestellungen",
+      "description": "PayPal-Zahlungen, serverseitige Zahlungsprüfung und automatische Bestellfreigabe.",
+      "icon": "💳",
+      "status": "planned",
+      "order": 100
+    },
+    {
+      "id": "customer-area",
+      "title": "Persönlicher Kundenbereich",
+      "description": "Profil, Produktbibliothek sowie Kauf- und Downloadhistorie.",
+      "icon": "🧑‍💻",
+      "status": "planned",
+      "order": 110
+    },
+    {
+      "id": "support",
+      "title": "Support- & Ticketsystem",
+      "description": "Website-Tickets mit Discord-Benachrichtigungen, Claim-Funktion und synchronisiertem Verlauf.",
+      "icon": "🎫",
+      "status": "planned",
+      "order": 120
+    },
+    {
+      "id": "ai",
+      "title": "NEXORA AI Assistant",
+      "description": "Schwebender KI-Assistent für Produktfragen und Unterstützung auf der Website.",
+      "icon": "✨",
+      "status": "planned",
+      "order": 130
+    },
+    {
+      "id": "changelog",
+      "title": "Changelog & Updates",
+      "description": "Öffentlicher Update-Bereich mit Versionen und nachvollziehbaren Änderungen.",
+      "icon": "📝",
+      "status": "planned",
+      "order": 140
+    },
+    {
+      "id": "quality",
+      "title": "Performance, Sicherheit & Launch-Check",
+      "description": "Mobile- und Desktop-Tests, Ladezeitoptimierung, Sicherheit und vollständiger End-to-End-Test.",
+      "icon": "⚡",
+      "status": "planned",
+      "order": 150
+    }
+  ]
+}
