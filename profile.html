@@ -468,13 +468,6 @@ main{width:min(100% - 48px,1280px);margin:38px auto 110px}
 <p class="notice" id="downloadNotice" aria-live="polite"></p>
 <div class="download-hint"><div class="download-hint-icon">✧</div><div><b>Privater Download-Verlauf.</b><br>Deine letzten Downloads werden getrennt für dein Konto auf diesem Gerät gespeichert.</div><button type="button" class="history-clear" id="clearDownloadHistory">Verlauf löschen</button></div>
 </div>
-<section class="account-extras" id="account-help">
-  <div class="extras-heading"><div><span class="section-eyebrow">KONTOINFORMATIONEN</span><h2>Gut zu wissen<span>.</span></h2><p>Hinweise zu deinem Konto und den geschützten NEXORA-Downloads.</p></div></div>
-  <div class="account-bottom-grid">
-    <article class="bottom-panel"><div class="bottom-icon">⌁</div><div><span class="section-eyebrow">SICHERHEIT</span><h3>Dein Konto ist geschützt.</h3><p>NEXORA prüft deine Anmeldung und die Berechtigung für geschützte Bereiche. Vor einem geschützten Download wird zusätzlich kontrolliert, ob dein Discord-Konto verbunden ist und Zugriff auf den NEXORA-Server hat.</p><span class="security-pill"><i></i> Anmeldeprüfung aktiv</span></div></article>
-    <article class="bottom-panel"><div class="bottom-icon">?</div><div><span class="section-eyebrow">HILFE & SUPPORT</span><h3>Du brauchst Unterstützung?</h3><p>Bei Fragen zu deinem Konto, einem Download oder einem Produkt erreichst du unser Team über den NEXORA-Discord.</p><a class="help-link" href="https://discord.gg/UwwzZckFVT" target="_blank" rel="noopener">Support kontaktieren <b>↗</b></a></div></article>
-  </div>
-</section>
 <section class="panel account-orders" id="account-orders">
   <div class="section-head"><div><span class="section-eyebrow">SHOP AKTIVITÄT</span><h3>Meine Bestellungen</h3><p class="muted">Hier findest du später deine Käufe, Zahlungsstände und Rechnungen.</p></div><span class="section-state">BESTELLÜBERSICHT</span></div>
   <div class="order-empty"><span class="order-empty-icon">▤</span><div><strong>Noch keine Bestellungen vorhanden</strong><p>Deine Bestellübersicht wird automatisch gefüllt, sobald der NEXORA-Checkout und die Zahlungsabwicklung aktiviert sind. Kostenlose Downloads findest du im Downloadverlauf.</p></div></div>
@@ -513,6 +506,7 @@ const SITE_URL="https://blxke089.github.io/nexora-website/";
 const loading=document.getElementById("profileLoading");
 const content=document.getElementById("profileContent");
 const notice=document.getElementById("profileNotice");
+let RECENT_KEY="nexora_recent_downloads_v1";
 const say=(text,error=false)=>{notice.textContent=text;notice.style.color=error?"#ff9caa":"#9ec5ff"};
 async function loadProfile(){
  const {data:{user},error}=await supabase.auth.getUser();
@@ -624,7 +618,6 @@ const downloadCount=document.getElementById("downloadCount");
 const publicProductsUrl="https://mlreatvptjygwqzfhkjl.supabase.co/functions/v1/public-products";
 const downloadApi="https://mlreatvptjygwqzfhkjl.supabase.co/functions/v1/download-product";
 let accountProducts=[];
-let RECENT_KEY="nexora_recent_downloads_v1";
 const getRecentDownloads=()=>{try{const value=JSON.parse(localStorage.getItem(RECENT_KEY)||"[]");return Array.isArray(value)?value:[]}catch(_){return[]}};
 const saveRecentDownload=id=>{const current=getRecentDownloads().filter(item=>item.id!==id);current.unshift({id,at:new Date().toISOString()});localStorage.setItem(RECENT_KEY,JSON.stringify(current.slice(0,20)));};
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
