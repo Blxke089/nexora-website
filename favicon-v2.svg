@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
 <defs>
-  <linearGradient id="ring" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#35e5f5"/>
-    <stop offset=".48" stop-color="#386cff"/>
-    <stop offset="1" stop-color="#c52cff"/>
+  <linearGradient id="disc" x1="13" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#6410b9"/>
+    <stop offset=".52" stop-color="#21065e"/>
+    <stop offset="1" stop-color="#09051e"/>
   </linearGradient>
-  <linearGradient id="mark" x1="38" y1="34" x2="91" y2="94" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#65efff"/>
-    <stop offset=".48" stop-color="#4388ff"/>
-    <stop offset="1" stop-color="#c14cff"/>
+  <linearGradient id="violet" x1="18" y1="100" x2="103" y2="65" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#8b35ff"/>
+    <stop offset="1" stop-color="#bd55ff"/>
   </linearGradient>
 </defs>
-<circle cx="64" cy="64" r="52" fill="none" stroke="url(#ring)" stroke-width="5.5"/>
-<path d="M40 89V39L88 89V39" fill="none" stroke="url(#mark)" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="64" cy="64" r="61" fill="url(#disc)"/>
+<path d="M29 70c12-12 22-35 47-35h25L89 51H77c-12 0-17 13-29 25L29 70Z" fill="#fff"/>
+<path d="m17 101 26-26c8-8 14-10 26-10h43L96 82H71c-7 0-10 2-15 7l-17 17-22-5Z" fill="url(#violet)"/>
 </svg>
