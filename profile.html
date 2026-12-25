@@ -277,6 +277,41 @@ main{width:min(100% - 48px,1280px);margin:38px auto 110px}
 .info-pill{display:inline-flex;margin-top:13px;padding:7px 10px;border:1px solid #8ba9df30;border-radius:20px;color:#a8c7ef;font-size:8px;font-weight:800}.help-link{display:inline-flex;gap:18px;margin-top:13px;color:#a9caff;font-size:10px;font-weight:850}.help-link b{font-size:14px}
 @media(max-width:850px){.account-hero{grid-template-columns:1fr;gap:22px;padding:30px}.hero-side{max-width:100%}}
 @media(max-width:620px){.account-hero{padding:25px 21px;border-radius:17px}.account-hero h1{font-size:39px;letter-spacing:-1.8px}.hero-breadcrumb{margin-bottom:20px}.hero-meta{gap:12px;flex-direction:column}.account-bottom-grid{grid-template-columns:1fr}.bottom-panel{min-height:0;padding:18px}}
+
+/* NEXORA ACCOUNT HERO — EDITORIAL, PRODUCT-LED */
+.account-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(310px,.7fr);align-items:center;gap:46px;min-height:360px;margin:36px 0 18px;padding:48px 52px;overflow:hidden;border:1px solid #879fc52b;border-radius:22px;background:linear-gradient(112deg,#111b2e 0%,#10182a 58%,#141b30 100%);box-shadow:0 24px 70px #0004}
+.account-hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 0%,transparent 62%,#7ba8ed08 100%),repeating-linear-gradient(90deg,transparent 0,transparent 79px,#ffffff03 80px)}
+.account-hero:after{content:"";position:absolute;right:27%;top:-120px;width:1px;height:620px;background:linear-gradient(transparent,#a5bde51c,transparent);transform:rotate(24deg);pointer-events:none}
+.hero-copy{position:relative;z-index:1;max-width:660px}
+.hero-breadcrumb{display:flex;align-items:center;gap:10px;margin-bottom:32px;color:#71829f;font-size:9px;font-weight:800;letter-spacing:1.6px}
+.hero-breadcrumb a{color:#b4c9e8}.hero-breadcrumb span:last-child{color:#8798b5}
+.hero-kicker{display:flex;align-items:center;gap:10px;color:#9eb8dc;font-size:9px;font-weight:850;letter-spacing:2px}
+.hero-kicker-line{width:24px;height:1px;background:#80b8ff}
+.account-hero h1{margin:18px 0 16px;font-size:clamp(44px,5.2vw,70px);line-height:.98;letter-spacing:-3.8px;font-weight:800;color:#f4f6fb;background:none;-webkit-text-fill-color:initial}
+.account-hero h1 span{color:#9bbce8}
+.account-hero .hero-copy>p{max-width:560px;color:#aab7cc;font-size:13px;line-height:1.85}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+.hero-actions a{display:inline-flex;align-items:center;gap:24px;padding:13px 16px;border-radius:9px;font-size:10px;font-weight:800;transition:background .2s,border-color .2s,transform .2s}
+.hero-action-primary{background:#dce9f8;color:#101a2b;border:1px solid #dce9f8}
+.hero-action-secondary{background:#ffffff06;color:#c5d4e9;border:1px solid #ffffff20}
+.hero-actions a:hover{transform:translateY(-2px)}.hero-action-primary:hover{background:#fff}.hero-action-secondary:hover{background:#ffffff10;border-color:#8ba9d5}
+.hero-account-card{position:relative;z-index:1;padding:22px 23px;border:1px solid #9aafcf2b;border-radius:15px;background:linear-gradient(145deg,#17243aee,#0c1425f2);box-shadow:0 18px 45px #0003,inset 0 1px #ffffff0a}
+.hero-card-head,.hero-card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#8195b4;font-size:8px;font-weight:850;letter-spacing:1.6px}
+.hero-card-code{color:#7186a8;font-variant-numeric:tabular-nums}
+.hero-card-user{display:flex;align-items:center;gap:14px;margin:27px 0 23px}
+.hero-card-avatar{display:grid;place-items:center;flex:0 0 49px;width:49px;height:49px;border:1px solid #a7c7ed50;border-radius:13px;background:linear-gradient(145deg,#34547c,#1c2943);color:#e2edfb;font-size:22px;font-weight:900}
+.hero-card-user>div:last-child{display:grid;gap:4px;min-width:0}
+.hero-card-user small{color:#8194b3;font-size:8px;font-weight:850;letter-spacing:1.3px}
+.hero-card-user strong{overflow:hidden;color:#f0f4fb;font-size:15px;text-overflow:ellipsis;white-space:nowrap}
+.hero-card-user span{color:#91a1bb;font-size:10px}
+.hero-card-rule{height:1px;background:#ffffff13;margin-bottom:8px}
+.hero-card-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #ffffff0c;color:#8f9fba;font-size:10px}
+.hero-card-row strong{color:#dce6f4;font-size:10px;font-weight:750}
+.hero-card-row strong i{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#6ed5a9;box-shadow:0 0 8px #6ed5a966}
+.hero-card-foot{margin-top:18px;font-size:7px;letter-spacing:1.3px}.hero-card-foot span:last-child{color:#77d6b1}
+.account-subnav{margin-top:0}
+@media(max-width:850px){.account-hero{grid-template-columns:1fr;gap:28px;padding:36px}.hero-account-card{max-width:100%}.account-hero:after{display:none}}
+@media(max-width:620px){.account-hero{margin:22px 0 14px;padding:27px 22px;gap:25px;border-radius:16px}.hero-breadcrumb{margin-bottom:26px}.account-hero h1{font-size:45px;letter-spacing:-2.3px}.account-hero .hero-copy>p{font-size:12px}.hero-actions{display:grid;grid-template-columns:1fr}.hero-actions a{justify-content:space-between}.hero-account-card{padding:19px}.hero-card-user{margin:21px 0 18px}}
 </style>
 <link rel="canonical" href="https://blxke089.github.io/nexora-website/profile.html">
 <meta property="og:url" content="https://blxke089.github.io/nexora-website/profile.html">
@@ -310,13 +345,23 @@ main{width:min(100% - 48px,1280px);margin:38px auto 110px}
 <main>
 <section class="account-hero">
   <div class="hero-copy">
-    <div class="hero-breadcrumb"><a href="index.html">NEXORA</a><span>/</span><span>ACCOUNT</span></div>
-    <span class="hero-label">PERSÖNLICHER BEREICH</span>
-    <h1>Willkommen zurück<span>.</span></h1>
-    <p>Hier findest du deine Kontodaten, deine Discord-Verknüpfung und die Downloads, die du zuletzt gestartet hast.</p>
-    <div class="hero-meta"><span><i></i> Persönliches Konto</span><span>Deine Einstellungen & Aktivitäten</span></div>
+    <div class="hero-breadcrumb"><a href="index.html">NEXORA</a><span>/</span><span>ACCOUNT CENTER</span></div>
+    <div class="hero-kicker"><span class="hero-kicker-line"></span> DEIN PERSÖNLICHER BEREICH</div>
+    <h1>Schön, dass du<br><span>wieder da bist.</span></h1>
+    <p>Dein NEXORA-Konto an einem Ort. Verwalte deine Profildaten, prüfe deine Verbindungen und behalte deine Downloads im Blick.</p>
+    <div class="hero-actions">
+      <a class="hero-action-primary" href="#account-details">Kontoeinstellungen <b>↗</b></a>
+      <a class="hero-action-secondary" href="#recent-downloads">Downloadverlauf ansehen <b>↓</b></a>
+    </div>
   </div>
-  <div class="hero-side"><div class="hero-side-top"><span>ACCOUNT CENTER</span><span class="hero-side-mark">NX</span></div><div class="hero-side-line"></div><strong>Alles Wichtige.<br>Direkt im Überblick.</strong><p>Deine Kontoinformationen und dein Downloadverlauf an einem zentralen Ort.</p><a href="#account-details">Kontodaten ansehen <b>↓</b></a></div>
+  <aside class="hero-account-card">
+    <div class="hero-card-head"><span>ACCOUNT OVERVIEW</span><span class="hero-card-code">NX / 01</span></div>
+    <div class="hero-card-user"><div class="hero-card-avatar">N</div><div><small>ANGEMELDET ALS</small><strong id="heroAccountName">NEXORA Member</strong><span>Persönliches Konto</span></div></div>
+    <div class="hero-card-rule"></div>
+    <div class="hero-card-row"><span>Kontostatus</span><strong><i></i> Aktiv</strong></div>
+    <div class="hero-card-row"><span>Community</span><strong id="heroDiscordStatus">Wird geprüft</strong></div>
+    <div class="hero-card-foot"><span>DEIN NEXORA SPACE</span><span>● ONLINE</span></div>
+  </aside>
 </section>
 <nav class="account-subnav" aria-label="Kontobereiche"><a class="active" href="#overview">Übersicht</a><a href="#account-details">Kontodaten</a><a href="#recent-downloads">Zuletzt heruntergeladen</a><a href="#account-help">Hilfe & Sicherheit</a></nav>
 <div class="account-summary" id="overview" aria-label="Kontoübersicht">
@@ -393,6 +438,7 @@ async function loadProfile(){
  const {error:saveError}=await supabase.from("profiles").upsert(profile,{onConflict:"user_id"});
  if(saveError) console.warn("Profil konnte nicht synchronisiert werden:",saveError.message);
  document.getElementById("displayName").textContent=username;
+ const heroName=document.getElementById("heroAccountName");if(heroName)heroName.textContent=username;
  document.getElementById("emailAddress").textContent=user.email||"Mit Discord angemeldet";
  document.getElementById("username").textContent=username;
  document.getElementById("createdAt").textContent=new Date(user.created_at).toLocaleDateString("de-DE");
@@ -400,6 +446,7 @@ async function loadProfile(){
  const connectDiscordButton=document.getElementById("connectDiscord");
  const summaryDiscord=document.getElementById("summaryDiscord");
  if(summaryDiscord)summaryDiscord.textContent=discordIdentity?"Verbunden":"Nicht verbunden";
+ const heroDiscord=document.getElementById("heroDiscordStatus");if(heroDiscord)heroDiscord.textContent=discordIdentity?"Verbunden":"Nicht verbunden";
  if(discordIdentity){
    discordStatus.innerHTML='<span class="discord-status"><span class="check" aria-hidden="true">✓</span><span>Verbunden'+(discordName?' · <span class="discord-name">'+discordName.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))+'</span>':'')+'</span></span>';
    connectDiscordButton.hidden=true;
