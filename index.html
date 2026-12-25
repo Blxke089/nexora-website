@@ -1619,8 +1619,11 @@ document.querySelectorAll(".reveal").forEach(element => {
     const payload=await response.json();
     const items=Array.isArray(payload.items)?payload.items:[];
     if(!items.length)throw new Error("Keine Roadmap-Einträge vorhanden");
+    const sorted=items.slice().sort((x,y)=>(x.order||0)-(y.order||0));
+    const visibleItems=sorted.slice(0,2);
+    const remainingCount=Math.max(0,sorted.length-visibleItems.length);
     target.replaceChildren();
-    items.sort((x,y)=>(x.order||0)-(y.order||0)).forEach(item=>{
+    visibleItems.forEach(item=>{
       const status=["done","updating","planned"].includes(item.status)?item.status:"planned";
       const card=document.createElement("article");
       card.className="project "+status+" reveal";
@@ -1630,6 +1633,13 @@ document.querySelectorAll(".reveal").forEach(element => {
       const description=document.createElement("p");description.textContent=item.description||"Weitere Informationen folgen.";
       card.append(badge,icon,title,description);target.append(card);
     });
+    const moreCard=document.createElement("article");
+    moreCard.className="project planned reveal";
+    const moreBadge=document.createElement("span");moreBadge.className="status planned";moreBadge.textContent="✧ Was noch kommt";
+    const moreIcon=document.createElement("div");moreIcon.className="project-icon";moreIcon.textContent="＋";
+    const moreTitle=document.createElement("h3");moreTitle.textContent=remainingCount+" weitere "+(remainingCount===1?"Änderung folgt":"Änderungen folgen");
+    const moreDescription=document.createElement("p");moreDescription.textContent=remainingCount>0?"Weitere geplante Verbesserungen werden hier Schritt für Schritt ergänzt.":"Alle aktuell geplanten Änderungen werden oben angezeigt.";
+    moreCard.append(moreBadge,moreIcon,moreTitle,moreDescription);target.append(moreCard);
     target.querySelectorAll(".reveal").forEach(element=>{
       if("IntersectionObserver" in window){
         const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
