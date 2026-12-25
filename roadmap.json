@@ -1,38 +1,6 @@
 {
-  "updated_at": "2026-12-25T00:41:08.183Z",
+  "updated_at": "2026-12-25T00:43:15.449Z",
   "items": [
-    {
-      "id": "platform",
-      "title": "NEXORA Plattform & Basis",
-      "description": "Website-Grundstruktur, Navigation, Hosting und zentrale Plattformbereiche.",
-      "icon": "🚀",
-      "status": "done",
-      "order": 10
-    },
-    {
-      "id": "accounts",
-      "title": "Benutzerkonten & Discord-Login",
-      "description": "Anmeldung, Profil-Grundlage und Discord-OAuth.",
-      "icon": "👤",
-      "status": "done",
-      "order": 20
-    },
-    {
-      "id": "catalog",
-      "title": "Shop-Kategorien & Produktkatalog",
-      "description": "Hauptkategorien, Unterkategorien und dynamischer Produktkatalog.",
-      "icon": "🗂️",
-      "status": "done",
-      "order": 30
-    },
-    {
-      "id": "shop-bot",
-      "title": "Discord-Shop-Bot",
-      "description": "Produkte und Kategorien über Discord erstellen, bearbeiten, veröffentlichen und verwalten.",
-      "icon": "🤖",
-      "status": "done",
-      "order": 40
-    },
     {
       "id": "product-pages",
       "title": "Produktdetailseiten",
