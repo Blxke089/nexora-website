@@ -9,7 +9,7 @@ Deno.serve(async (request) => {
     if(!url||!key) throw new Error("Shop backend is not configured");
     const db=createClient(url,key,{auth:{persistSession:false}});
     const [{data:products,error:productError},{data:categoryRows,error:categoryError},{data:topRows,error:topError}]=await Promise.all([
-      db.from("products").select("id,name,category,description,long_description,price,image_url,gallery,features,requirements,version,download_url,payment_url,created_at").eq("status","published").order("created_at",{ascending:false}).limit(200),
+      db.from("products").select("id,name,category,description,long_description,price,image_url,gallery,features,requirements,version,payment_url,created_at").eq("status","published").order("created_at",{ascending:false}).limit(200),
       db.from("shop_categories").select("id,name,description,image_url,sort_order,top_category_id,created_at").order("sort_order",{ascending:true}).order("name",{ascending:true}),
       db.from("shop_top_categories").select("id,name,description,image_url,sort_order,created_at").order("sort_order",{ascending:true}).order("name",{ascending:true})
     ]);
