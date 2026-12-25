@@ -1620,7 +1620,7 @@ document.querySelectorAll(".reveal").forEach(element => {
     const items=Array.isArray(payload.items)?payload.items:[];
     if(!items.length)throw new Error("Keine Roadmap-Einträge vorhanden");
     const sorted=items.slice().sort((x,y)=>(x.order||0)-(y.order||0));
-    const visibleItems=sorted.slice(0,2);
+    const visibleItems=sorted.slice(0,3);
     const remainingCount=Math.max(0,sorted.length-visibleItems.length);
     target.replaceChildren();
     visibleItems.forEach(item=>{
