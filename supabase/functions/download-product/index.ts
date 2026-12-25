@@ -6,7 +6,13 @@ const cors = {
   "Access-Control-Allow-Methods": "POST, OPTIONS"
 };
 const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { ...cors, "content-type": "application/json" } });
+  new Response(JSON.stringify(body), { status, headers: { ...cors, "content-type": "application/json", "cache-control": "no-store" } });
+
+function safeFilename(name: string, contentType: string) {
+  const clean = name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 90) || "NEXORA-Download";
+  const ext = contentType.includes("zip") ? ".zip" : contentType.includes("pdf") ? ".pdf" : "";
+  return /\.[a-z0-9]{2,5}$/i.test(clean) ? clean : clean + ext;
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -39,11 +45,13 @@ Deno.serve(async (req) => {
 
     const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
     const { data: product, error: productError } = await db.from("products")
-      .select("id,name,category,status,price")
+      .select("id,name,category,status,price,download_url")
       .eq("id", productId).maybeSingle();
     if (productError) throw productError;
     if (!product || product.status !== "published") return json({ error: "Dieses Produkt ist nicht verfügbar." }, 404);
-    if (Number(product.price) > 0) return json({ error: "Dieses Produkt ist nicht als kostenloser Testdownload freigegeben." }, 403);
+    if (Number(product.price) > 0) {
+      return json({ code: "payment_required", error: "Dieses Produkt ist kostenpflichtig. Der Download wird erst nach Einrichtung und Prüfung der Zahlung freigegeben." }, 403);
+    }
 
     const discordIdentity = (user.identities || []).find((identity: any) => identity.provider === "discord");
     const discordData = (discordIdentity as any)?.identity_data || {};
@@ -63,23 +71,33 @@ Deno.serve(async (req) => {
       return json({ error: "Die Discord-Mitgliedschaft konnte gerade nicht geprüft werden. Bitte versuche es später erneut." }, 502);
     }
 
-    const testFile = [
-      "NEXORA – TESTDOWNLOAD",
-      "",
-      "Produkt: " + product.name,
-      "Kategorie: " + product.category,
-      "Produkt-ID: " + product.id,
-      "",
-      "Der geschützte Download funktioniert.",
-      "Diese TXT-Datei ist nur eine Testdatei und wird später durch das echte Produktpaket ersetzt."
-    ].join("\n");
-    return new Response(testFile, {
+    if (!product.download_url) {
+      return json({ code: "download_not_configured", error: "Für dieses Produkt wurde noch keine Download-Datei hinterlegt. Die Voraussetzungen sind erfüllt – der Shop-Admin muss die Datei noch beim Produkt eintragen." }, 409);
+    }
+
+    let fileUrl: URL;
+    try { fileUrl = new URL(product.download_url); } catch { return json({ error: "Der Produkt-Downloadlink ist ungültig." }, 500); }
+    const allowedHosts = new Set(["cdn.discordapp.com", "media.discordapp.net", new URL(supabaseUrl).hostname]);
+    if (fileUrl.protocol !== "https:" || !allowedHosts.has(fileUrl.hostname)) {
+      return json({ error: "Der Download muss über Discord-CDN oder den NEXORA-Supabase-Speicher bereitgestellt werden." }, 500);
+    }
+
+    const fileResponse = await fetch(fileUrl, { redirect: "manual" });
+    if (!fileResponse.ok || fileResponse.status >= 300) {
+      console.error("Product file fetch failed:", fileResponse.status);
+      return json({ error: "Die Produktdatei ist gerade nicht erreichbar. Bitte prüfe den hinterlegten Downloadlink." }, 502);
+    }
+    const length = Number(fileResponse.headers.get("content-length") || 0);
+    if (length > 200 * 1024 * 1024) return json({ error: "Die Produktdatei ist größer als das erlaubte Limit von 200 MB." }, 413);
+    const contentType = fileResponse.headers.get("content-type") || "application/octet-stream";
+    return new Response(fileResponse.body, {
       status: 200,
       headers: {
         ...cors,
-        "Content-Type": "text/plain; charset=utf-8",
-        "Content-Disposition": 'attachment; filename="NEXORA-Testdownload.txt"',
-        "Cache-Control": "no-store"
+        "Content-Type": contentType,
+        "Content-Disposition": `attachment; filename="${safeFilename(product.name, contentType)}"`,
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff"
       }
     });
   } catch (error) {
