@@ -350,7 +350,7 @@ Deno.serve(async (request) => {
         const id = String(option(opts, "id")?.value || "");
         if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) throw new Error("Ungültige Produkt-ID.");
         const patch: Record<string, unknown> = { updated_at: new Date().toISOString() };
-        const textFields = ["name", "description", "long_description", "version", "download_url", "payment_url", "image_url", "gallery_urls", "features", "requirements", "category"];
+        const textFields = ["name", "description", "long_description", "version", "download_url", "payment_url", "image_url", "gallery_urls", "features", "requirements", "installation_steps", "category"];
         for (const field of textFields) {
           const value = option(opts, field)?.value;
           if (value === undefined) continue;
@@ -380,6 +380,8 @@ Deno.serve(async (request) => {
             patch.gallery = urls;
           } else if (field === "features" || field === "requirements") {
             patch[field] = text ? text.split(",").map((v: string) => v.trim()).filter(Boolean).slice(0, 20) : [];
+          } else if (field === "installation_steps") {
+            patch[field] = text ? text.split(/\\n|\\r\\n/).map((v: string) => v.trim()).filter(Boolean).slice(0, 10) : [];
           } else {
             patch[field] = text;
           }
