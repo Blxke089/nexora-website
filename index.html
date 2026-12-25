@@ -1539,7 +1539,7 @@ nav{backdrop-filter:blur(10px)}
             <h3>NEXORA Roadmap</h3>
             <p>Die aktuellen Entwicklungsziele werden geladen …</p>
         </div>
-    </div>>
+    </div>
 </section>
 
 <!-- DISCORD COMMUNITY -->
@@ -1614,12 +1614,13 @@ document.querySelectorAll(".reveal").forEach(element => {
   if(!target)return;
   const labels={done:"✓ Abgeschlossen",updating:"↻ In Arbeit",planned:"✧ In Planung"};
   try{
-    const response=await fetch("https://mlreatvptjygwqzfhkjl.supabase.co/functions/v1/public-roadmap",{headers:{Accept:"application/json"}});
-    if(!response.ok)throw new Error("Roadmap konnte nicht geladen werden");
+    const response=await fetch("./roadmap.json",{cache:"no-store",headers:{Accept:"application/json"}});
+    if(!response.ok)throw new Error("Roadmap-Datei konnte nicht geladen werden");
     const payload=await response.json();
     const items=Array.isArray(payload.items)?payload.items:[];
-    if(!items.length)throw new Error("Noch keine Roadmap-Einträge vorhanden");
-    target.innerHTML=items.map((item,index)=>{
+    if(!items.length)throw new Error("Keine Roadmap-Einträge vorhanden");
+    target.replaceChildren();
+    items.sort((x,y)=>(x.order||0)-(y.order||0)).forEach(item=>{
       const status=["done","updating","planned"].includes(item.status)?item.status:"planned";
       const card=document.createElement("article");
       card.className="project "+status+" reveal";
@@ -1627,9 +1628,8 @@ document.querySelectorAll(".reveal").forEach(element => {
       const icon=document.createElement("div");icon.className="project-icon";icon.textContent=item.icon||"✦";
       const title=document.createElement("h3");title.textContent=item.title||"NEXORA Update";
       const description=document.createElement("p");description.textContent=item.description||"Weitere Informationen folgen.";
-      card.append(badge,icon,title,description);
-      return card.outerHTML;
-    }).join("");
+      card.append(badge,icon,title,description);target.append(card);
+    });
     target.querySelectorAll(".reveal").forEach(element=>{
       if("IntersectionObserver" in window){
         const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
@@ -1640,7 +1640,7 @@ document.querySelectorAll(".reveal").forEach(element => {
     });
   }catch(error){
     console.error("NEXORA roadmap:",error);
-    target.innerHTML='<div class="project"><span class="status">Roadmap</span><div class="project-icon">✦</div><h3>Roadmap wird aktualisiert</h3><p>Bitte lade die Seite später erneut.</p></div>';
+    target.innerHTML='<div class="project"><span class="status">Roadmap</span><div class="project-icon">✦</div><h3>Roadmap vorübergehend nicht verfügbar</h3><p>Bitte lade die Seite später erneut.</p></div>';
   }
 })();
 </script>
