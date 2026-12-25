@@ -349,6 +349,16 @@ main{width:min(100% - 48px,1280px);margin:38px auto 110px}
 .bottom-panel .help-link b{font-size:17px}
 @media(max-width:850px){.account-hero{grid-template-columns:1fr;gap:28px;padding:36px}.hero-account-card{max-width:100%}.account-bottom-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.account-hero{min-height:0;padding:27px 22px;gap:25px}.account-hero h1{font-size:46px;letter-spacing:-2.7px}.hero-breadcrumb{margin-bottom:28px}.hero-actions{display:grid;grid-template-columns:1fr}.hero-actions a{justify-content:space-between}.hero-account-card{padding:20px}.account-bottom-grid{grid-template-columns:1fr;gap:12px}.bottom-panel{min-height:0;padding:23px;gap:15px}.bottom-icon{flex-basis:44px;width:44px;height:44px}.bottom-panel h3{font-size:18px}}
+
+/* MINIMAL NEXORA WELCOME HEADER */
+.account-hero.account-hero-minimal{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,.72fr);align-items:center;gap:40px;min-height:290px;padding:38px 44px;background:linear-gradient(112deg,#111b2e 0%,#10192c 58%,#17182e 100%);border:1px solid #91add12b;border-radius:18px;box-shadow:0 20px 60px #0004}
+.account-hero.account-hero-minimal:before{background:linear-gradient(90deg,transparent 58%,#8ab5e90b 100%),repeating-linear-gradient(90deg,transparent 0,transparent 95px,#ffffff03 96px)}
+.account-hero.account-hero-minimal:after{right:33%;transform:rotate(18deg);opacity:.7}
+.account-hero-minimal>h1{position:relative;z-index:1;margin:0;font-size:clamp(42px,5.2vw,68px);line-height:1.04;letter-spacing:-3.6px;font-weight:850;color:#f5f7fc;background:linear-gradient(100deg,#f6f8fc 0%,#a9c9f3 54%,#a98bf1 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.account-hero-minimal>h1 span{color:#a98bf1}
+.account-hero-minimal .hero-account-card{position:relative;z-index:1}
+@media(max-width:850px){.account-hero.account-hero-minimal{grid-template-columns:1fr;gap:26px;padding:32px}.account-hero-minimal>h1{font-size:clamp(40px,8vw,60px)}}
+@media(max-width:620px){.account-hero.account-hero-minimal{min-height:0;padding:25px 21px;gap:24px}.account-hero-minimal>h1{font-size:43px;letter-spacing:-2.3px}.account-hero-minimal .hero-account-card{padding:20px}}
 </style>
 <link rel="canonical" href="https://blxke089.github.io/nexora-website/profile.html">
 <meta property="og:url" content="https://blxke089.github.io/nexora-website/profile.html">
@@ -380,17 +390,8 @@ main{width:min(100% - 48px,1280px);margin:38px auto 110px}
     <a href="community-guidelines.html">Community Guidelines</a></div>
 </details></div><a class="nav-back" href="index.html">← Zurück zur Startseite</a></nav>
 <main>
-<section class="account-hero">
-  <div class="hero-copy">
-    <div class="hero-breadcrumb"><a href="index.html">NEXORA</a><span>/</span><span>ACCOUNT CENTER</span></div>
-    <div class="hero-kicker"><span class="hero-kicker-line"></span> DEIN PERSÖNLICHER BEREICH</div>
-    <h1>Schön, dass du<br><span>wieder da bist.</span></h1>
-    <p>Dein NEXORA-Konto an einem Ort. Verwalte deine Profildaten, prüfe deine Verbindungen und behalte deine Downloads im Blick.</p>
-    <div class="hero-actions">
-      <a class="hero-action-primary" href="#account-details">Kontoeinstellungen <b>↗</b></a>
-      <a class="hero-action-secondary" href="#recent-downloads">Downloadverlauf ansehen <b>↓</b></a>
-    </div>
-  </div>
+<section class="account-hero account-hero-minimal">
+  <h1>Schön, das du da bist<span>.</span></h1>
   <aside class="hero-account-card">
     <div class="hero-card-head"><span>ACCOUNT OVERVIEW</span><span class="hero-card-code">NX / 01</span></div>
     <div class="hero-card-user"><div class="hero-card-avatar">N</div><div><small>ANGEMELDET ALS</small><strong id="heroAccountName">NEXORA Member</strong><span>Persönliches Konto</span></div></div>
