@@ -27,10 +27,10 @@
     },
     {
       "id": "file-upload",
-      "title": "Produktdateien & Upload",
-      "description": "Dateien bequem hochladen, Produkten zuordnen und Downloads zuverlässig bereitstellen.",
+      "title": "Externe Produktdownloads",
+      "description": "Produktdateien extern hosten und nach erfolgreicher Login- und Discord-Prüfung sicher zu MEGA weiterleiten.",
       "icon": "📦",
-      "status": "planned",
+      "status": "updating",
       "order": 80
     },
     {
