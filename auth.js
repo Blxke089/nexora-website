@@ -173,14 +173,42 @@ forgot.addEventListener("click", async () => {
   showMessage(error ? error.message : "Wir haben dir einen Link zum Zurücksetzen deines Passworts geschickt.", !!error);
 });
 
-document.getElementById("nxDiscordLogin").addEventListener("click", async () => {
+// Warm up the authentication and Discord hosts so the OAuth redirect can begin with less connection setup.
+for (const origin of ["https://mlreatvptjygwqzfhkjl.supabase.co", "https://discord.com"]) {
+  if (!document.querySelector('link[rel="preconnect"][href="' + origin + '"]')) {
+    const hint = document.createElement("link");
+    hint.rel = "preconnect";
+    hint.href = origin;
+    hint.crossOrigin = "anonymous";
+    document.head.appendChild(hint);
+  }
+}
+
+const discordLoginButton = document.getElementById("nxDiscordLogin");
+discordLoginButton.addEventListener("click", async () => {
   if (!legalConsent.checked) return showMessage("Bitte akzeptiere vor der Discord-Anmeldung die Nutzungsbedingungen und Community Guidelines.", true);
-  showMessage("Weiterleitung zu Discord …");
-  const { error } = await supabase.auth.signInWithOAuth({
-    provider: "discord",
-    options: { redirectTo: new URL("profile.html", SITE_URL).href }
-  });
-  if (error) showMessage(error.message, true);
+  if (discordLoginButton.disabled) return;
+  discordLoginButton.disabled = true;
+  discordLoginButton.setAttribute("aria-busy", "true");
+  discordLoginButton.title = "Verbinde mit Discord …";
+  discordLoginButton.style.opacity = ".7";
+  discordLoginButton.style.cursor = "wait";
+  showMessage("Verbindung zu Discord wird hergestellt …");
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "discord",
+      options: { redirectTo: new URL("profile.html", SITE_URL).href }
+    });
+    if (error) throw error;
+    // Supabase redirects the browser automatically after it creates the OAuth URL.
+  } catch (error) {
+    discordLoginButton.disabled = false;
+    discordLoginButton.removeAttribute("aria-busy");
+    discordLoginButton.title = "Mit Discord anmelden";
+    discordLoginButton.style.opacity = "";
+    discordLoginButton.style.cursor = "";
+    showMessage(error.message || "Discord-Anmeldung konnte nicht gestartet werden.", true);
+  }
 });
 
 const nav = document.querySelector("nav .nav-links") || document.querySelector("nav");
