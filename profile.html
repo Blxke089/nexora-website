@@ -525,6 +525,7 @@ async function loadProfile(){
  document.getElementById("displayName").textContent=username;
  const heroName=document.getElementById("heroAccountName");if(heroName)heroName.textContent=username;
  document.getElementById("emailAddress").textContent=user.email||"Mit Discord angemeldet";
+ const emailInput=document.getElementById("newEmail");if(emailInput&&user.email)emailInput.value=user.email;
  document.getElementById("username").textContent=username;
  document.getElementById("createdAt").textContent=new Date(user.created_at).toLocaleDateString("de-DE");
  const discordStatus=document.getElementById("discordStatus");
