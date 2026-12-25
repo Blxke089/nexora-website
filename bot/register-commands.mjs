@@ -25,6 +25,7 @@ const product = {
       { type: 3, name: "gallery_urls", description: "Weitere Bild-URLs, eine pro Zeile", required: false, max_length: 1000 },
       { type: 3, name: "features", description: "Features, durch Kommas getrennt", required: false, max_length: 1000 },
       { type: 3, name: "requirements", description: "Voraussetzungen, durch Kommas getrennt", required: false, max_length: 1000 },
+      { type: 3, name: "installation_steps", description: "Installationsschritte, eine pro Zeile", required: false, max_length: 1000 },
       { type: 3, name: "version", description: "Produktversion", required: false, max_length: 30 },
       { type: 3, name: "download_url", description: "Download-URL (HTTPS)", required: false, max_length: 500 },
       { type: 3, name: "payment_url", description: "Kauf-URL (HTTPS)", required: false, max_length: 500 }
