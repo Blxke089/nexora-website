@@ -1375,6 +1375,99 @@ nav{backdrop-filter:blur(10px)}
 </style>
 
 <link rel="icon" type="image/svg+xml" href="favicon-v2.svg">
+<style id="nexora-hero-refresh">
+/* NEXORA — clean cinematic hero refresh */
+.hero{
+  min-height: min(940px, auto);
+  height:auto;
+  padding:148px 24px 70px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  isolation:isolate;
+  background:#080713;
+}
+.hero-image{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse at 50% 24%,rgba(104,45,190,.30),transparent 34%),
+    radial-gradient(ellipse at 12% 58%,rgba(52,70,153,.22),transparent 34%),
+    radial-gradient(ellipse at 88% 55%,rgba(119,39,190,.22),transparent 36%),
+    radial-gradient(ellipse at 50% 100%,rgba(62,35,119,.34),transparent 50%),
+    linear-gradient(180deg,#070611 0%,#0c0a1c 48%,#080713 100%);
+}
+.hero-image:before{
+  content:"";position:absolute;width:min(52vw,650px);aspect-ratio:1;border-radius:50%;
+  left:50%;top:5%;transform:translateX(-50%);
+  background:radial-gradient(circle at 38% 34%,rgba(193,153,255,.32),rgba(92,47,165,.16) 38%,rgba(8,7,19,0) 69%);
+  border:1px solid rgba(185,142,255,.13);
+  box-shadow:0 0 100px rgba(116,64,211,.13),inset 0 0 80px rgba(125,75,220,.10);
+}
+.hero-image:after{
+  content:"";position:absolute;inset:0;opacity:.34;
+  background-image:radial-gradient(1px 1px at 8% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 19% 44%,#c9b5ff 98%,transparent),radial-gradient(1px 1px at 34% 12%,#fff 98%,transparent),radial-gradient(1px 1px at 67% 23%,#d6c6ff 98%,transparent),radial-gradient(1px 1px at 82% 17%,#fff 98%,transparent),radial-gradient(1px 1px at 92% 48%,#c8b2ff 98%,transparent),radial-gradient(1px 1px at 73% 72%,#fff 98%,transparent),radial-gradient(1px 1px at 26% 78%,#fff 98%,transparent);
+  background-size:420px 300px;
+}
+.hero-grid-overlay{
+  position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.18;
+  background:linear-gradient(rgba(160,125,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(160,125,255,.07) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:linear-gradient(to bottom,transparent 3%,#000 38%,transparent 100%);
+}
+.hero:before{
+  content:"";position:absolute;z-index:1;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(8,7,19,.32),transparent 50%,rgba(8,7,19,.32)),linear-gradient(180deg,rgba(8,7,19,.16),transparent 55%,#080713 100%);
+}
+.hero:after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,#080713);pointer-events:none}
+.hero-content{z-index:2;width:min(100%,1050px);margin:0 auto;text-align:center;animation:heroIn .8s ease both}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;padding:9px 15px;border:1px solid rgba(177,130,255,.26);
+  border-radius:999px;background:rgba(22,16,42,.58);color:#c9b8ed;font-size:10px;font-weight:800;letter-spacing:2px;
+  box-shadow:0 0 28px rgba(119,68,205,.12);backdrop-filter:blur(12px)
+}
+.hero-eyebrow span{width:7px;height:7px;border-radius:50%;background:#bd75ff;box-shadow:0 0 12px #b66cff}
+.hero h1{margin:24px 0 8px;font-size:clamp(64px,11vw,116px);font-weight:900;letter-spacing:-.075em;line-height:.98;text-shadow:0 8px 55px rgba(138,83,255,.24)}
+.hero-kicker{display:flex;align-items:center;justify-content:center;gap:18px;margin:20px auto 24px;color:#ded4f4;font-size:12px;font-weight:700;letter-spacing:6px}
+.hero-kicker span{width:clamp(28px,7vw,84px);height:1px;background:linear-gradient(90deg,transparent,#a96bff)}
+.hero-kicker span:last-child{transform:rotate(180deg)}
+.hero-tagline{font-size:clamp(21px,3vw,30px);font-weight:750;letter-spacing:-.8px;color:#f8f6ff}
+.hero-caption{max-width:620px;margin:14px auto 0;color:#a9a3bd;font-size:14px;line-height:1.8}
+.hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:32px 0 34px}
+.hero-btn{min-width:225px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 21px;border-radius:13px;font-size:13px;font-weight:800;text-decoration:none;transition:transform .22s,border-color .22s,box-shadow .22s}
+.hero-btn:hover{transform:translateY(-3px)}
+.hero-btn b{font-size:17px;font-weight:500}
+.hero-btn-primary{color:#fff;background:linear-gradient(110deg,#8738ed,#6324c9);border:1px solid #c69aff;box-shadow:0 8px 32px rgba(120,50,218,.32),inset 0 1px rgba(255,255,255,.22)}
+.hero-btn-primary:hover{box-shadow:0 12px 38px rgba(139,65,240,.48)}
+.hero-btn-secondary{color:#eee9fb;background:rgba(17,14,32,.65);border:1px solid rgba(176,143,232,.38);backdrop-filter:blur(12px)}
+.hero-btn-secondary:hover{border-color:#b78aff;box-shadow:0 8px 28px rgba(133,83,220,.16)}
+.hero-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;width:min(100%,850px);margin:0 auto}
+.hero-benefit{display:flex;align-items:center;gap:12px;min-width:0;padding:16px 17px;text-align:left;text-decoration:none;border:1px solid rgba(168,132,221,.22);border-radius:14px;background:linear-gradient(135deg,rgba(24,19,42,.84),rgba(12,11,26,.76));box-shadow:0 12px 35px rgba(0,0,0,.18);backdrop-filter:blur(14px);transition:transform .22s,border-color .22s,background .22s}
+.hero-benefit:hover{transform:translateY(-3px);border-color:rgba(185,135,255,.55);background:linear-gradient(135deg,rgba(42,27,68,.9),rgba(14,12,30,.85))}
+.benefit-icon{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;color:#d4a7ff;background:rgba(147,84,226,.13);font-size:20px}
+.hero-benefit strong,.hero-benefit small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-benefit strong{color:#f3efff;font-size:12px;font-weight:750}
+.hero-benefit small{margin-top:4px;color:#9e96b4;font-size:10px}
+.hero-benefit>b{margin-left:auto;color:#a989d8;font-size:15px;font-weight:400}
+.hero-scroll-link{display:inline-flex;flex-direction:column;align-items:center;gap:9px;margin-top:35px;color:#8f82aa;font-size:9px;font-weight:800;letter-spacing:2px;text-decoration:none}
+.hero-scroll-link:hover{color:#d8b8ff}
+.scroll-mouse{width:20px;height:31px;border:1px solid rgba(190,155,255,.55);border-radius:14px;display:flex;justify-content:center;padding-top:6px}
+.scroll-mouse i{width:3px;height:6px;border-radius:4px;background:#c08aff;animation:scrollWheel 1.5s ease-in-out infinite}
+@media(max-width:700px){
+ .hero{min-height:780px;padding:125px 18px 60px}
+ .hero h1{font-size:clamp(58px,16vw,88px)}
+ .hero-kicker{font-size:9px;letter-spacing:3px;gap:10px}
+ .hero-tagline{font-size:22px}
+ .hero-caption{font-size:12px}
+ .hero-actions{gap:10px;margin:25px 0}
+ .hero-btn{width:100%;min-width:0}
+ .hero-benefits{grid-template-columns:1fr;gap:9px;max-width:420px}
+ .hero-benefit{padding:12px 14px}
+ .hero-scroll-link{margin-top:22px}
+ .hero-image:before{width:95vw;top:7%}
+}
+@media(prefers-reduced-motion:reduce){.hero-content,.scroll-mouse i{animation:none!important}.hero-btn,.hero-benefit{transition:none}}
+</style>
 </head>
 
 <body>
@@ -1398,18 +1491,26 @@ nav{backdrop-filter:blur(10px)}
     </div>
 </nav>
 
-<!-- HERO MIT VIDEO -->
+<!-- NEXORA HERO -->
 <header class="hero" id="home">
-
-    <div class="hero-image" role="img" aria-label="Dunkler mystischer Wald mit violett-blauem Licht"></div>
-
+    <div class="hero-image" aria-hidden="true"></div>
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
     <div class="hero-content">
-        <div class="hero-eyebrow"><span></span> NEXORA MARKETPLACE</div>
+        <div class="hero-eyebrow"><span></span> DER MARKTPLATZ FÜR DIGITALE RESSOURCEN</div>
         <h1><span class="gradient">NEXORA</span></h1>
-        <div class="hero-line"></div>
+        <div class="hero-kicker"><span></span> DIGITALE RESSOURCEN <span></span></div>
         <p class="hero-tagline">Dein nächstes Projekt beginnt <span class="gradient">hier.</span></p>
-        <div class="hero-caption">Stöber durch unsere Produkte und such dir aus, was zu deinem Projekt passt.</div>
-        <a href="#about" class="hero-scroll-link"><span class="scroll-mouse"><i></i></span> MEHR ENTDECKEN</a>
+        <div class="hero-caption">Entdecke ausgewählte digitale Produkte, Tools und Erweiterungen für deine Projekte.</div>
+        <div class="hero-actions">
+            <a class="hero-btn hero-btn-primary" href="categories.html"><span>▦</span> Kategorien entdecken <b>↗</b></a>
+            <a class="hero-btn hero-btn-secondary" href="https://discord.gg/UwwzZckFVT" target="_blank" rel="noopener noreferrer"><span>◉</span> Zum Discord <b>↗</b></a>
+        </div>
+        <div class="hero-benefits">
+            <a href="categories.html" class="hero-benefit"><span class="benefit-icon">✦</span><span><strong>Digitale Produkte</strong><small>Alles an einem Ort</small></span><b>↗</b></a>
+            <a href="categories.html" class="hero-benefit"><span class="benefit-icon">⌘</span><span><strong>Klare Produktinfos</strong><small>Details vor dem Download</small></span><b>↗</b></a>
+            <a href="https://discord.gg/UwwzZckFVT" target="_blank" rel="noopener noreferrer" class="hero-benefit"><span class="benefit-icon">◎</span><span><strong>NEXORA Community</strong><small>Triff uns auf Discord</small></span><b>↗</b></a>
+        </div>
+        <a href="#about" class="hero-scroll-link"><span class="scroll-mouse"><i></i></span> WEITER ENTDECKEN</a>
     </div>
 </header>
 
