@@ -21,7 +21,7 @@ const product = {
       { type: 10, name: "price", description: "Preis in EUR", required: false, min_value: 0, max_value: 100000 },
       { type: 3, name: "description", description: "Kurzbeschreibung", required: false, max_length: 900 },
       { type: 3, name: "long_description", description: "Ausführliche Beschreibung", required: false, max_length: 1000 },
-      { type: 3, name: "image_url", description: "Hauptbild-URL (HTTPS)", required: false, max_length: 500 },
+      { type: 11, name: "image", description: "Neues Produktbild direkt hochladen (PNG, JPG oder WEBP)", required: false },
       { type: 3, name: "gallery_urls", description: "Weitere Bild-URLs, eine pro Zeile", required: false, max_length: 1000 },
       { type: 3, name: "features", description: "Features, durch Kommas getrennt", required: false, max_length: 1000 },
       { type: 3, name: "requirements", description: "Voraussetzungen, durch Kommas getrennt", required: false, max_length: 1000 },
