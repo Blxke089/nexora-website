@@ -18,7 +18,10 @@ const productCommand = new SlashCommandBuilder()
     .addStringOption(o => o.setName("category").setDescription("Kategorie").setRequired(true).setMaxLength(50))
     .addNumberOption(o => o.setName("price").setDescription("Preis in EUR").setRequired(true).setMinValue(0).setMaxValue(100000))
     .addStringOption(o => o.setName("description").setDescription("Produktbeschreibung").setRequired(true).setMaxLength(900))
-    .addAttachmentOption(o => o.setName("image").setDescription("Produktbild (PNG, JPG oder WEBP)").setRequired(true)))
+    .addAttachmentOption(o => o.setName("image").setDescription("Produktbild direkt hochladen (PNG, JPG oder WEBP)").setRequired(true)))
+  .addSubcommand(s => s.setName("edit").setDescription("Produktbild direkt aktualisieren")
+    .addStringOption(o => o.setName("id").setDescription("Produkt-ID").setRequired(true))
+    .addAttachmentOption(o => o.setName("image").setDescription("Neues Produktbild direkt hochladen (PNG, JPG oder WEBP)").setRequired(true)))
   .addSubcommand(s => s.setName("list").setDescription("Produkte und Status anzeigen"))
   .addSubcommand(s => s.setName("publish").setDescription("Einen Entwurf veröffentlichen")
     .addStringOption(o => o.setName("id").setDescription("Produkt-ID").setRequired(true)))
@@ -107,6 +110,17 @@ client.on("interactionCreate", async interaction => {
         new ButtonBuilder().setCustomId(`cancel:${created.product.id}:${interaction.user.id}`).setLabel("Abbrechen").setStyle(ButtonStyle.Secondary)
       );
       await interaction.editReply({ content: "Bitte prüfe die Vorschau. Erst nach deiner Bestätigung wird das Produkt im Shop sichtbar.", embeds: [preview(created.product)], components: [row] });
+    } else if (sub === "edit") {
+      const image = interaction.options.getAttachment("image", true);
+      if (!isSafeImage(image)) return interaction.reply({ content: "Bitte nutze PNG, JPG oder WEBP bis maximal 8 MB.", ephemeral: true });
+      const id = interaction.options.getString("id", true).trim();
+      await interaction.deferReply({ ephemeral: true });
+      const result = await api("update_image", {
+        id,
+        actor_discord_id: interaction.user.id,
+        image: { url: image.url, content_type: image.contentType, size: image.size, name: image.name }
+      });
+      await interaction.editReply({ content: `✅ Das Bild für **${result.product.name}** wurde aktualisiert und sicher in NEXORA Storage gespeichert.` });
     } else if (sub === "list") {
       await interaction.deferReply({ ephemeral: true });
       const result = await api("list", { actor_discord_id: interaction.user.id });
