@@ -15,7 +15,7 @@ const imageOption = (option, description, required = false) => option.setName("i
 const productCommand = new SlashCommandBuilder().setName("product").setDescription("NEXORA Shop-Verwaltung")
   .addSubcommand(s => s.setName("add").setDescription("Produkt als Entwurf anlegen")
     .addStringOption(o => o.setName("name").setDescription("Produktname").setRequired(true).setMaxLength(90))
-    .addStringOption(o => o.setName("category").setDescription("Unterkategorie").setRequired(true).setMaxLength(50))
+    .addStringOption(o => o.setName("category").setDescription("Unterkategorie").setRequired(true).setMaxLength(50).setAutocomplete(true))
     .addNumberOption(o => o.setName("price").setDescription("Preis in EUR").setRequired(true).setMinValue(0).setMaxValue(100000))
     .addStringOption(o => o.setName("description").setDescription("Produktbeschreibung").setRequired(true).setMaxLength(900))
     .addAttachmentOption(o => imageOption(o, "Produktbild direkt hochladen", true)))
@@ -31,16 +31,16 @@ const categoryCommand = new SlashCommandBuilder().setName("category").setDescrip
   .addSubcommand(s => s.setName("list").setDescription("Alle Unterkategorien anzeigen"))
   .addSubcommand(s => s.setName("create").setDescription("Unterkategorie erstellen")
     .addStringOption(o => o.setName("name").setDescription("Name").setRequired(true).setMaxLength(50))
-    .addStringOption(o => o.setName("top_category").setDescription("Übergeordnete Hauptkategorie").setRequired(true).setMaxLength(50))
+    .addStringOption(o => o.setName("top_category").setDescription("Übergeordnete Hauptkategorie").setRequired(true).setMaxLength(50).setAutocomplete(true))
     .addAttachmentOption(o => imageOption(o, "Kategorie-Bild direkt hochladen")))
   .addSubcommand(s => s.setName("edit").setDescription("Unterkategorie bearbeiten")
-    .addStringOption(o => o.setName("category").setDescription("Bisheriger Kategoriename").setRequired(true).setMaxLength(50))
+    .addStringOption(o => o.setName("category").setDescription("Bisheriger Kategoriename").setRequired(true).setMaxLength(50).setAutocomplete(true))
     .addStringOption(o => o.setName("name").setDescription("Neuer Name").setMaxLength(50))
     .addStringOption(o => o.setName("top_category").setDescription("Neue Hauptkategorie").setMaxLength(50))
     .addStringOption(o => o.setName("description").setDescription("Beschreibung").setMaxLength(300))
     .addIntegerOption(o => o.setName("sort_order").setDescription("Sortierung").setMinValue(0).setMaxValue(10000))
     .addAttachmentOption(o => imageOption(o, "Neues Kategorie-Bild direkt hochladen")))
-  .addSubcommand(s => s.setName("delete").setDescription("Leere Unterkategorie löschen").addStringOption(o => o.setName("name").setDescription("Kategoriename").setRequired(true).setMaxLength(50)));
+  .addSubcommand(s => s.setName("delete").setDescription("Leere Unterkategorie löschen").addStringOption(o => o.setName("name").setDescription("Kategoriename").setRequired(true).setMaxLength(50).setAutocomplete(true)));
 
 const topcategoryCommand = new SlashCommandBuilder().setName("topcategory").setDescription("NEXORA Hauptkategorien verwalten")
   .addSubcommand(s => s.setName("list").setDescription("Alle Hauptkategorien anzeigen"))
@@ -50,13 +50,13 @@ const topcategoryCommand = new SlashCommandBuilder().setName("topcategory").setD
     .addIntegerOption(o => o.setName("sort_order").setDescription("Sortierung").setMinValue(0).setMaxValue(10000))
     .addAttachmentOption(o => imageOption(o, "Hauptkategorie-Bild direkt hochladen")))
   .addSubcommand(s => s.setName("edit").setDescription("Hauptkategorie bearbeiten")
-    .addStringOption(o => o.setName("category").setDescription("Bisheriger Name").setRequired(true).setMaxLength(50))
+    .addStringOption(o => o.setName("category").setDescription("Bisheriger Name").setRequired(true).setMaxLength(50).setAutocomplete(true))
     .addStringOption(o => o.setName("name").setDescription("Neuer Name").setMaxLength(50))
     .addStringOption(o => o.setName("description").setDescription("Beschreibung").setMaxLength(300))
     .addIntegerOption(o => o.setName("sort_order").setDescription("Sortierung").setMinValue(0).setMaxValue(10000))
     .addAttachmentOption(o => imageOption(o, "Neues Hauptkategorie-Bild direkt hochladen")))
   .addSubcommand(s => s.setName("delete").setDescription("Leere Hauptkategorie löschen")
-    .addStringOption(o => o.setName("category").setDescription("Hauptkategoriename").setRequired(true).setMaxLength(50)));
+    .addStringOption(o => o.setName("category").setDescription("Hauptkategoriename").setRequired(true).setMaxLength(50).setAutocomplete(true)));
 
 async function api(action, payload = {}) {
   const response = await fetch(apiUrl, { method: "POST", headers: {
@@ -103,13 +103,37 @@ client.once("ready", async () => {
 });
 
 client.on("interactionCreate", async interaction => {
-  if (!interaction.isChatInputCommand() && !interaction.isButton()) return;
+  if (!interaction.isAutocomplete() && !interaction.isChatInputCommand() && !interaction.isButton()) return;
   if (!admins.has(interaction.user.id)) {
     const message = "⛔ Du bist nicht für die NEXORA-Shopverwaltung freigeschaltet.";
     if (interaction.deferred || interaction.replied) return interaction.followUp({ content: message, ephemeral: true });
     return interaction.reply({ content: message, ephemeral: true });
   }
   try {
+    if (interaction.isAutocomplete()) {
+      const focused = interaction.options.getFocused(true);
+      const actor_discord_id = interaction.user.id;
+      let values = [];
+      if (interaction.commandName === "product" && focused.name === "category") {
+        const r = await api("list_categories", { actor_discord_id });
+        values = (r.categories || []).map(x => x.name);
+      } else if (interaction.commandName === "category" && focused.name === "top_category") {
+        const r = await api("list_top_categories", { actor_discord_id });
+        values = (r.categories || []).map(x => x.name);
+      } else if (interaction.commandName === "category" && ["category", "name"].includes(focused.name)) {
+        const r = await api("list_categories", { actor_discord_id });
+        values = (r.categories || []).map(x => x.name);
+      } else if (interaction.commandName === "topcategory" && ["category"].includes(focused.name)) {
+        const r = await api("list_top_categories", { actor_discord_id });
+        values = (r.categories || []).map(x => x.name);
+      }
+      const needle = String(focused.value || "").toLocaleLowerCase("de");
+      const choices = [...new Set(values)]
+        .filter(x => x.toLocaleLowerCase("de").includes(needle))
+        .slice(0, 25)
+        .map(x => ({ name: x, value: x }));
+      return interaction.respond(choices);
+    }
     if (interaction.isButton()) {
       const [verb, productId, ownerId] = interaction.customId.split(":");
       if (ownerId !== interaction.user.id) return interaction.reply({ content: "Diese Vorschau gehört einem anderen Admin.", ephemeral: true });
