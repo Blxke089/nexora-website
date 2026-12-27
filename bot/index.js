@@ -85,12 +85,15 @@ function productPreview(p) {
 }
 function categoryPayload(interaction, currentName = null) {
   const name = interaction.options.getString("name")?.trim() || currentName;
-  const payload = {
-    name, current_name: currentName,
-    top_category: interaction.options.getString("top_category")?.trim() || "",
-    description: interaction.options.getString("description") || "",
-    sort_order: interaction.options.getInteger("sort_order") ?? 0
-  };
+  const payload = { name, current_name: currentName };
+  const topCategory = interaction.options.getString("top_category");
+  const description = interaction.options.getString("description");
+  const sortOrder = interaction.options.getInteger("sort_order");
+  // Only send fields the admin actually changed. This allows image-only edits
+  // and prevents blank defaults from overwriting existing category metadata.
+  if (topCategory !== null) payload.top_category = topCategory.trim();
+  if (description !== null) payload.description = description;
+  if (sortOrder !== null) payload.sort_order = sortOrder;
   return payload;
 }
 
