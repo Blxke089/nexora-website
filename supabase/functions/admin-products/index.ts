@@ -64,14 +64,6 @@ Deno.serve(async (req) => {
       return json({ product: data });
     }
 
-    if (body.action === "update_image") {
-      const imageUrl = await storeDiscordImage(body.image);
-      const { data, error } = await db.from("products").update({ image_url: imageUrl, updated_at: new Date().toISOString() })
-        .eq("id", id).select("*").single();
-      if (error) throw error;
-      return json({ product: data });
-    }
-
     if (body.action === "list") {
       const { data, error } = await db.from("products").select("id,name,category,price,status,created_at").order("created_at", { ascending: false }).limit(50);
       if (error) throw error;
@@ -80,6 +72,14 @@ Deno.serve(async (req) => {
 
     const id = String(body.id || "");
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) return json({ error: "Invalid product ID" }, 400);
+    if (body.action === "update_image") {
+      const imageUrl = await storeDiscordImage(body.image);
+      const { data, error } = await db.from("products").update({ image_url: imageUrl, updated_at: new Date().toISOString() })
+        .eq("id", id).select("*").single();
+      if (error) throw error;
+      return json({ product: data });
+    }
+
     if (body.action === "publish" || body.action === "unpublish") {
       const status = body.action === "publish" ? "published" : "unpublished";
       const patch = status === "published" ? { status, published_at: new Date().toISOString(), updated_at: new Date().toISOString() } : { status, updated_at: new Date().toISOString() };
