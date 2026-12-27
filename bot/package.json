@@ -6,7 +6,7 @@
   "description": "Discord approval workflow for the NEXORA product catalog",
   "scripts": {
     "register": "node register-commands.mjs",
-    "start": "node --env-file=.env index.js",
+    "start": "node index.js",
     "dev": "node --watch --env-file=.env index.js"
   },
   "engines": {
