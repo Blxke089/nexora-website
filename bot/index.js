@@ -102,8 +102,9 @@ client.on("interactionCreate", async interaction => {
           category: interaction.options.getString("category", true).trim(),
           price: interaction.options.getNumber("price", true),
           description: interaction.options.getString("description", true).trim(),
-          image_url: image.url
-        }
+          description: interaction.options.getString("description", true).trim()
+        },
+        image: { url: image.url, content_type: image.contentType, size: image.size, name: image.name }
       });
       const row = new ActionRowBuilder().addComponents(
         new ButtonBuilder().setCustomId(`confirm:${created.product.id}:${interaction.user.id}`).setLabel("Veröffentlichen").setStyle(ButtonStyle.Success),
