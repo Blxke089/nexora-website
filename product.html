@@ -117,51 +117,71 @@ footer{border-color:#ffffff14;color:#78869b;background:#080c15}
 </style>
 
 
-<style id="nexora-product-motion">
-/* Modern interaction layer */
-:root{--nx-accent:#91caff;--nx-violet:#b69aff}
-body{opacity:0;animation:nxPageIn .65s cubic-bezier(.2,.7,.2,1) .04s forwards}
-@keyframes nxPageIn{to{opacity:1}}
-#app{--mx:50%;--my:50%}
-.product-head,.crumbs,.gallery,.buy-card,.content-section{animation:nxRise .7s cubic-bezier(.2,.75,.25,1) both}
-.product-head{animation-delay:.08s}.gallery{animation-delay:.14s}.buy-card{animation-delay:.2s}
-@keyframes nxRise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
-.product-head h1,.section-title,.buy-card h2,.feature-group h3,.step h3,.requirement strong,.subtitle,.description,.feature-list div,.step p,.perks li{
- transition:color .22s ease,text-shadow .22s ease,transform .22s ease;
-}
-.product-head h1:hover,.section-title:hover{color:#fff;text-shadow:0 0 24px #83bfff45}
-.section-title span{transition:filter .25s ease,color .25s ease}
-.section-title:hover span{color:#c5b4ff;filter:drop-shadow(0 0 12px #9a8bff55)}
-.subtitle:hover,.description:hover{color:#e0eaff}
-.feature-list div:hover,.requirement strong:hover,.step p:hover{color:#eef5ff;transform:translateX(3px)}
-.feature-group,.step,.buy-card,.hero-image-wrap,.product-icon{
- position:relative;isolation:isolate;transition:border-color .25s ease,box-shadow .3s ease,transform .3s cubic-bezier(.2,.7,.2,1),background .25s ease;
-}
-.feature-group:before,.step:before,.buy-card:before{
- content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;
- background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),#8bc9ff12,transparent 65%);
- transition:opacity .25s ease;pointer-events:none
-}
-.feature-group:hover:before,.step:hover:before,.buy-card:hover:before{opacity:1}
-.feature-group:hover,.step:hover{transform:translateY(-3px);border-color:#8bc9ff55;box-shadow:0 14px 34px #0003}
-.buy-card:hover{border-color:#8bc9ff55;box-shadow:0 22px 58px #0006}
-.hero-image-wrap{overflow:hidden}
-.hero-image{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s ease}
-.hero-image-wrap:hover .hero-image{transform:scale(1.035);filter:saturate(1.08)}
-.product-icon:hover{transform:translateY(-2px) rotate(-2deg);border-color:#9bcfff88;box-shadow:0 8px 24px #8bc9ff25}
-.thumb{transition:opacity .2s ease,transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.thumb:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0005}
-.buy-button{position:relative;overflow:hidden}
-.buy-button:after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(105deg,transparent 25%,#ffffff55 48%,transparent 70%);transition:transform .65s ease}
-.buy-button:hover:after{transform:translateX(120%)}
-.perks li{transition:transform .2s ease,color .2s ease}
-.perks li:hover{transform:translateX(4px);color:#eff7ff}
-.nx-reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
-.nx-reveal.nx-visible{opacity:1;transform:translateY(0)}
-.nx-reveal:nth-child(2){transition-delay:.07s}.nx-reveal:nth-child(3){transition-delay:.14s}
-.crumbs a{transition:color .2s ease}
-.crumbs a:hover{color:#d5eaff;text-shadow:0 0 12px #8bc9ff55}
-@media(prefers-reduced-motion:reduce){body{opacity:1;animation:none}.product-head,.crumbs,.gallery,.buy-card,.content-section{animation:none}.nx-reveal{opacity:1;transform:none;transition:none}}
+<style id="nexora-product-cleanup">
+/* Clean product layout: consistent type scale, spacing and restrained interaction */
+:root{--nx-text:#edf3ff;--nx-muted:#9ba9bd;--nx-line:#ffffff16;--nx-blue:#91caff}
+body{background:#090e19;color:var(--nx-text)}
+.wrap{max-width:1280px;padding-top:30px}
+.crumbs{font-size:12px;line-height:1.5;margin:2px 0 26px;color:#8291a7}
+.product-head{gap:16px;margin-bottom:26px;align-items:center}
+.product-icon{width:58px;height:58px;border-radius:13px;border:1px solid var(--nx-line);background:#121d2e;object-fit:cover}
+.product-icon-fallback{display:grid;place-items:center;color:#c5dcff;font-size:23px;font-weight:800;background:linear-gradient(145deg,#1d3554,#171c31)}
+.product-head h1{font-size:clamp(27px,3vw,38px);font-weight:750;line-height:1.15;letter-spacing:-1.1px;margin:0 0 6px}
+.subtitle{font-size:13px;line-height:1.5;color:var(--nx-muted)}
+.status{font-size:11px;font-weight:600;margin-top:7px}
+.top-grid{grid-template-columns:minmax(0,1fr) 340px;gap:24px}
+.hero-image-wrap{aspect-ratio:16/9;border:1px solid var(--nx-line);border-radius:14px;background:#111a29;box-shadow:0 12px 35px #0003}
+.hero-image{object-fit:cover}
+.gallery-empty{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;padding:clamp(22px,5vw,54px);overflow:hidden;background:radial-gradient(ellipse at 75% 15%,#4c6fae50,transparent 42%),linear-gradient(135deg,#172b47,#101827 68%,#17182b);color:#9db7d9}
+.gallery-empty:before,.gallery-empty:after{content:"";position:absolute;border:1px solid #c5dcff18;border-radius:50%;width:320px;height:320px;right:-80px;top:-150px}
+.gallery-empty:after{width:210px;height:210px;right:-25px;top:-95px}
+.gallery-empty .cover-mark{position:absolute;right:9%;top:16%;font-size:clamp(100px,18vw,220px);font-weight:900;line-height:1;color:#d9eaff12;letter-spacing:-.1em}
+.gallery-empty span,.gallery-empty strong,.gallery-empty small{position:relative;z-index:1}
+.gallery-empty span{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#9ccfff}
+.gallery-empty strong{font-size:clamp(22px,3vw,34px);font-weight:750;letter-spacing:-.8px;color:#f0f5ff;max-width:75%}
+.gallery-empty small{font-size:9px;letter-spacing:2px;color:#8195b4}
+.thumbs{gap:8px;margin-top:10px}
+.thumb{width:84px;height:56px;border-radius:7px;border-color:var(--nx-line);opacity:.8}
+.buy-card{top:105px;border:1px solid var(--nx-line);border-radius:14px;padding:19px;background:#111a29;box-shadow:0 12px 35px #0003}
+.buy-product-image{display:block;width:100%;height:130px;object-fit:cover;border-radius:9px;margin:0 0 18px;background:#17253a;border:1px solid #ffffff12}
+.buy-product-fallback{display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 70% 20%,#46699b55,transparent 45%),linear-gradient(135deg,#1a2c46,#151b2d)}
+.buy-product-fallback:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #d5e7ff1a;border-radius:50%;right:-30px;top:-75px}
+.buy-product-fallback span{font-size:54px;font-weight:900;letter-spacing:-5px;color:#d9eaff2b}
+.buy-card h2{font-size:14px;line-height:1.4;font-weight:650;color:#dfe9f8;margin:0 0 10px}
+.price{font-size:31px;line-height:1.15;letter-spacing:-.8px;font-weight:750;margin:8px 0 17px}
+.buy-button{border-radius:8px;background:#dcecff;color:#111c2c;padding:13px 16px;font-size:12px;font-weight:750;box-shadow:none}
+.buy-button:hover{background:#fff;transform:translateY(-1px);box-shadow:0 6px 18px #8bc9ff1c}
+.perks{font-size:11px;gap:9px;color:#b5c2d5;margin-top:16px}
+.buy-note{font-size:10px;line-height:1.65}
+.download-prereqs{margin-top:14px;padding:11px 12px;background:#ffffff04;border-color:#ffffff12}
+section.content-section{margin-top:46px}
+.section-title{font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.35px;margin:0 0 15px}
+.section-title span{color:#a9cfff}
+.description{font-size:13px;line-height:1.8;color:#aebbd0;max-width:850px}
+.feature-grid{gap:12px}
+.feature-group{border:1px solid #ffffff13;border-left:2px solid #83bfff;border-radius:10px;background:#ffffff04;padding:16px}
+.feature-group h3{font-size:13px;font-weight:650;line-height:1.4;margin:0 0 11px;color:#e3ecf8}
+.feature-list{font-size:11px;line-height:1.6;color:#aebbd0;gap:8px 14px}
+.requirements{gap:0 28px}
+.requirement{font-size:12px;padding:12px 2px;border-color:#ffffff12}
+.requirement span:first-child{color:#8998ad}
+.requirement strong{font-weight:600;color:#dce6f5}
+.steps{gap:12px}
+.step{padding:17px;border-radius:10px;background:#111a29;border-color:#ffffff13;box-shadow:none}
+.step-number{width:28px;height:28px;font-size:11px;margin-bottom:13px}
+.step h3{font-size:12px;font-weight:650;line-height:1.4;margin:0 0 7px}
+.step p{font-size:11px;line-height:1.65;color:#a5b2c6}
+footer{background:transparent}
+.product-head h1:hover,.section-title:hover,.section-title:hover span{color:inherit;text-shadow:none;filter:none}
+.feature-list div:hover,.requirement strong:hover,.step p:hover{color:inherit;transform:none}
+.feature-group,.step,.buy-card,.hero-image-wrap,.product-icon{transition:border-color .2s ease,box-shadow .2s ease}
+.feature-group:hover,.step:hover{transform:none;box-shadow:0 8px 24px #0002;border-color:#ffffff28}
+.buy-card:hover{box-shadow:0 14px 40px #0004;border-color:#ffffff28}
+.hero-image{transition:transform .35s ease}
+.hero-image-wrap:hover .hero-image{transform:scale(1.015)}
+@media(max-width:900px){.top-grid{grid-template-columns:1fr;gap:16px}.buy-card{order:-1;position:static}.buy-product-image{height:150px}}
+@media(max-width:600px){.wrap{padding:20px 5% 65px}.product-head{gap:12px}.product-icon{width:50px;height:50px}.product-head h1{font-size:25px}.buy-card{padding:16px}.buy-product-image{height:125px}.section-title{font-size:19px}section.content-section{margin-top:38px}.feature-group{padding:14px}.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -197,7 +217,7 @@ function render(p){
  const requirements=Array.isArray(p.requirements)?p.requirements:[];
  const installationSteps=Array.isArray(p.installation_steps)?p.installation_steps:[];
  const buyUrl=p.payment_url||"";
- const image=gallery[0]?'<img class="hero-image" id="heroImage" src="'+esc(gallery[0])+'" alt="'+esc(p.name)+'">':'<div class="gallery-empty">✦</div>';
+ const image=gallery[0]?'<img class="hero-image" id="heroImage" src="'+esc(gallery[0])+'" alt="'+esc(p.name)+'">':'<div class="gallery-empty"><div class="cover-mark">N</div><span>'+esc(p.category||"NEXORA")+'</span><strong>'+esc(p.name)+'</strong><small>PRODUCT PREVIEW</small></div>';
  const thumbs=gallery.length>1?'<div class="thumbs">'+gallery.map((u,i)=>'<img class="thumb '+(!i?'active':'')+'" src="'+esc(u)+'" alt="Vorschau '+(i+1)+'" data-image="'+esc(u)+'">').join("")+'</div>':"";
  const featureHtml=features.length?'<div class="feature-grid">'+features.map((f,i)=>'<article class="feature-group"><h3>✧ '+(typeof f==="string"?"Feature "+(i+1):esc(f.title||"Features"))+'</h3><div class="feature-list">'+(typeof f==="string"?'<div>'+esc(f)+'</div>':(Array.isArray(f.items)?f.items:[f.description||""]).filter(Boolean).map(x=>'<div>'+esc(x)+'</div>').join(""))+'</div></article>').join("")+'</div>':'<p class="description">Weitere Features werden in Kürze ergänzt.</p>';
  const reqHtml=requirements.length?requirements.map((r,i)=>'<div class="requirement"><span>'+esc(typeof r==="string"?"Anforderung "+(i+1):(r.label||r.name||"Anforderung"))+'</span><strong>'+esc(typeof r==="string"?r:(r.value||r.description||""))+'</strong></div>').join(""):'<div class="requirement"><span>Informationen</span><strong>Auf Anfrage</strong></div>';
@@ -220,30 +240,4 @@ function showGate(code,message){const actions=modal.querySelector("#nxGateAction
 document.addEventListener("click",async event=>{const button=event.target.closest("#nxDownloadBtn");if(!button)return;const productId=new URLSearchParams(location.search).get("id");button.disabled=true;button.textContent="Prüfe Voraussetzungen …";try{const {data:{session}}=await supabase.auth.getSession();const headers={"Content-Type":"application/json"};if(session?.access_token)headers.Authorization="Bearer "+session.access_token;const response=await fetch(downloadApi,{method:"POST",headers,body:JSON.stringify({product_id:productId})});if(!response.ok){const result=await response.json().catch(()=>({}));showGate(result.code||"error",result.error||"Der Download wurde nicht freigegeben.");return}if((response.headers.get("content-type")||"").includes("application/json")){const result=await response.json().catch(()=>({}));if(result.redirect_url){window.location.assign(result.redirect_url);return}showGate(result.code||"error",result.error||"Der Download konnte nicht vorbereitet werden.");return}const blob=await response.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;const disposition=response.headers.get("content-disposition")||"";const match=disposition.match(/filename="([^"]+)"/i);a.download=match?.[1]||"NEXORA-Download";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}catch(e){showGate("error","Verbindung fehlgeschlagen. Bitte versuche es erneut.")}finally{button.disabled=false;button.textContent="Download starten ↓"}});
 </script>
 <script type="module" src="auth.js"></script>
-
-<script id="nexora-product-interactions">
-(()=>{
- const app=document.getElementById("app");
- const reveal=()=>{
-  const targets=app.querySelectorAll(".content-section,.feature-group,.step,.requirement");
-  targets.forEach(el=>{if(!el.classList.contains("nx-reveal"))el.classList.add("nx-reveal")});
-  if(!("IntersectionObserver" in window)){targets.forEach(el=>el.classList.add("nx-visible"));return}
-  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
-   if(entry.isIntersecting){entry.target.classList.add("nx-visible");io.unobserve(entry.target)}
-  }),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
-  targets.forEach(el=>{if(!el.classList.contains("nx-visible"))io.observe(el)});
- };
- const glow=e=>{
-  const card=e.target.closest(".feature-group,.step,.buy-card");
-  if(!card)return;
-  const r=card.getBoundingClientRect();
-  card.style.setProperty("--mx",(e.clientX-r.left)+"px");
-  card.style.setProperty("--my",(e.clientY-r.top)+"px");
- };
- app.addEventListener("pointermove",glow,{passive:true});
- const mo=new MutationObserver(()=>{if(app.querySelector(".product-head")){reveal();}});
- mo.observe(app,{childList:true,subtree:true});
- if(app.querySelector(".product-head"))reveal();
-})();
-</script>
 </body></html>
