@@ -5,7 +5,9 @@
   "type": "module",
   "description": "Discord approval workflow for the NEXORA product catalog",
   "scripts": {
-    "register": "node register-commands.mjs"
+    "register": "node register-commands.mjs",
+    "start": "node --env-file=.env index.js",
+    "dev": "node --watch --env-file=.env index.js"
   },
   "engines": {
     "node": ">=20"
