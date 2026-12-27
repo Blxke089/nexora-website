@@ -4,11 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Produkte entdecken | NEXORA</title>
+<title>Unsere Projekte | NEXORA</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEXORA">
-<meta property="og:title" content="Produkte entdecken | NEXORA">
-<meta property="og:description" content="Entdecke die digitalen Kategorien von NEXORA und finde hochwertige FiveM-Scripts und Erweiterungen für deinen Server.">
+<meta property="og:title" content="Unsere Projekte | NEXORA">
+<meta property="og:description" content="Unsere Projekte und digitalen Produkte von NEXORA.">
 <meta name="twitter:card" content="summary">
 <meta name="description" content="Entdecke die digitalen Kategorien von NEXORA und finde hochwertige FiveM-Scripts und Erweiterungen für deinen Server.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -846,7 +846,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 </style>
 <link rel="canonical" href="https://blxke089.github.io/nexora-website/categories.html">
 <meta property="og:url" content="https://blxke089.github.io/nexora-website/categories.html">
-<meta name="twitter:title" content="Produkte entdecken | NEXORA">
+<meta name="twitter:title" content="Unsere Projekte | NEXORA">
 <meta name="twitter:description" content="Entdecke die digitalen Kategorien von NEXORA und finde hochwertige FiveM-Scripts und Erweiterungen für deinen Server.">
 
 <style>
@@ -935,6 +935,19 @@ footer{padding:28px 20px;border-top:1px solid rgba(255,255,255,.06);color:#77798
 @media(max-width:560px){.navbar{padding:12px 4%;}.hero{height:520px;min-height:460px;padding:0 20px 50px}.hero h1{font-size:clamp(39px,11vw,58px);letter-spacing:-2px}.hero-content p{font-size:14px}.main-content{padding:48px 18px 70px}.section-heading{margin-bottom:24px}.card-bottom{align-items:flex-start}.card-button{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.product-card,.card-button{transition:none}.hero-content{animation:none}}
 </style>
+
+<style id="nexora-projects-only">
+/* Compact project listing: no marketing hero, just projects and filter */
+body{padding-top:74px}
+.main-content{min-height:calc(100vh - 150px);padding:56px 24px 88px;background:linear-gradient(180deg,#080914,#0a0b18 60%,#080914)}
+.content-inner{max-width:1160px}
+.section-heading.projects-heading{text-align:left;margin:0 0 25px}
+.projects-heading h1{font-size:clamp(28px,4vw,38px);font-weight:780;letter-spacing:-1.1px;line-height:1.2;color:#f4f3fa}
+.search-wrap{max-width:none;margin:0 0 26px}
+.search-wrap input{height:50px;border-radius:10px;background:#10111f;border-color:#29283a}
+.product-grid{gap:18px}
+@media(max-width:560px){body{padding-top:90px}.main-content{padding:38px 18px 65px}.section-heading.projects-heading{margin-bottom:20px}.projects-heading h1{font-size:27px}}
+</style>
 </head>
 
 <body>
@@ -968,35 +981,18 @@ footer{padding:28px 20px;border-top:1px solid rgba(255,255,255,.06);color:#77798
 </nav>
 </header>
 
-<section class="hero">
 
-    <!-- Einzelnes Hintergrundvideo: spart einen zusätzlichen Videodecoder -->
-    <div class="hero-image" role="img" aria-label="Abstraktes blau-violettes digitales Lichtdesign"></div>
-
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content">
-        <div class="hero-tag">NEXORA MARKETPLACE</div>
-        <h1>Unsere <span>Produkte</span></h1>
-        <p>
-            Entdecke hochwertige digitale Ressourcen, individuelle Systeme
-            und exklusive Erweiterungen für deine Projekte.
-        </p>
-    </div>
-</section>
 
 <main class="main-content">
 <div class="content-inner">
 
-    <div class="section-heading">
-        <div class="eyebrow">EXPLORE NEXORA</div>
-        <h2>Finde deine nächste Erweiterung.</h2>
-        <p>Wähle eine Kategorie und entdecke unsere digitalen Ressourcen.</p>
+    <div class="section-heading projects-heading">
+        <h1>Unsere Projekte</h1>
     </div>
 
     <div class="search-wrap">
         <span class="search-icon">⌕</span>
-        <input type="text" id="productSearch" placeholder="Kategorien durchsuchen ...">
+        <input type="text" id="productSearch" placeholder="Projekte filtern ...">
     </div>
 
     <div class="product-grid" id="productGrid" aria-live="polite"></div>
