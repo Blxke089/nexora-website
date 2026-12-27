@@ -183,6 +183,84 @@ footer{background:transparent}
 @media(max-width:600px){.wrap{padding:20px 5% 65px}.product-head{gap:12px}.product-icon{width:50px;height:50px}.product-head h1{font-size:25px}.buy-card{padding:16px}.buy-product-image{height:125px}.section-title{font-size:19px}section.content-section{margin-top:38px}.feature-group{padding:14px}.steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
+
+<style id="nexora-product-modern-atmosphere">
+:root{--nx-blue:#77c7ff;--nx-violet:#a68aff;--nx-text:#f2f6ff;--nx-muted:#a8b7ce;--nx-border:#a9c8ff20}
+html{scroll-behavior:smooth}
+body{position:relative;isolation:isolate;overflow-x:hidden;background:#080d19!important;color:var(--nx-text)!important}
+body:before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(ellipse at 12% 8%,#347edb30,transparent 34%),radial-gradient(ellipse at 88% 26%,#8249c72b,transparent 32%),radial-gradient(ellipse at 50% 100%,#1d5b8c16,transparent 42%),linear-gradient(180deg,#0a1120,#080c17 58%,#070a13)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.16;background-image:linear-gradient(#8dbbff12 1px,transparent 1px),linear-gradient(90deg,#8dbbff12 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 72%,transparent)}
+.nx-main-nav{background:rgba(7,11,22,.84)!important;border-bottom:1px solid #ffffff14!important;box-shadow:0 10px 40px #0003!important;backdrop-filter:blur(22px)!important}
+.wrap{position:relative;max-width:1320px;padding-top:34px}
+.wrap:before,.wrap:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(75px);opacity:.2;animation:nxFloat 13s ease-in-out infinite alternate}
+.wrap:before{width:360px;height:360px;top:80px;left:-230px;background:#357fe7}
+.wrap:after{width:390px;height:390px;top:430px;right:-260px;background:#874acb;animation-delay:-5s}
+@keyframes nxFloat{from{transform:translate3d(0,-12px,0) scale(.92)}to{transform:translate3d(22px,28px,0) scale(1.08)}}
+.crumbs{font-size:11px;letter-spacing:.1px;color:#899bb5;margin:8px 0 28px}
+.crumbs a{transition:color .2s ease}.crumbs a:hover{color:#b6dcff}
+.product-head{gap:17px;margin:0 0 27px;animation:nxEnter .65s cubic-bezier(.2,.7,.2,1) both}
+@keyframes nxEnter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.product-icon{width:62px;height:62px;border-radius:16px;border:1px solid #a6ceff2c;background:linear-gradient(145deg,#203957,#171c31);box-shadow:0 10px 28px #0004;object-fit:cover}
+.product-icon-fallback{display:grid;place-items:center;color:#c8e3ff;font-size:25px;font-weight:900;letter-spacing:-2px}
+.product-head h1{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-1.8px;font-weight:800}
+.subtitle{color:#a7b8d0;font-size:13px}
+.status{color:#83ddb6;font-size:11px;letter-spacing:.25px}
+.top-grid{grid-template-columns:minmax(0,1fr) 355px;gap:24px;align-items:start}
+.gallery{animation:nxEnter .7s .08s both}
+.hero-image-wrap{aspect-ratio:16/9;border:1px solid #9bcaff32;border-radius:17px;background:#0d1728;box-shadow:0 22px 65px #0006,0 0 35px #367bc31a;overflow:hidden}
+.hero-image{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+.hero-image-wrap:hover .hero-image{transform:scale(1.025);filter:saturate(1.08)}
+.gallery-empty{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:9px;padding:clamp(24px,5vw,58px);background:radial-gradient(ellipse at 75% 22%,#4b8acb55,transparent 42%),radial-gradient(ellipse at 18% 100%,#7b55c044,transparent 46%),linear-gradient(135deg,#182e4a,#0c1729 68%,#17172d);color:#d9eaff}
+.gallery-empty:before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg,transparent,#8fcaff1c,transparent,#a88aff22,transparent);animation:nxSpin 24s linear infinite}
+@keyframes nxSpin{to{transform:rotate(360deg)}}
+.gallery-empty .cover-mark{font-size:clamp(120px,20vw,245px);right:8%;top:5%;color:#e1f1ff10;text-shadow:0 0 70px #84caff20}
+.gallery-empty span{font-size:10px;letter-spacing:2.2px;color:#a8d7ff}
+.gallery-empty strong{font-size:clamp(24px,3vw,38px);font-weight:800;letter-spacing:-1px}
+.gallery-empty small{font-size:9px;letter-spacing:2px;color:#92a9c6}
+.thumbs{gap:10px;margin-top:12px}
+.thumb{width:88px;height:58px;border-radius:9px;border:1px solid #ffffff20;opacity:.62;transition:opacity .2s,transform .2s,border-color .2s,box-shadow .2s}
+.thumb:hover,.thumb.active{opacity:1;transform:translateY(-2px);border-color:#8ecaff;box-shadow:0 7px 22px #0005}
+.buy-card{top:98px;overflow:hidden;border:1px solid #a7caff2b;border-radius:17px;padding:19px;background:linear-gradient(155deg,rgba(23,36,57,.96),rgba(12,20,34,.97));box-shadow:0 22px 60px #0006;backdrop-filter:blur(16px);animation:nxEnter .7s .16s both;transition:transform .25s,border-color .25s,box-shadow .25s}
+.buy-card:hover{border-color:#8dcaff55;box-shadow:0 25px 65px #0007,0 0 28px #4388d51a}
+.buy-product-image{width:100%;height:145px;display:block;object-fit:cover;border-radius:11px;border:1px solid #ffffff19;margin:0 0 17px;background:#14243a}
+.buy-product-fallback{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;overflow:hidden;background:radial-gradient(circle at 70% 20%,#5a91c744,transparent 42%),linear-gradient(135deg,#1b3554,#151c31)}
+.buy-product-fallback:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #d5eaff1b;border-radius:50%;right:-35px;top:-95px;box-shadow:0 0 0 25px #d5eaff08,0 0 0 50px #d5eaff05}
+.buy-product-fallback span{font-size:58px;line-height:1;font-weight:900;letter-spacing:-5px;color:#d9eaff50}
+.buy-product-fallback small{font-size:9px;letter-spacing:2px;color:#a9c9ed}
+.buy-card-kicker{font-size:9px;letter-spacing:2px;font-weight:800;color:#91caff;margin-bottom:8px}
+.buy-card h2{font-size:15px;color:#eaf2ff;font-weight:700;margin-bottom:12px}
+.price{font-size:34px;font-weight:800;letter-spacing:-1.2px;color:#f5f8ff}
+.price small{color:#91a4be}
+.buy-button{background:linear-gradient(105deg,#7ccaff,#a68bff);color:#091425;border:1px solid #ffffff45;border-radius:10px;padding:14px 18px;font-size:12px;font-weight:800;box-shadow:0 8px 25px #579bff24;transition:transform .2s,filter .2s,box-shadow .2s}
+.buy-button:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 12px 30px #579bff40}
+.perks{color:#c0cde0}
+.buy-note{border-color:#ffffff16;color:#93a5bd}
+.download-prereqs{background:linear-gradient(135deg,#7bbcff0c,#a68bff0b);border-color:#a9c8ff24}
+section.content-section{position:relative;margin-top:54px;padding-top:2px;animation:nxEnter .7s both}
+.section-title{font-size:23px;letter-spacing:-.7px;font-weight:780;color:#f0f5ff;margin-bottom:17px}
+.section-title span{background:linear-gradient(100deg,#a8d9ff,#b9a2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.description{font-size:13px;line-height:1.9;color:#b1bfd3;max-width:930px}
+.feature-grid{gap:14px}
+.feature-group{position:relative;overflow:hidden;border:1px solid #a9c8ff1b;border-left:2px solid #82caff;border-radius:13px;background:linear-gradient(145deg,#17253a9c,#101a2b9c);padding:19px;transition:transform .24s,border-color .24s,box-shadow .24s}
+.feature-group:after,.step:after{content:"";position:absolute;width:180px;height:180px;right:-120px;top:-125px;border-radius:50%;background:#79baff20;filter:blur(38px);opacity:.5;pointer-events:none;transition:opacity .25s,transform .25s}
+.feature-group:hover,.step:hover{transform:translateY(-3px);border-color:#8bc9ff55;box-shadow:0 14px 35px #0004}
+.feature-group:hover:after,.step:hover:after{opacity:.9;transform:scale(1.3)}
+.feature-group h3{color:#e5efff;font-size:13px;font-weight:700}
+.feature-list{color:#b5c5d9;font-size:12px;line-height:1.65}
+.feature-list div:before{color:#8ecaff}
+.requirement{border-color:#ffffff17}
+.requirement span:first-child{color:#93a5bd}
+.requirement strong{color:#e1eafa}
+.step{position:relative;overflow:hidden;border:1px solid #a9c8ff20;border-radius:13px;background:linear-gradient(145deg,#17253a,#101a2b);padding:20px;transition:transform .24s,border-color .24s,box-shadow .24s}
+.step-number{background:linear-gradient(135deg,#82caff24,#a68bff20);border:1px solid #8fcaff28;color:#a9d8ff}
+.step h3{color:#e8f1ff}
+.step p{color:#aebdd1}
+.empty{border:1px solid #a9c8ff20;border-radius:16px;background:#111b2d;padding:75px 20px;box-shadow:0 18px 50px #0004}
+footer{position:relative;background:#070b14;border-color:#ffffff14;color:#8291a8}
+@media(max-width:900px){.top-grid{grid-template-columns:1fr;gap:18px}.buy-card{position:relative;top:auto;order:0}.gallery{order:1}.buy-product-image{height:170px}}
+@media(max-width:600px){.wrap{padding:20px 5% 68px}.product-head{gap:12px}.product-icon{width:52px;height:52px}.product-head h1{font-size:27px}.buy-card{padding:16px}.buy-product-image{height:130px}.section-title{font-size:20px}section.content-section{margin-top:42px}.feature-group,.step{padding:16px}}
+@media(prefers-reduced-motion:reduce){.wrap:before,.wrap:after,.gallery-empty:before{animation:none!important}.product-head,.gallery,.buy-card,section.content-section{animation:none!important}.feature-group,.step,.buy-card,.hero-image,.thumb,.buy-button{transition:none!important}}
+</style>
 </head>
 <body>
 <nav class="nx-main-nav">
@@ -221,7 +299,7 @@ function render(p){
  const thumbs=gallery.length>1?'<div class="thumbs">'+gallery.map((u,i)=>'<img class="thumb '+(!i?'active':'')+'" src="'+esc(u)+'" alt="Vorschau '+(i+1)+'" data-image="'+esc(u)+'">').join("")+'</div>':"";
  const featureHtml=features.length?'<div class="feature-grid">'+features.map((f,i)=>'<article class="feature-group"><h3>✧ '+(typeof f==="string"?"Feature "+(i+1):esc(f.title||"Features"))+'</h3><div class="feature-list">'+(typeof f==="string"?'<div>'+esc(f)+'</div>':(Array.isArray(f.items)?f.items:[f.description||""]).filter(Boolean).map(x=>'<div>'+esc(x)+'</div>').join(""))+'</div></article>').join("")+'</div>':'<p class="description">Weitere Features werden in Kürze ergänzt.</p>';
  const reqHtml=requirements.length?requirements.map((r,i)=>'<div class="requirement"><span>'+esc(typeof r==="string"?"Anforderung "+(i+1):(r.label||r.name||"Anforderung"))+'</span><strong>'+esc(typeof r==="string"?r:(r.value||r.description||""))+'</strong></div>').join(""):'<div class="requirement"><span>Informationen</span><strong>Auf Anfrage</strong></div>';
- app.innerHTML='<div class="crumbs"><a href="index.html">Home</a><span>›</span><a href="categories.html">Produkte</a><span>›</span><a href="fivem.html?category='+encodeURIComponent(p.category||"")+'">'+esc(p.category||"Shop")+'</a><span>›</span><strong>'+esc(p.name)+'</strong></div><header class="product-head">'+(p.image_url?'<img class="product-icon" src="'+esc(p.image_url)+'" alt="">':'<div class="product-icon"></div>')+'<div><h1>'+esc(p.name)+'</h1><div class="subtitle">'+esc(p.category||"NEXORA Produkt")+'</div><div class="status">Im NEXORA Shop verfügbar</div></div></header><div class="top-grid"><div class="gallery"><div class="hero-image-wrap">'+image+'</div>'+thumbs+'</div><aside class="buy-card"><h2>Produkt kaufen</h2><div class="price">'+(Number(p.price)===0?"Kostenlos":money(p.price))+' <small>'+(Number(p.price)===0?"":"Einmalzahlung")+'</small></div>'+(buyUrl?'<a class="buy-button" href="'+esc(buyUrl)+'" target="_blank" rel="noopener">Jetzt kaufen&nbsp; →</a>':Number(p.price)===0?'<button class="buy-button" id="nxDownloadBtn" type="button">Download starten&nbsp; ↓</button>':'<span class="buy-button disabled">Kauf bald verfügbar</span>')+'<ul class="perks"><li>Direkte Produktinformationen</li><li>Support über unsere Community</li><li>Updates und weitere Infos über NEXORA</li></ul><div class="download-prereqs"><strong class="download-prereqs-title">Voraussetzungen für den Download</strong><ul><li>Bei NEXORA angemeldet sein</li><li>Mitglied im NEXORA Discord sein</li></ul></div><div class="buy-note">Bei Fragen zum Produkt hilft dir unser <a href="https://discord.gg/UwwzZckFVT" style="color:var(--pink)">Discord-Support</a> gerne weiter.</div></aside></div><section class="content-section"><h2 class="section-title">Was <span>'+esc(p.name)+'</span> bietet</h2><p class="description">'+esc(p.long_description||p.description||"Für dieses Produkt wurde noch keine ausführliche Beschreibung hinterlegt.")+'</p></section><section class="content-section"><h2 class="section-title">Features <span>& Funktionen</span></h2>'+featureHtml+'</section><section class="content-section"><h2 class="section-title">Was du <span>benötigst</span></h2><div class="requirements">'+reqHtml+(p.version?'<div class="requirement"><span>Version</span><strong>'+esc(p.version)+'</strong></div>':"")+'</div></section><section class="content-section"><h2 class="section-title">So <span>startest</span> du</h2><div class="steps">' + (installationSteps.length ? installationSteps.map((step,i)=>'<article class="step"><div class="step-number">'+(i+1)+'</div><h3>Schritt '+(i+1)+'</h3><p>'+esc(step)+'</p></article>').join("") : '<article class="step"><div class="step-number">1</div><h3>Installationshinweise folgen</h3><p>Die genauen Schritte werden vom Produktteam ergänzt.</p></article>') + '</div></section>';
+ app.innerHTML='<div class="crumbs"><a href="index.html">Home</a><span>›</span><a href="categories.html">Produkte</a><span>›</span><a href="fivem.html?category='+encodeURIComponent(p.category||"")+'">'+esc(p.category||"Shop")+'</a><span>›</span><strong>'+esc(p.name)+'</strong></div><header class="product-head">'+(p.image_url?'<img class="product-icon" src="'+esc(p.image_url)+'" alt="">':'<div class="product-icon product-icon-fallback">N</div>')+'<div><h1>'+esc(p.name)+'</h1><div class="subtitle">'+esc(p.category||"NEXORA Produkt")+'</div><div class="status">Im NEXORA Shop verfügbar</div></div></header><div class="top-grid"><div class="gallery"><div class="hero-image-wrap">'+image+'</div>'+thumbs+'</div><aside class="buy-card">'+(gallery[0]?'<img class="buy-product-image" src="'+esc(gallery[0])+'" alt="'+esc(p.name)+'">':'<div class="buy-product-image buy-product-fallback"><span>N</span><small>'+esc(p.category||"NEXORA")+'</small></div>')+'<div class="buy-card-kicker">NEXORA STORE</div><h2>Produkt kaufen</h2><div class="price">'+(Number(p.price)===0?"Kostenlos":money(p.price))+' <small>'+(Number(p.price)===0?"":"Einmalzahlung")+'</small></div>'+(buyUrl?'<a class="buy-button" href="'+esc(buyUrl)+'" target="_blank" rel="noopener">Jetzt kaufen&nbsp; →</a>':Number(p.price)===0?'<button class="buy-button" id="nxDownloadBtn" type="button">Download starten&nbsp; ↓</button>':'<span class="buy-button disabled">Kauf bald verfügbar</span>')+'<ul class="perks"><li>Direkte Produktinformationen</li><li>Support über unsere Community</li><li>Updates und weitere Infos über NEXORA</li></ul><div class="download-prereqs"><strong class="download-prereqs-title">Voraussetzungen für den Download</strong><ul><li>Bei NEXORA angemeldet sein</li><li>Mitglied im NEXORA Discord sein</li></ul></div><div class="buy-note">Bei Fragen zum Produkt hilft dir unser <a href="https://discord.gg/UwwzZckFVT" style="color:var(--pink)">Discord-Support</a> gerne weiter.</div></aside></div><section class="content-section"><h2 class="section-title">Was <span>'+esc(p.name)+'</span> bietet</h2><p class="description">'+esc(p.long_description||p.description||"Für dieses Produkt wurde noch keine ausführliche Beschreibung hinterlegt.")+'</p></section><section class="content-section"><h2 class="section-title">Features <span>& Funktionen</span></h2>'+featureHtml+'</section><section class="content-section"><h2 class="section-title">Was du <span>benötigst</span></h2><div class="requirements">'+reqHtml+(p.version?'<div class="requirement"><span>Version</span><strong>'+esc(p.version)+'</strong></div>':"")+'</div></section><section class="content-section"><h2 class="section-title">So <span>startest</span> du</h2><div class="steps">' + (installationSteps.length ? installationSteps.map((step,i)=>'<article class="step"><div class="step-number">'+(i+1)+'</div><h3>Schritt '+(i+1)+'</h3><p>'+esc(step)+'</p></article>').join("") : '<article class="step"><div class="step-number">1</div><h3>Installationshinweise folgen</h3><p>Die genauen Schritte werden vom Produktteam ergänzt.</p></article>') + '</div></section>';
  app.querySelectorAll("[data-image]").forEach(t=>t.addEventListener("click",()=>{document.getElementById("heroImage").src=t.dataset.image;app.querySelectorAll(".thumb").forEach(x=>x.classList.toggle("active",x===t));}));
 }
 if(!id){app.innerHTML='<div class="empty"><h2>Kein Produkt ausgewählt</h2><p>Bitte öffne ein Produkt aus unserem Shop.</p><a href="categories.html">Zum Shop →</a></div>';}
@@ -240,4 +318,26 @@ function showGate(code,message){const actions=modal.querySelector("#nxGateAction
 document.addEventListener("click",async event=>{const button=event.target.closest("#nxDownloadBtn");if(!button)return;const productId=new URLSearchParams(location.search).get("id");button.disabled=true;button.textContent="Prüfe Voraussetzungen …";try{const {data:{session}}=await supabase.auth.getSession();const headers={"Content-Type":"application/json"};if(session?.access_token)headers.Authorization="Bearer "+session.access_token;const response=await fetch(downloadApi,{method:"POST",headers,body:JSON.stringify({product_id:productId})});if(!response.ok){const result=await response.json().catch(()=>({}));showGate(result.code||"error",result.error||"Der Download wurde nicht freigegeben.");return}if((response.headers.get("content-type")||"").includes("application/json")){const result=await response.json().catch(()=>({}));if(result.redirect_url){window.location.assign(result.redirect_url);return}showGate(result.code||"error",result.error||"Der Download konnte nicht vorbereitet werden.");return}const blob=await response.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;const disposition=response.headers.get("content-disposition")||"";const match=disposition.match(/filename="([^"]+)"/i);a.download=match?.[1]||"NEXORA-Download";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}catch(e){showGate("error","Verbindung fehlgeschlagen. Bitte versuche es erneut.")}finally{button.disabled=false;button.textContent="Download starten ↓"}});
 </script>
 <script type="module" src="auth.js"></script>
+
+<script id="nexora-product-motion">
+(()=>{
+ const app=document.getElementById("app");
+ if(!app)return;
+ const reveal=()=>{
+  const sections=app.querySelectorAll(".content-section");
+  if(!("IntersectionObserver" in window)){sections.forEach(x=>x.classList.add("nx-in-view"));return}
+  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add("nx-in-view");io.unobserve(entry.target)}
+  }),{threshold:.08,rootMargin:"0px 0px -35px 0px"});
+  sections.forEach(x=>io.observe(x));
+ };
+ const mo=new MutationObserver(()=>{if(app.querySelector(".product-head"))reveal()});
+ mo.observe(app,{childList:true,subtree:true});
+ if(app.querySelector(".product-head"))reveal();
+})();
+</script>
+<style>
+.content-section{opacity:1}
+.content-section.nx-in-view{animation:nxEnter .65s cubic-bezier(.2,.7,.2,1) both}
+</style>
 </body></html>
