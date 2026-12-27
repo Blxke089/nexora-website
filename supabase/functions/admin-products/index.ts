@@ -20,7 +20,7 @@ Deno.serve(async (req) => {
     if (!url || !serviceKey) return json({ error: "Backend is not configured" }, 500);
     const db = createClient(url, serviceKey, { auth: { persistSession: false } });
 
-    const storeDiscordImage = async (input: any) => {
+    const storeDiscordImage = async (input: any, folder = "products") => {
       const source = String(input?.url || "");
       let sourceUrl: URL;
       try { sourceUrl = new URL(source); } catch { throw new Error("Ungültiger Bild-Upload."); }
@@ -38,7 +38,8 @@ Deno.serve(async (req) => {
       if (actualType !== contentType || bytes.length < 1 || bytes.length > 8 * 1024 * 1024) {
         throw new Error("Der Bildtyp oder die Dateigröße stimmt nicht mit dem Upload überein.");
       }
-      const path = `products/${crypto.randomUUID()}.${allowedTypes[contentType]}`;
+      const safeFolder = ["products", "categories", "top-categories"].includes(folder) ? folder : "products";
+      const path = `${safeFolder}/${crypto.randomUUID()}.${allowedTypes[contentType]}`;
       const { error: uploadError } = await db.storage.from("nexora-product-images").upload(path, bytes, {
         contentType, upsert: false, cacheControl: "31536000"
       });
@@ -46,6 +47,47 @@ Deno.serve(async (req) => {
       const { data } = db.storage.from("nexora-product-images").getPublicUrl(path);
       return data.publicUrl;
     };
+
+    if (body.action === "list_categories" || body.action === "list_top_categories") {
+      const table = body.action === "list_categories" ? "shop_categories" : "shop_top_categories";
+      const { data, error } = await db.from(table).select("*").order("sort_order").order("name");
+      if (error) throw error;
+      return json({ categories: data || [] });
+    }
+    if (body.action === "create_top_category" || body.action === "update_top_category") {
+      const p = body.category || {}; const name = String(p.name || "").trim();
+      if (name.length < 2 || name.length > 50) return json({ error: "Name muss 2 bis 50 Zeichen lang sein." }, 400);
+      const patch: Record<string, unknown> = { name, description: String(p.description || "").trim().slice(0, 300), sort_order: Math.max(0, Math.min(10000, Number(p.sort_order) || 0)), updated_at: new Date().toISOString() };
+      if (body.image) patch.image_url = await storeDiscordImage(body.image, "top-categories");
+      let query;
+      if (body.action === "create_top_category") { patch.created_by_discord_id = actor; query = db.from("shop_top_categories").insert(patch); }
+      else { const oldName = String(p.current_name || "").trim(); if (!oldName) return json({ error: "Bisherigen Namen angeben." }, 400); query = db.from("shop_top_categories").update(patch).ilike("name", oldName); }
+      const { data, error } = await query.select("*").single(); if (error) throw error; return json({ category: data });
+    }
+    if (body.action === "delete_top_category") {
+      const name = String(body.name || "").trim(); const { data: top, error: findError } = await db.from("shop_top_categories").select("id,name").ilike("name", name).single(); if (findError) throw findError;
+      const { count, error: countError } = await db.from("shop_categories").select("id", { count: "exact", head: true }).eq("top_category_id", top.id); if (countError) throw countError;
+      if ((count || 0) > 0) return json({ error: "Die Hauptkategorie enthält noch Unterkategorien. Bitte diese zuerst verschieben oder löschen." }, 409);
+      const { error } = await db.from("shop_top_categories").delete().eq("id", top.id); if (error) throw error; return json({ ok: true, name: top.name });
+    }
+    if (body.action === "create_category" || body.action === "update_category") {
+      const p = body.category || {}; const name = String(p.name || "").trim();
+      if (name.length < 2 || name.length > 50) return json({ error: "Name muss 2 bis 50 Zeichen lang sein." }, 400);
+      const patch: Record<string, unknown> = { name, description: String(p.description || "").trim().slice(0, 300), sort_order: Math.max(0, Math.min(10000, Number(p.sort_order) || 0)) };
+      const topName = String(p.top_category || "").trim();
+      if (topName) { const { data: top, error: topError } = await db.from("shop_top_categories").select("id").ilike("name", topName).single(); if (topError) throw new Error("Hauptkategorie nicht gefunden. Bitte /topcategory list prüfen."); patch.top_category_id = top.id; }
+      if (body.image) patch.image_url = await storeDiscordImage(body.image, "categories");
+      let query;
+      if (body.action === "create_category") { patch.created_by_discord_id = actor; query = db.from("shop_categories").insert(patch); }
+      else { const oldName = String(p.current_name || "").trim(); if (!oldName) return json({ error: "Bisherigen Kategorienamen angeben." }, 400); query = db.from("shop_categories").update(patch).ilike("name", oldName); }
+      const { data, error } = await query.select("*").single(); if (error) throw error; return json({ category: data });
+    }
+    if (body.action === "delete_category") {
+      const name = String(body.name || "").trim(); const { data: category, error: findError } = await db.from("shop_categories").select("id,name").ilike("name", name).single(); if (findError) throw findError;
+      const { count, error: countError } = await db.from("products").select("id", { count: "exact", head: true }).ilike("category", category.name); if (countError) throw countError;
+      if ((count || 0) > 0) return json({ error: "Diese Kategorie enthält noch Produkte. Verschiebe oder lösche sie zuerst." }, 409);
+      const { error } = await db.from("shop_categories").delete().eq("id", category.id); if (error) throw error; return json({ ok: true, name: category.name });
+    }
 
     if (body.action === "create") {
       const p = body.product || {};
