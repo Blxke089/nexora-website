@@ -101,7 +101,6 @@ client.on("interactionCreate", async interaction => {
           name: interaction.options.getString("name", true).trim(),
           category: interaction.options.getString("category", true).trim(),
           price: interaction.options.getNumber("price", true),
-          description: interaction.options.getString("description", true).trim(),
           description: interaction.options.getString("description", true).trim()
         },
         image: { url: image.url, content_type: image.contentType, size: image.size, name: image.name }
