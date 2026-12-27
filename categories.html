@@ -948,20 +948,54 @@ body{padding-top:74px}
 .product-grid{gap:18px}
 @media(max-width:560px){body{padding-top:90px}.main-content{padding:38px 18px 65px}.section-heading.projects-heading{margin-bottom:20px}.projects-heading h1{font-size:27px}}
 </style>
+
+<style id="nexora-projects-modern-fix">
+/* Rebuilt projects header and atmospheric background */
+:root{--project-blue:#82c5ff;--project-violet:#a98bff}
+body{padding-top:76px;background:#070b16;color:#f2f5ff;overflow-x:hidden}
+.nx-main-nav{position:fixed!important;top:0!important;left:0!important;width:100%!important;min-height:74px;padding:16px max(5%,calc((100% - 1240px)/2))!important;background:rgba(7,11,22,.86)!important;border-bottom:1px solid #ffffff12!important;box-shadow:0 10px 35px #0003!important;backdrop-filter:blur(22px)!important}
+.nx-main-nav .logo{filter:drop-shadow(0 0 12px #72aaff30)!important}
+.nx-main-nav .nav-links{gap:28px!important}
+.nx-main-nav .nav-links a{font-size:13px!important}
+.main-content{position:relative;isolation:isolate;min-height:calc(100vh - 74px);padding:0 24px 100px!important;overflow:hidden;background:radial-gradient(ellipse at 12% 18%,#244b8733,transparent 35%),radial-gradient(ellipse at 88% 28%,#623c9630,transparent 34%),linear-gradient(180deg,#0a1020 0%,#080b16 48%,#070a13 100%)!important}
+.main-content:before{display:block!important;opacity:.12!important;background-size:58px 58px!important;mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%)!important}
+.projects-backdrop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.projects-orb{position:absolute;width:480px;height:480px;border-radius:50%;filter:blur(100px);opacity:.2}
+.projects-orb-one{top:-250px;left:-120px;background:#347edb}
+.projects-orb-two{top:40px;right:-230px;background:#8b4bc9;opacity:.17}
+.projects-grid-lines{position:absolute;inset:0;opacity:.13;background-image:linear-gradient(#8eb9ff12 1px,transparent 1px),linear-gradient(90deg,#8eb9ff12 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 65%,transparent)}
+.content-inner{max-width:1160px;padding-top:74px}
+.projects-hero{position:relative;margin:0 0 32px;padding:24px 0 22px}
+.projects-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:16px;color:#aabbd6;font-size:10px;font-weight:700;letter-spacing:2.2px}
+.projects-eyebrow span{width:7px;height:7px;border-radius:50%;background:#83c6ff;box-shadow:0 0 14px #83c6ff}
+.projects-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-2px;font-weight:800;color:#f5f7ff}
+.projects-hero h1 span{background:linear-gradient(100deg,#a9d8ff,#b9a2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.projects-rule{width:78px;height:3px;margin-top:22px;border-radius:3px;background:linear-gradient(90deg,#7ccaff,#a88bff);box-shadow:0 0 18px #83baff55}
+.search-wrap{max-width:none;margin:0 0 26px;z-index:2}
+.search-wrap input{height:54px;padding:0 20px 0 50px;border-radius:12px;border:1px solid #8daeff25;background:rgba(15,23,41,.8);box-shadow:0 12px 35px #0002;backdrop-filter:blur(12px);font-size:13px;transition:border-color .2s,box-shadow .2s,background .2s}
+.search-wrap input:focus{border-color:#86bfff88;box-shadow:0 0 0 4px #80baff12,0 12px 35px #0003;background:#111b30}
+.search-icon{left:19px;color:#9ebde7}
+.product-grid{gap:18px}
+.product-card{min-height:275px;padding:25px;border:1px solid #ffffff18;border-radius:16px;background:linear-gradient(145deg,rgba(20,29,49,.96),rgba(12,18,33,.97) 75%);box-shadow:0 16px 42px #0003;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.product-card:before{inset:-1px;opacity:.42;filter:blur(1px)}
+.product-card:after{inset:1px;border-radius:15px;background:linear-gradient(145deg,#141d31f5,#0d1425f7 75%)}
+.product-card:hover{transform:translateY(-5px);border-color:#8ebeff55;box-shadow:0 22px 50px #0005,0 0 30px #4c87d51a}
+.card-icon{background:linear-gradient(145deg,#253b60,#29203f);border-color:#8bbaff30;color:#c5ddff;box-shadow:inset 0 1px #ffffff18,0 8px 24px #0002}
+.card-title{font-size:20px;letter-spacing:-.45px;font-weight:750;color:#f1f5ff}
+.card-description{color:#aab8cf;font-size:13px;line-height:1.75}
+.product-status{letter-spacing:.5px}
+.card-button{background:linear-gradient(105deg,#5798e8,#8b68d5);box-shadow:0 7px 22px #4d80cf25}
+.card-button:hover{background:linear-gradient(105deg,#70b1ff,#a17be9);box-shadow:0 9px 26px #6a9ce944}
+footer{position:relative;background:#070a13;border-color:#ffffff12;color:#7e8ba2}
+@media(max-width:850px){.content-inner{padding-top:56px}.projects-hero{text-align:center}.projects-eyebrow{justify-content:center}.projects-rule{margin-left:auto;margin-right:auto}}
+@media(max-width:700px){body{padding-top:90px}.nx-main-nav{min-height:88px!important;padding:10px 4%!important}.main-content{padding:0 18px 70px!important}.content-inner{padding-top:40px}.projects-hero{margin-bottom:24px;padding:12px 0 18px}.projects-hero h1{font-size:clamp(32px,9vw,44px);letter-spacing:-1.3px}.search-wrap input{height:50px}.product-card{padding:21px;min-height:245px}.card-bottom{gap:10px}}
+@media(prefers-reduced-motion:reduce){.product-card,.card-button{transition:none!important}}
+</style>
 </head>
 
 <body>
 
-<header class="navbar">
-    <div class="nav-brand-group"><a href="index.html" class="logo">NEXORA</a>
-    <details class="legal-menu">
-  <summary>Terms of Use <span aria-hidden="true">⌄</span></summary>
-  <div class="legal-menu-panel">
-    <a href="terms.html">Terms of Use</a>
-    <a href="community-guidelines.html">Community Guidelines</a></div>
-</details></div>
-
-    <nav class="nx-main-nav">
+<nav class="nx-main-nav">
   <div class="nav-brand-group">
     <a href="index.html#home" class="logo">NEX<span>ORA</span></a>
     <details class="legal-menu">
@@ -976,19 +1010,20 @@ body{padding-top:74px}
     <a href="index.html#home">Home</a>
     <a href="index.html#about">Über uns</a>
     <a href="index.html#roadmap">Roadmap</a>
-    <a href="categories.html">Produkte</a>
+    <a href="categories.html" class="active">Produkte</a>
   </div>
 </nav>
-</header>
 
 
 
 <main class="main-content">
+<div class="projects-backdrop" aria-hidden="true"><div class="projects-orb projects-orb-one"></div><div class="projects-orb projects-orb-two"></div><div class="projects-grid-lines"></div></div>
 <div class="content-inner">
-
-    <div class="section-heading projects-heading">
-        <h1>Unsere Projekte</h1>
-    </div>
+    <section class="projects-hero">
+        <div class="projects-eyebrow"><span></span> NEXORA / PROJECTS</div>
+        <h1>Unsere <span>Projekte</span></h1>
+        <div class="projects-rule"></div>
+    </section>
 
     <div class="search-wrap">
         <span class="search-icon">⌕</span>
