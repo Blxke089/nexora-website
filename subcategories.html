@@ -888,6 +888,14 @@ body{padding-top:74px}
 @media(max-width:700px){.nx-main-nav{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:8px 10px!important;padding:10px 4%!important}.nx-main-nav .nav-brand-group{gap:7px;min-width:0;margin:0}.nx-main-nav .logo{font-size:19px}.nx-main-nav .legal-menu summary{font-size:10px;padding:7px 8px;gap:4px}.nx-main-nav .legal-menu-panel{left:0;right:auto;min-width:190px}.nx-main-nav .nav-links{display:flex;flex:1 0 100%;width:100%;justify-content:space-between;gap:clamp(5px,2vw,12px);min-width:0}.nx-main-nav .nav-links a{font-size:clamp(9px,2.7vw,11px);white-space:nowrap}body{padding-top:90px}}
 @media(max-width:390px){.nx-main-nav .logo{font-size:17px}.nx-main-nav .legal-menu summary{font-size:9px;padding:6px}.nx-main-nav .nav-links{gap:5px}.nx-main-nav .nav-links a{font-size:9px}}
 </style>
+
+<style>
+/* NEXORA dynamic category images */
+.nx-category-image{height:175px;margin:-1px -1px 22px;overflow:hidden;border-radius:16px 16px 10px 10px;position:relative;background:linear-gradient(135deg,#172b49,#21183e);border:1px solid #ffffff12}
+.nx-category-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s ease}
+.product-card:hover .nx-category-image img{transform:scale(1.045)}
+@media(prefers-reduced-motion:reduce){.nx-category-image img{transition:none}}
+</style>
 </head>
 
 <body>
@@ -969,16 +977,21 @@ const productGrid = document.getElementById("productGrid");
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const params = new URLSearchParams(location.search);
 const topId = params.get("top");
+function folderImage(url, name) {
+  if (!url) return '<div class="card-icon">📁</div>';
+  return '<div class="nx-category-image"><img src="'+escapeHtml(url)+'" alt="'+escapeHtml(name)+'" loading="lazy" onerror="this.parentElement.outerHTML=\'<div class=&quot;card-icon&quot;>📁</div>\'"></div>';
+}
 function renderFolders(items) {
   productGrid.innerHTML = "";
+  if (!items.length) {
+    productGrid.innerHTML = '<div class="empty-state show"><div class="empty-icon">📁</div><h3>Noch keine Ordner vorhanden</h3><p>In dieser Hauptkategorie wurden noch keine Unterkategorien angelegt.</p></div>';
+    return;
+  }
   items.forEach(item => {
     const card = document.createElement("article");
     card.className = "product-card status-available";
-    card.dataset.search = String(item.name || "").toLowerCase();
-    const preview = item.preview_image
-      ? '<div style="height:175px;margin:-1px -1px 22px;overflow:hidden;border-radius:16px 16px 10px 10px;position:relative"><img src="'+escapeHtml(item.preview_image)+'" alt="'+escapeHtml(item.name)+'" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>'
-      : '<div class="card-icon">📁</div>';
-    card.innerHTML = preview+'<h3 class="card-title">'+escapeHtml(item.name)+'</h3><p class="card-description">'+escapeHtml(item.description || 'Entdecke alle Produkte in diesem Ordner.')+'</p><div class="card-bottom"><span class="product-status"><span class="status-dot"></span> '+Number(item.product_count||0)+' PRODUKT'+(Number(item.product_count||0)===1?'':'E')+'</span><a href="fivem.html?category='+encodeURIComponent(item.name)+'" class="card-button">ORDNER ÖFFNEN <span>→</span></a></div>';
+    card.dataset.search = (String(item.name || "")+" "+String(item.description || "")).toLowerCase();
+    card.innerHTML = folderImage(item.preview_image, item.name)+'<h3 class="card-title">'+escapeHtml(item.name)+'</h3><p class="card-description">'+escapeHtml(item.description || "Entdecke alle Produkte in diesem Ordner.")+'</p><div class="card-bottom"><span class="product-status"><span class="status-dot"></span> '+Number(item.product_count||0)+' PRODUKT'+(Number(item.product_count||0)===1?'':'E')+'</span><a href="fivem.html?category='+encodeURIComponent(item.name)+'" class="card-button">ORDNER ÖFFNEN <span>→</span></a></div>';
     productGrid.appendChild(card);
   });
 }
@@ -991,13 +1004,16 @@ fetch(PRODUCTS_API,{headers:{"Accept":"application/json"}})
  .then(data=>{
    const top=(data.top_categories||[]).find(item=>item.id===topId);
    if(!top) throw new Error("Hauptkategorie nicht gefunden.");
+   document.title = top.name+" | NEXORA";
    const heading=document.querySelector(".section-heading h2");
    if(heading) heading.innerHTML=escapeHtml(top.name)+' <span class="gradient">Ordner.</span>';
    const intro=document.querySelector(".section-heading p");
    if(intro) intro.textContent=top.description||"Wähle einen Ordner, um die enthaltenen Produkte zu entdecken.";
    renderFolders((data.categories||[]).filter(item=>item.top_category_id===top.id));
  })
- .catch(()=>{productGrid.innerHTML='<div class="empty-state show"><div class="empty-icon">⚠</div><h3>Ordner gerade nicht erreichbar</h3><p>Bitte kehre zur Produktübersicht zurück und versuche es erneut.</p></div>';});
+ .catch(()=>{
+   productGrid.innerHTML='<div class="empty-state show"><div class="empty-icon">⚠</div><h3>Ordner gerade nicht erreichbar</h3><p>Bitte kehre zur Produktübersicht zurück und versuche es erneut.</p></div>';
+ });
 </script>
 
 <script type="module" src="auth.js"></script>
