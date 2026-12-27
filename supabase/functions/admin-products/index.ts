@@ -20,21 +20,54 @@ Deno.serve(async (req) => {
     if (!url || !serviceKey) return json({ error: "Backend is not configured" }, 500);
     const db = createClient(url, serviceKey, { auth: { persistSession: false } });
 
+    const storeDiscordImage = async (input: any) => {
+      const source = String(input?.url || "");
+      let sourceUrl: URL;
+      try { sourceUrl = new URL(source); } catch { throw new Error("Ungültiger Bild-Upload."); }
+      const allowedHosts = ["cdn.discordapp.com", "media.discordapp.net"];
+      const contentType = String(input?.content_type || "");
+      const allowedTypes: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
+      if (sourceUrl.protocol !== "https:" || !allowedHosts.includes(sourceUrl.hostname) || !allowedTypes[contentType] ||
+          !Number.isFinite(Number(input?.size)) || Number(input.size) < 1 || Number(input.size) > 8 * 1024 * 1024) {
+        throw new Error("Bitte lade PNG, JPG oder WEBP bis maximal 8 MB hoch.");
+      }
+      const response = await fetch(sourceUrl, { signal: AbortSignal.timeout(15000) });
+      if (!response.ok) throw new Error("Das Bild konnte von Discord nicht geladen werden.");
+      const actualType = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      if (actualType !== contentType || bytes.length < 1 || bytes.length > 8 * 1024 * 1024) {
+        throw new Error("Der Bildtyp oder die Dateigröße stimmt nicht mit dem Upload überein.");
+      }
+      const path = `products/${crypto.randomUUID()}.${allowedTypes[contentType]}`;
+      const { error: uploadError } = await db.storage.from("nexora-product-images").upload(path, bytes, {
+        contentType, upsert: false, cacheControl: "31536000"
+      });
+      if (uploadError) throw uploadError;
+      const { data } = db.storage.from("nexora-product-images").getPublicUrl(path);
+      return data.publicUrl;
+    };
+
     if (body.action === "create") {
       const p = body.product || {};
       const name = String(p.name || "").trim();
       const category = String(p.category || "").trim();
       const description = String(p.description || "").trim();
       const price = Number(p.price);
-      const image = String(p.image_url || "");
-      let imageUrl: URL;
-      try { imageUrl = new URL(image); } catch { return json({ error: "Invalid image URL" }, 400); }
-      if (name.length < 2 || name.length > 90 || category.length < 1 || category.length > 50 || description.length < 1 || description.length > 900 || !Number.isFinite(price) || price < 0 || price > 100000 || imageUrl.protocol !== "https:" || !["cdn.discordapp.com", "media.discordapp.net"].includes(imageUrl.hostname)) {
+      if (name.length < 2 || name.length > 90 || category.length < 1 || category.length > 50 || description.length < 1 || description.length > 900 || !Number.isFinite(price) || price < 0 || price > 100000) {
         return json({ error: "Product fields are invalid" }, 400);
       }
+      const imageUrl = await storeDiscordImage(body.image);
       const { data, error } = await db.from("products").insert({
-        name, category, description, price, image_url: imageUrl.href, created_by_discord_id: actor, status: "draft"
+        name, category, description, price, image_url: imageUrl, created_by_discord_id: actor, status: "draft"
       }).select("*").single();
+      if (error) throw error;
+      return json({ product: data });
+    }
+
+    if (body.action === "update_image") {
+      const imageUrl = await storeDiscordImage(body.image);
+      const { data, error } = await db.from("products").update({ image_url: imageUrl, updated_at: new Date().toISOString() })
+        .eq("id", id).select("*").single();
       if (error) throw error;
       return json({ product: data });
     }
