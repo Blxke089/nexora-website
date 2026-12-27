@@ -40,6 +40,18 @@ For product, subcategory and top-category images, attach a PNG, JPG or WEBP file
 
 Only Discord user IDs in `NEXORA_ADMIN_DISCORD_IDS` may use management commands. Do not grant the bot Administrator permission.
 
+## Railway deployment
+
+Deploy only the `bot` directory as a Railway service:
+
+1. In Railway, create a project with **Deploy from GitHub repo** and select `Blxke089/nexora-website`.
+2. Open the new service's **Settings** and set **Root Directory** to `/bot`.
+3. Set the **Start Command** to `npm start`. The package start script runs `node index.js`; Railway injects environment variables directly, so no local `.env` file is needed.
+4. Add the six variables listed in `bot/.env.example` under **Variables**. Copy their values from your existing local `bot/.env`; do not commit or share that file. Keep `NEXORA_API_URL` exactly as the deployed Supabase Edge Function URL.
+5. Deploy and check the service logs for the bot's successful Discord login.
+
+After the first successful Railway deployment, stop the bot on the PC so that two copies do not run at the same time. Railway will automatically redeploy when new commits reach the connected branch.
+
 ## Current limitation
 
 These commands manage the Supabase records and image URLs. The public storefront must read the corresponding `shop_categories.image_url` and `shop_top_categories.image_url` fields to display the uploaded category artwork.
