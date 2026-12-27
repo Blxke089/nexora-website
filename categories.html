@@ -991,27 +991,48 @@ footer{position:relative;background:#070a13;border-color:#ffffff12;color:#7e8ba2
 @media(max-width:700px){body{padding-top:90px}.nx-main-nav{min-height:88px!important;padding:10px 4%!important}.main-content{padding:0 18px 70px!important}.content-inner{padding-top:40px}.projects-hero{margin-bottom:24px;padding:12px 0 18px}.projects-hero h1{font-size:clamp(32px,9vw,44px);letter-spacing:-1.3px}.search-wrap input{height:50px}.product-card{padding:21px;min-height:245px}.card-bottom{gap:10px}}
 @media(prefers-reduced-motion:reduce){.product-card,.card-button{transition:none!important}}
 </style>
+
+<style id="nexora-shared-home-navigation">
+/* Match the homepage navigation structure and spacing exactly */
+nav{position:fixed!important;top:0!important;left:0!important;z-index:1000!important;width:100%!important;padding:19px 7%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;background:#080a17c9!important;backdrop-filter:blur(20px)!important;border-bottom:1px solid rgba(255,255,255,.09)!important;box-sizing:border-box!important}
+.nav-brand-group{display:flex!important;align-items:center!important;gap:12px!important;flex:0 0 auto!important;margin-right:auto!important;min-width:max-content!important}
+.nav-brand-group .logo{font-size:25px!important;font-weight:900!important;letter-spacing:1px!important;background:linear-gradient(100deg,#70c4ff,#b47aff,#65e2ff,#70c4ff)!important;background-size:250% auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:logoGradient 4s linear infinite!important;filter:drop-shadow(0 0 8px #579bff65)!important}
+.nav-links{display:flex!important;align-items:center!important;gap:29px!important;flex:0 0 auto!important;width:auto!important;margin:0!important;padding:0!important}
+.nav-links a{position:relative!important;color:#bdc8df!important;font-size:13px!important;font-weight:600!important;white-space:nowrap!important;padding:0!important}
+.nav-links a:hover,.nav-links a.active{color:#fff!important;text-shadow:0 0 15px #70c4ff55!important}
+body{padding-top:74px!important}
+@media(max-width:700px){
+ nav{padding:10px 4%!important;min-height:0!important;flex-wrap:wrap!important;gap:8px 10px!important}
+ .nav-brand-group{gap:7px!important;margin:0!important;min-width:0!important}
+ .nav-brand-group .logo{font-size:19px!important}
+ .legal-menu{margin:0!important}
+ .legal-menu summary{font-size:10px!important;padding:7px 8px!important;gap:4px!important}
+ .legal-menu-panel{left:0!important;right:auto!important;min-width:190px!important}
+ .nav-links{display:flex!important;flex:1 0 100%!important;width:100%!important;justify-content:space-between!important;gap:clamp(5px,2vw,12px)!important;min-width:0!important}
+ .nav-links a{font-size:clamp(9px,2.7vw,11px)!important;white-space:nowrap!important}
+ body{padding-top:90px!important}
+}
+@media(max-width:390px){.nav-brand-group .logo{font-size:17px!important}.legal-menu summary{font-size:9px!important;padding:6px!important}.nav-links{gap:5px!important}.nav-links a{font-size:9px!important}}
+</style>
 </head>
 
 <body>
 
-<nav class="nx-main-nav">
-  <div class="nav-brand-group">
-    <a href="index.html#home" class="logo">NEX<span>ORA</span></a>
+<nav>
+    <div class="nav-brand-group"><a href="index.html#home" class="logo">NEX<span>ORA</span></a>
     <details class="legal-menu">
       <summary>Terms of Use <span aria-hidden="true">⌄</span></summary>
       <div class="legal-menu-panel">
         <a href="terms.html">Terms of Use</a>
         <a href="community-guidelines.html">Community Guidelines</a>
       </div>
-    </details>
-  </div>
-  <div class="nav-links">
-    <a href="index.html#home">Home</a>
-    <a href="index.html#about">Über uns</a>
-    <a href="index.html#roadmap">Roadmap</a>
-    <a href="categories.html" class="active">Produkte</a>
-  </div>
+    </details></div>
+    <div class="nav-links">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">Über uns</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="categories.html" class="active">Produkte</a>
+    </div>
 </nav>
 
 
