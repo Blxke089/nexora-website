@@ -1,6 +1,6 @@
 import {
-  ActionRowBuilder, AttachmentBuilder, ButtonBuilder, ButtonStyle, Client,
-  EmbedBuilder, GatewayIntentBits, REST, Routes, SlashCommandBuilder
+  ActionRowBuilder, ButtonBuilder, ButtonStyle, Client, EmbedBuilder,
+  GatewayIntentBits, REST, Routes, SlashCommandBuilder
 } from "discord.js";
 
 const required = ["DISCORD_BOT_TOKEN", "DISCORD_CLIENT_ID", "DISCORD_GUILD_ID", "NEXORA_ADMIN_DISCORD_IDS", "NEXORA_API_URL", "NEXORA_BOT_API_SECRET"];
@@ -11,54 +11,95 @@ const apiUrl = process.env.NEXORA_API_URL.replace(/\/$/, "");
 const guildId = process.env.DISCORD_GUILD_ID;
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
-const productCommand = new SlashCommandBuilder()
-  .setName("product").setDescription("NEXORA Shop-Verwaltung")
+const imageOption = (option, description, required = false) => option.setName("image").setDescription(description).setRequired(required);
+const productCommand = new SlashCommandBuilder().setName("product").setDescription("NEXORA Shop-Verwaltung")
   .addSubcommand(s => s.setName("add").setDescription("Produkt als Entwurf anlegen")
     .addStringOption(o => o.setName("name").setDescription("Produktname").setRequired(true).setMaxLength(90))
-    .addStringOption(o => o.setName("category").setDescription("Kategorie").setRequired(true).setMaxLength(50))
+    .addStringOption(o => o.setName("category").setDescription("Unterkategorie").setRequired(true).setMaxLength(50))
     .addNumberOption(o => o.setName("price").setDescription("Preis in EUR").setRequired(true).setMinValue(0).setMaxValue(100000))
     .addStringOption(o => o.setName("description").setDescription("Produktbeschreibung").setRequired(true).setMaxLength(900))
-    .addAttachmentOption(o => o.setName("image").setDescription("Produktbild direkt hochladen (PNG, JPG oder WEBP)").setRequired(true)))
-  .addSubcommand(s => s.setName("edit").setDescription("Produktbild direkt aktualisieren")
+    .addAttachmentOption(o => imageOption(o, "Produktbild direkt hochladen", true)))
+  .addSubcommand(s => s.setName("edit").setDescription("Produktbild ersetzen")
     .addStringOption(o => o.setName("id").setDescription("Produkt-ID").setRequired(true))
-    .addAttachmentOption(o => o.setName("image").setDescription("Neues Produktbild direkt hochladen (PNG, JPG oder WEBP)").setRequired(true)))
+    .addAttachmentOption(o => imageOption(o, "Neues Produktbild", true)))
   .addSubcommand(s => s.setName("list").setDescription("Produkte und Status anzeigen"))
-  .addSubcommand(s => s.setName("publish").setDescription("Einen Entwurf veröffentlichen")
-    .addStringOption(o => o.setName("id").setDescription("Produkt-ID").setRequired(true)))
-  .addSubcommand(s => s.setName("unpublish").setDescription("Produkt aus dem Shop nehmen")
-    .addStringOption(o => o.setName("id").setDescription("Produkt-ID").setRequired(true)))
-  .addSubcommand(s => s.setName("delete").setDescription("Produkt endgültig löschen")
-    .addStringOption(o => o.setName("id").setDescription("Produkt-ID").setRequired(true)));
+  .addSubcommand(s => s.setName("publish").setDescription("Produkt veröffentlichen").addStringOption(o => o.setName("id").setDescription("Produkt-ID").setRequired(true)))
+  .addSubcommand(s => s.setName("unpublish").setDescription("Produkt aus dem Shop nehmen").addStringOption(o => o.setName("id").setDescription("Produkt-ID").setRequired(true)))
+  .addSubcommand(s => s.setName("delete").setDescription("Produkt löschen").addStringOption(o => o.setName("id").setDescription("Produkt-ID").setRequired(true)));
+
+const categoryCommand = new SlashCommandBuilder().setName("category").setDescription("NEXORA Unterkategorien verwalten")
+  .addSubcommand(s => s.setName("list").setDescription("Alle Unterkategorien anzeigen"))
+  .addSubcommand(s => s.setName("create").setDescription("Unterkategorie erstellen")
+    .addStringOption(o => o.setName("name").setDescription("Name").setRequired(true).setMaxLength(50))
+    .addStringOption(o => o.setName("top_category").setDescription("Übergeordnete Hauptkategorie").setRequired(true).setMaxLength(50))
+    .addAttachmentOption(o => imageOption(o, "Kategorie-Bild direkt hochladen")))
+  .addSubcommand(s => s.setName("edit").setDescription("Unterkategorie bearbeiten")
+    .addStringOption(o => o.setName("category").setDescription("Bisheriger Kategoriename").setRequired(true).setMaxLength(50))
+    .addStringOption(o => o.setName("name").setDescription("Neuer Name").setMaxLength(50))
+    .addStringOption(o => o.setName("top_category").setDescription("Neue Hauptkategorie").setMaxLength(50))
+    .addStringOption(o => o.setName("description").setDescription("Beschreibung").setMaxLength(300))
+    .addIntegerOption(o => o.setName("sort_order").setDescription("Sortierung").setMinValue(0).setMaxValue(10000))
+    .addAttachmentOption(o => imageOption(o, "Neues Kategorie-Bild direkt hochladen")))
+  .addSubcommand(s => s.setName("delete").setDescription("Leere Unterkategorie löschen").addStringOption(o => o.setName("name").setDescription("Kategoriename").setRequired(true).setMaxLength(50)));
+
+const topcategoryCommand = new SlashCommandBuilder().setName("topcategory").setDescription("NEXORA Hauptkategorien verwalten")
+  .addSubcommand(s => s.setName("list").setDescription("Alle Hauptkategorien anzeigen"))
+  .addSubcommand(s => s.setName("create").setDescription("Hauptkategorie erstellen")
+    .addStringOption(o => o.setName("name").setDescription("Name").setRequired(true).setMaxLength(50))
+    .addStringOption(o => o.setName("description").setDescription("Beschreibung").setMaxLength(300))
+    .addIntegerOption(o => o.setName("sort_order").setDescription("Sortierung").setMinValue(0).setMaxValue(10000))
+    .addAttachmentOption(o => imageOption(o, "Hauptkategorie-Bild direkt hochladen")))
+  .addSubcommand(s => s.setName("edit").setDescription("Hauptkategorie bearbeiten")
+    .addStringOption(o => o.setName("category").setDescription("Bisheriger Name").setRequired(true).setMaxLength(50))
+    .addStringOption(o => o.setName("name").setDescription("Neuer Name").setMaxLength(50))
+    .addStringOption(o => o.setName("description").setDescription("Beschreibung").setMaxLength(300))
+    .addIntegerOption(o => o.setName("sort_order").setDescription("Sortierung").setMinValue(0).setMaxValue(10000))
+    .addAttachmentOption(o => imageOption(o, "Neues Hauptkategorie-Bild direkt hochladen")))
+  .addSubcommand(s => s.setName("delete").setDescription("Leere Hauptkategorie löschen")
+    .addStringOption(o => o.setName("category").setDescription("Hauptkategoriename").setRequired(true).setMaxLength(50)));
 
 async function api(action, payload = {}) {
-  const response = await fetch(apiUrl, {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-nexora-bot-secret": process.env.NEXORA_BOT_API_SECRET },
-    body: JSON.stringify({ action, ...payload })
-  });
+  const response = await fetch(apiUrl, { method: "POST", headers: {
+    "content-type": "application/json", "x-nexora-bot-secret": process.env.NEXORA_BOT_API_SECRET
+  }, body: JSON.stringify({ action, ...payload }) });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(result.error || `Backend error (${response.status})`);
   return result;
 }
-
-function isSafeImage(attachment) {
-  return attachment && attachment.contentType && /^image\/(png|jpeg|webp)$/.test(attachment.contentType)
-    && attachment.size <= 8 * 1024 * 1024 && attachment.url.startsWith("https://");
+function isSafeImage(file) {
+  return !!file && ["image/png", "image/jpeg", "image/webp"].includes(file.contentType)
+    && file.size > 0 && file.size <= 8 * 1024 * 1024 && file.url.startsWith("https://");
 }
-function preview(product) {
-  return new EmbedBuilder().setColor(0x916bff).setTitle(product.name)
-    .setDescription(product.description).addFields(
-      { name: "Kategorie", value: product.category, inline: true },
-      { name: "Preis", value: `${Number(product.price).toFixed(2).replace(".", ",")} €`, inline: true },
+function imagePayload(file) {
+  if (!file) return undefined;
+  if (!isSafeImage(file)) throw new Error("Bitte PNG, JPG oder WEBP bis maximal 8 MB hochladen.");
+  return { url: file.url, content_type: file.contentType, size: file.size, name: file.name };
+}
+function productPreview(p) {
+  return new EmbedBuilder().setColor(0x916bff).setTitle(p.name).setDescription(p.description)
+    .addFields({ name: "Kategorie", value: p.category, inline: true },
+      { name: "Preis", value: `${Number(p.price).toFixed(2).replace(".", ",")} €`, inline: true },
       { name: "Status", value: "Entwurf – noch nicht im Shop", inline: true },
-      { name: "Produkt-ID", value: String(product.id) }
-    ).setImage(product.image_url).setFooter({ text: "NEXORA Shop • Vorschau vor Veröffentlichung" });
+      { name: "Produkt-ID", value: String(p.id) })
+    .setImage(p.image_url).setFooter({ text: "NEXORA Shop • Vorschau vor Veröffentlichung" });
+}
+function categoryPayload(interaction, currentName = null) {
+  const name = interaction.options.getString("name")?.trim() || currentName;
+  const payload = {
+    name, current_name: currentName,
+    top_category: interaction.options.getString("top_category")?.trim() || "",
+    description: interaction.options.getString("description") || "",
+    sort_order: interaction.options.getInteger("sort_order") ?? 0
+  };
+  return payload;
 }
 
 client.once("ready", async () => {
   const rest = new REST({ version: "10" }).setToken(process.env.DISCORD_BOT_TOKEN);
-  await rest.put(Routes.applicationGuildCommands(process.env.DISCORD_CLIENT_ID, guildId), { body: [productCommand.toJSON()] });
-  console.log(`NEXORA Shop Bot online as ${client.user.tag}; guild commands registered.`);
+  await rest.put(Routes.applicationGuildCommands(process.env.DISCORD_CLIENT_ID, guildId), {
+    body: [productCommand, categoryCommand, topcategoryCommand].map(c => c.toJSON())
+  });
+  console.log(`NEXORA Shop Bot online as ${client.user.tag}; all shop commands registered.`);
 });
 
 client.on("interactionCreate", async interaction => {
@@ -68,70 +109,98 @@ client.on("interactionCreate", async interaction => {
     if (interaction.deferred || interaction.replied) return interaction.followUp({ content: message, ephemeral: true });
     return interaction.reply({ content: message, ephemeral: true });
   }
-
   try {
     if (interaction.isButton()) {
       const [verb, productId, ownerId] = interaction.customId.split(":");
       if (ownerId !== interaction.user.id) return interaction.reply({ content: "Diese Vorschau gehört einem anderen Admin.", ephemeral: true });
-      if (verb === "cancel") {
-        await interaction.update({ content: "Vorschau geschlossen. Der Entwurf bleibt unveröffentlicht gespeichert.", embeds: [], components: [] });
-        return;
-      }
+      if (verb === "cancel") return interaction.update({ content: "Vorschau geschlossen. Der Entwurf bleibt unveröffentlicht gespeichert.", embeds: [], components: [] });
       if (verb === "confirm") {
         await interaction.deferUpdate();
         const result = await api("publish", { id: productId, actor_discord_id: interaction.user.id });
-        await interaction.editReply({ content: `✅ **${result.product.name}** wurde veröffentlicht.`, embeds: [preview({ ...result.product, status: "published" }).setFields(
-          { name: "Kategorie", value: result.product.category, inline: true },
-          { name: "Preis", value: `${Number(result.product.price).toFixed(2).replace(".", ",")} €`, inline: true },
-          { name: "Status", value: "Veröffentlicht", inline: true },
-          { name: "Produkt-ID", value: String(result.product.id) }
-        )], components: [] });
+        return interaction.editReply({ content: `✅ **${result.product.name}** wurde veröffentlicht.`, embeds: [], components: [] });
       }
       return;
     }
 
+    const command = interaction.commandName;
     const sub = interaction.options.getSubcommand();
-    if (sub === "add") {
-      const image = interaction.options.getAttachment("image", true);
-      if (!isSafeImage(image)) return interaction.reply({ content: "Bitte nutze PNG, JPG oder WEBP bis maximal 8 MB.", ephemeral: true });
-      await interaction.deferReply({ ephemeral: true });
-      const created = await api("create", {
-        actor_discord_id: interaction.user.id,
-        product: {
+    const actor_discord_id = interaction.user.id;
+
+    if (command === "product") {
+      if (sub === "add") {
+        const image = imagePayload(interaction.options.getAttachment("image", true));
+        await interaction.deferReply({ ephemeral: true });
+        const created = await api("create", { actor_discord_id, product: {
           name: interaction.options.getString("name", true).trim(),
           category: interaction.options.getString("category", true).trim(),
           price: interaction.options.getNumber("price", true),
           description: interaction.options.getString("description", true).trim()
-        },
-        image: { url: image.url, content_type: image.contentType, size: image.size, name: image.name }
-      });
-      const row = new ActionRowBuilder().addComponents(
-        new ButtonBuilder().setCustomId(`confirm:${created.product.id}:${interaction.user.id}`).setLabel("Veröffentlichen").setStyle(ButtonStyle.Success),
-        new ButtonBuilder().setCustomId(`cancel:${created.product.id}:${interaction.user.id}`).setLabel("Abbrechen").setStyle(ButtonStyle.Secondary)
-      );
-      await interaction.editReply({ content: "Bitte prüfe die Vorschau. Erst nach deiner Bestätigung wird das Produkt im Shop sichtbar.", embeds: [preview(created.product)], components: [row] });
-    } else if (sub === "edit") {
-      const image = interaction.options.getAttachment("image", true);
-      if (!isSafeImage(image)) return interaction.reply({ content: "Bitte nutze PNG, JPG oder WEBP bis maximal 8 MB.", ephemeral: true });
+        }, image });
+        const row = new ActionRowBuilder().addComponents(
+          new ButtonBuilder().setCustomId(`confirm:${created.product.id}:${actor_discord_id}`).setLabel("Veröffentlichen").setStyle(ButtonStyle.Success),
+          new ButtonBuilder().setCustomId(`cancel:${created.product.id}:${actor_discord_id}`).setLabel("Abbrechen").setStyle(ButtonStyle.Secondary));
+        return interaction.editReply({ content: "Bitte prüfe die Vorschau. Erst nach deiner Bestätigung wird das Produkt sichtbar.", embeds: [productPreview(created.product)], components: [row] });
+      }
+      if (sub === "edit") {
+        const image = imagePayload(interaction.options.getAttachment("image", true));
+        await interaction.deferReply({ ephemeral: true });
+        const result = await api("update_image", { id: interaction.options.getString("id", true).trim(), actor_discord_id, image });
+        return interaction.editReply({ content: `✅ Bild für **${result.product.name}** aktualisiert.` });
+      }
+      if (sub === "list") {
+        await interaction.deferReply({ ephemeral: true });
+        const result = await api("list", { actor_discord_id });
+        const lines = (result.products || []).slice(0, 20).map(p => `• **${p.name}** — ${p.status} — ID ${p.id}`).join("\n");
+        return interaction.editReply({ content: lines || "Noch keine Produkte vorhanden." });
+      }
       const id = interaction.options.getString("id", true).trim();
       await interaction.deferReply({ ephemeral: true });
-      const result = await api("update_image", {
-        id,
-        actor_discord_id: interaction.user.id,
-        image: { url: image.url, content_type: image.contentType, size: image.size, name: image.name }
-      });
-      await interaction.editReply({ content: `✅ Das Bild für **${result.product.name}** wurde aktualisiert und sicher in NEXORA Storage gespeichert.` });
-    } else if (sub === "list") {
+      const result = await api(sub, { id, actor_discord_id });
+      return interaction.editReply({ content: sub === "delete" ? "🗑️ Produkt gelöscht." : sub === "publish" ? `✅ **${result.product.name}** veröffentlicht.` : `⏸️ **${result.product.name}** aus dem Shop genommen.` });
+    }
+
+    if (command === "category") {
+      if (sub === "list") {
+        await interaction.deferReply({ ephemeral: true });
+        const r = await api("list_categories", { actor_discord_id });
+        return interaction.editReply({ content: (r.categories || []).map(c => `• **${c.name}** — ${c.top_category_id || "ohne Hauptkategorie"}`).join("\n") || "Noch keine Unterkategorien." });
+      }
+      if (sub === "delete") {
+        await interaction.deferReply({ ephemeral: true });
+        const r = await api("delete_category", { name: interaction.options.getString("name", true).trim(), actor_discord_id });
+        return interaction.editReply({ content: `🗑️ Unterkategorie **${r.name}** gelöscht.` });
+      }
+      const current = sub === "edit" ? interaction.options.getString("category", true).trim() : null;
+      const image = imagePayload(interaction.options.getAttachment("image"));
+      const payload = categoryPayload(interaction, current);
+      if (sub === "create" && !payload.top_category) throw new Error("Bitte eine Hauptkategorie angeben.");
       await interaction.deferReply({ ephemeral: true });
-      const result = await api("list", { actor_discord_id: interaction.user.id });
-      const lines = result.products.slice(0, 20).map(p => `• **${p.name}** — ${p.status} — `+`ID ${p.id}`).join("\n");
-      await interaction.editReply({ content: lines || "Noch keine Produkte vorhanden." });
-    } else {
-      const id = interaction.options.getString("id", true);
+      const r = await api(sub === "create" ? "create_category" : "update_category", { actor_discord_id, category: payload, image });
+      return interaction.editReply({ content: `✅ Unterkategorie **${r.category.name}** gespeichert.${r.category.image_url ? " Bild ist in NEXORA Storage gespeichert." : ""}` });
+    }
+
+    if (command === "topcategory") {
+      if (sub === "list") {
+        await interaction.deferReply({ ephemeral: true });
+        const r = await api("list_top_categories", { actor_discord_id });
+        return interaction.editReply({ content: (r.categories || []).map(c => `• **${c.name}** (Sortierung ${c.sort_order})`).join("\n") || "Noch keine Hauptkategorien." });
+      }
+      if (sub === "delete") {
+        await interaction.deferReply({ ephemeral: true });
+        const r = await api("delete_top_category", { name: interaction.options.getString("category", true).trim(), actor_discord_id });
+        return interaction.editReply({ content: `🗑️ Hauptkategorie **${r.name}** gelöscht.` });
+      }
+      const current = sub === "edit" ? interaction.options.getString("category", true).trim() : null;
+      const image = imagePayload(interaction.options.getAttachment("image"));
+      const payload = {
+        name: interaction.options.getString("name")?.trim() || current,
+        current_name: current,
+        description: interaction.options.getString("description") || "",
+        sort_order: interaction.options.getInteger("sort_order") ?? 0
+      };
       await interaction.deferReply({ ephemeral: true });
-      const action = sub === "publish" ? "publish" : sub === "unpublish" ? "unpublish" : "delete";
-      const result = await api(action, { id, actor_discord_id: interaction.user.id });
-      await interaction.editReply({ content: action === "delete" ? "🗑️ Produkt gelöscht." : action === "publish" ? `✅ **${result.product.name}** veröffentlicht.` : `⏸️ **${result.product.name}** aus dem Shop genommen.` });
+      const r = await api(sub === "create" ? "create_top_category" : "update_top_category", { actor_discord_id, category: payload, image });
+      return interaction.editReply({ content: `✅ Hauptkategorie **${r.category.name}** gespeichert.${r.category.image_url ? " Bild ist in NEXORA Storage gespeichert." : ""}` });
     }
   } catch (error) {
     const message = `❌ ${error.message || "Unbekannter Fehler"}`;
@@ -139,5 +208,4 @@ client.on("interactionCreate", async interaction => {
     else await interaction.reply({ content: message, ephemeral: true }).catch(() => {});
   }
 });
-
 client.login(process.env.DISCORD_BOT_TOKEN);
