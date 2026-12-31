@@ -55,6 +55,9 @@ const topcategoryCommand = new SlashCommandBuilder().setName("topcategory").setD
     .addStringOption(o => o.setName("description").setDescription("Beschreibung").setMaxLength(300))
     .addIntegerOption(o => o.setName("sort_order").setDescription("Sortierung").setMinValue(0).setMaxValue(10000))
     .addAttachmentOption(o => imageOption(o, "Neues Hauptkategorie-Bild direkt hochladen")))
+  .addSubcommand(s => s.setName("set_image").setDescription("Nur das Bild einer Hauptkategorie ändern")
+    .addStringOption(o => o.setName("category").setDescription("Hauptkategorie").setRequired(true).setMaxLength(50).setAutocomplete(true))
+    .addAttachmentOption(o => imageOption(o, "Neues Hauptkategorie-Bild hochladen").setRequired(true)))
   .addSubcommand(s => s.setName("delete").setDescription("Leere Hauptkategorie löschen")
     .addStringOption(o => o.setName("category").setDescription("Hauptkategoriename").setRequired(true).setMaxLength(50).setAutocomplete(true)));
 
@@ -191,6 +194,13 @@ client.on("interactionCreate", async interaction => {
         await interaction.deferReply({ ephemeral: true });
         const r = await api("list_categories", { actor_discord_id });
         return interaction.editReply({ content: (r.categories || []).map(c => `• **${c.name}** — ${c.top_category_id || "ohne Hauptkategorie"}`).join("\n") || "Noch keine Unterkategorien." });
+      }
+      if (sub === "set_image") {
+        const category = interaction.options.getString("category", true).trim();
+        const image = imagePayload(interaction.options.getAttachment("image", true));
+        await interaction.deferReply({ ephemeral: true });
+        const r = await api("update_top_category_image", { actor_discord_id, name: category, image });
+        return interaction.editReply({ content: `✅ Bild für **${r.category.name}** aktualisiert und in NEXORA Storage gespeichert.` });
       }
       if (sub === "delete") {
         await interaction.deferReply({ ephemeral: true });
