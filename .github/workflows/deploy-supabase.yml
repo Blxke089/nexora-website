@@ -23,13 +23,13 @@ jobs:
           version: latest
 
       - name: Deploy public-products
-        run: supabase functions deploy public-products --project-ref "$SUPABASE_PROJECT_REF"
+        run: supabase functions deploy public-products --project-ref "$SUPABASE_PROJECT_REF" --yes
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
 
       - name: Deploy admin-products
-        run: supabase functions deploy admin-products --project-ref "$SUPABASE_PROJECT_REF"
+        run: supabase functions deploy admin-products --project-ref "$SUPABASE_PROJECT_REF" --yes
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
