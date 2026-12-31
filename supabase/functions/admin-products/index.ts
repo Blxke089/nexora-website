@@ -64,6 +64,17 @@ Deno.serve(async (req) => {
       else { const oldName = String(p.current_name || "").trim(); if (!oldName) return json({ error: "Bisherigen Namen angeben." }, 400); query = db.from("shop_top_categories").update(patch).ilike("name", oldName); }
       const { data, error } = await query.select("*").single(); if (error) throw error; return json({ category: data });
     }
+    if (body.action === "update_top_category_image") {
+      const name = String(body.name || "").trim();
+      if (name.length < 2 || name.length > 50) return json({ error: "Bitte eine gültige Hauptkategorie auswählen." }, 400);
+      if (!body.image) return json({ error: "Bitte ein Bild anhängen." }, 400);
+      const image_url = await storeDiscordImage(body.image, "top-categories");
+      const { data, error } = await db.from("shop_top_categories").update({
+        image_url, updated_at: new Date().toISOString()
+      }).ilike("name", name).select("*").single();
+      if (error) throw error;
+      return json({ category: data });
+    }
     if (body.action === "delete_top_category") {
       const name = String(body.name || "").trim(); const { data: top, error: findError } = await db.from("shop_top_categories").select("id,name").ilike("name", name).single(); if (findError) throw findError;
       const { count, error: countError } = await db.from("shop_categories").select("id", { count: "exact", head: true }).eq("top_category_id", top.id); if (countError) throw countError;
