@@ -195,13 +195,6 @@ client.on("interactionCreate", async interaction => {
         const r = await api("list_categories", { actor_discord_id });
         return interaction.editReply({ content: (r.categories || []).map(c => `• **${c.name}** — ${c.top_category_id || "ohne Hauptkategorie"}`).join("\n") || "Noch keine Unterkategorien." });
       }
-      if (sub === "set_image") {
-        const category = interaction.options.getString("category", true).trim();
-        const image = imagePayload(interaction.options.getAttachment("image", true));
-        await interaction.deferReply({ ephemeral: true });
-        const r = await api("update_top_category_image", { actor_discord_id, name: category, image });
-        return interaction.editReply({ content: `✅ Bild für **${r.category.name}** aktualisiert und in NEXORA Storage gespeichert.` });
-      }
       if (sub === "delete") {
         await interaction.deferReply({ ephemeral: true });
         const r = await api("delete_category", { name: interaction.options.getString("name", true).trim(), actor_discord_id });
@@ -217,6 +210,13 @@ client.on("interactionCreate", async interaction => {
     }
 
     if (command === "topcategory") {
+      if (sub === "set_image") {
+        const category = interaction.options.getString("category", true).trim();
+        const image = imagePayload(interaction.options.getAttachment("image", true));
+        await interaction.deferReply({ ephemeral: true });
+        const r = await api("update_top_category_image", { actor_discord_id, name: category, image });
+        return interaction.editReply({ content: `✅ Bild für **${r.category.name}** aktualisiert und in NEXORA Storage gespeichert.` });
+      }
       if (sub === "list") {
         await interaction.deferReply({ ephemeral: true });
         const r = await api("list_top_categories", { actor_discord_id });
