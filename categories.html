@@ -1092,7 +1092,9 @@ const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&
 const categorySlug = value => encodeURIComponent(String(value || "").trim());
 function imageMarkup(url, name, fallback) {
   if (!url) return fallback;
-  return '<div class="nx-category-image"><img src="'+escapeHtml(url)+'" alt="'+escapeHtml(name)+'" loading="lazy" onerror="this.parentElement.outerHTML=\'<div class=&quot;card-icon&quot;>'+fallback+'</div>\'"></div>';
+  const safeUrl = escapeHtml(url);
+  const safeName = escapeHtml(name);
+  return '<div class="nx-category-image"><img src="'+safeUrl+'" alt="'+safeName+'" loading="lazy" referrerpolicy="no-referrer" data-retries="0" onerror="if(Number(this.dataset.retries||0)<2){this.dataset.retries=String(Number(this.dataset.retries||0)+1);const retryUrl=new URL(this.src);retryUrl.searchParams.set(\'nx_retry\',String(Date.now()));this.src=retryUrl.toString();}else{console.warn(\'NEXORA category image failed to load:\',this.src);this.parentElement.outerHTML=\'<div class=&quot;card-icon&quot;>'+fallback+'</div>\';}"></div>';
 }
 function renderTopCategories(items) {
   productGrid.innerHTML = "";
