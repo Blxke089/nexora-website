@@ -45,6 +45,27 @@ Deno.serve(async (req) => {
       });
       if (uploadError) throw uploadError;
       const { data } = db.storage.from("nexora-product-images").getPublicUrl(path);
+      if (!data?.publicUrl) throw new Error("Supabase hat keine öffentliche Bild-URL zurückgegeben.");
+
+      // Verify that the uploaded object can actually be read back before saving its URL.
+      const { data: storedFile, error: verifyError } = await db.storage.from("nexora-product-images").download(path);
+      if (verifyError || !storedFile) {
+        console.error("NEXORA image storage verification failed:", verifyError);
+        throw new Error("Das Bild wurde hochgeladen, kann aber nicht aus Supabase Storage gelesen werden.");
+      }
+      if (storedFile.size !== bytes.length) {
+        throw new Error("Die gespeicherte Bilddatei ist unvollständig. Bitte erneut hochladen.");
+      }
+
+      const publicCheck = await fetch(data.publicUrl, { method: "HEAD", signal: AbortSignal.timeout(10000) });
+      if (!publicCheck.ok) {
+        console.error("NEXORA public image URL check failed:", publicCheck.status, data.publicUrl);
+        throw new Error("Das Bild liegt im Storage, ist aber öffentlich nicht erreichbar. Bitte Bucket-Freigabe prüfen.");
+      }
+      const publicType = (publicCheck.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+      if (publicType && publicType !== contentType) {
+        throw new Error("Supabase liefert das Bild mit einem unerwarteten Dateityp aus.");
+      }
       return data.publicUrl;
     };
 
