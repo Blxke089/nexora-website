@@ -110,6 +110,7 @@ client.once("ready", async () => {
 
 client.on("interactionCreate", async interaction => {
   if (!interaction.isAutocomplete() && !interaction.isChatInputCommand() && !interaction.isButton()) return;
+  if (interaction.isChatInputCommand()) console.log(`[COMMAND] ${interaction.commandName} ${interaction.options.getSubcommand(false) || ""} by ${interaction.user.id}`);
   if (!admins.has(interaction.user.id)) {
     const message = "⛔ Du bist nicht für die NEXORA-Shopverwaltung freigeschaltet.";
     if (interaction.deferred || interaction.replied) return interaction.followUp({ content: message, ephemeral: true });
